@@ -23,8 +23,8 @@
   </a>
   <div class="nav-r">
     <nav class="nav-l" aria-label="Main">
-      <a href="#find" data-i18n="nFind">Find</a>
-      <a href="#check" data-i18n="nCheck">Check</a>
+      <a href="#film" data-jump=".47" data-i18n="nFind">Find</a>
+      <a href="#film" data-jump=".85" data-i18n="nCheck">Check</a>
       <a href="#who" data-i18n="nWho">Who it’s for</a>
       <a href="#sources" data-i18n="nData">Data</a>
     </nav>
@@ -45,6 +45,7 @@
       <div class="sky" id="sky" aria-hidden="true"><div class="sky-bg"></div><canvas class="sky-cv" id="skyCv"></canvas></div>
       <div class="beats" id="beats"></div>
       <p class="cue" id="cue" aria-hidden="true"><span>Scroll to fly in</span><b></b></p>
+      <div class="hud" aria-hidden="true"><div class="prog"><div class="lbls" id="hLbl"></div><div class="bar"><i id="hBar"></i></div></div></div>
       <p class="credits" aria-hidden="true">© Esri, Maxar, OpenStreetMap, Agenzia delle Entrate, ISPRA, Comune di Piacenza</p>
       <div class="loader" id="loader" aria-hidden="true"><span data-i18n="loading">Loading Italy</span><i><b id="ldBar"></b></i></div>
     </div>
@@ -56,95 +57,57 @@
         <p class="kicker" data-i18n="glK">Land Desk at a glance</p>
         <h2 class="big" id="gl-h" data-i18n-html="glH">The map where logistics and data center developers find their next site in Italy <span>and check every limit on it before they commit</span></h2>
       </div>
-      <div class="duo">
-        <a class="gcard" href="#find">
-          <img data-img="v-find" src="assets/v-find-en.webp" width="1400" height="950" alt="">
-          <span class="gc-t">
-            <span class="step"><b>1</b><span data-i18n="nFind">Find</span></span>
-            <strong data-i18n="g1H">Look for the plot that fits your brief</strong>
-            <span class="gc-p" data-i18n="g1P">Say what you build. Land Desk screens every parcel in the area and keeps the ones that fit.</span>
-            <span class="tl"><span data-i18n="g1L">How Find works</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </span>
-        </a>
-        <a class="gcard" href="#check">
-          <img data-img="v-check" src="assets/v-check-en.webp" width="1400" height="950" alt="">
-          <span class="gc-t">
-            <span class="step"><b>2</b><span data-i18n="nCheck">Check</span></span>
-            <strong data-i18n="g2H">Analyze it before you commit</strong>
-            <span class="gc-p" data-i18n="g2P">Open a plot and read zoning, flood risk, grid, motorway access and owners on one page, each with its source.</span>
-            <span class="tl"><span data-i18n="g2L">How Check works</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </span>
-        </a>
-      </div>
     </section>
 
-    <section class="sec" id="find" aria-labelledby="find-h">
+    <section class="sec" id="product" aria-labelledby="pr-h">
       <div class="split">
-        <p class="kicker step"><b>1</b><span data-i18n="nFind">Find</span></p>
-        <h2 class="big" id="find-h" data-i18n-html="fH">Start with what you build <span>and let the map do the search</span></h2>
+        <p class="kicker" data-i18n="pK">What’s inside</p>
+        <h2 class="big" id="pr-h" data-i18n-html="pH">Four tools on one map <span>from the first search to the report you share</span></h2>
       </div>
-      <div class="row">
-        <div class="row-t reveal">
-          <h3 data-i18n="f1H">Your brief becomes the search</h3>
-          <p class="lead" data-i18n="f1P">Size, distance from the exit, power, risk. Land Desk reads every parcel in the area and keeps the ones that fit.</p>
-          <dl class="funnel" id="funnel"></dl>
-        </div>
-        <figure class="vis reveal">
-          <div class="vis-i">
-            <img data-img="v-find" src="assets/v-find-en.webp" width="1400" height="950" loading="lazy" alt="">
-            <div class="float"><p class="fl-k" id="briefL">Your brief</p><p class="fl-v" id="brief"></p></div>
+      <div class="duo quad">
+        <article class="gcard reveal">
+          <img data-img="v-find" src="assets/v-find-en.webp" width="1400" height="950" loading="lazy" alt="">
+          <div class="gc-t">
+            <p class="step"><b>1</b><span data-i18n="nFind">Find</span></p>
+            <h3 data-i18n="p1T">Search by brief</h3>
+            <p class="gc-p" data-i18n="g1P">Say what you build. Land Desk screens every parcel in the area and keeps the ones that fit.</p>
           </div>
-          <figcaption data-i18n="f1C">Example search around the A1 exit Piacenza Sud. Real data from the cadastre, ISPRA and OpenStreetMap.</figcaption>
-        </figure>
-      </div>
-      <div class="row rev">
-        <figure class="vis reveal">
-          <div class="vis-i"><img data-img="v-layers" src="assets/v-layers-en.webp" width="1400" height="950" loading="lazy" alt=""></div>
-        </figure>
-        <div class="row-t reveal">
-          <h3 data-i18n="f2H">All the layers, plus your own</h3>
-          <p class="lead" data-i18n="f2P">Switch on what matters, then build the layer that follows your brief.</p>
-          <div class="panel" id="lay"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="check" aria-labelledby="check-h">
-      <div class="split">
-        <p class="kicker step"><b>2</b><span data-i18n="nCheck">Check</span></p>
-        <h2 class="big" id="check-h" data-i18n-html="cHd">Pick a plot <span>and read everything about it on one page</span></h2>
-      </div>
-      <div class="row rev">
-        <figure class="vis reveal">
-          <div class="vis-i"><img data-img="v-check" src="assets/v-check-en.webp" width="1400" height="950" loading="lazy" alt=""></div>
-        </figure>
-        <div class="row-t reveal">
-          <h3 data-i18n="c1H">One page for every plot</h3>
-          <p class="lead" data-i18n="c1P">12.9 ha with a substation next door and the A1 exit 2.8 km away. Every row says where it comes from.</p>
-          <div class="panel" id="dos"></div>
-        </div>
-      </div>
-      <div class="more">
-        <h3 class="reveal" data-i18n="mH">And there’s more on every plot</h3>
-        <ul class="tags reveal" id="tags"></ul>
-      </div>
-      <div class="row">
-        <div class="row-t reveal">
-          <h3 data-i18n="rH">Your report, ready to share</h3>
-          <p class="lead" data-i18n="rP">Every row with its source and date.</p>
-          <a class="btn" href="#demo"><span data-i18n="demo">Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <div class="desk reveal" aria-hidden="true">
-          <div class="sheet back"></div>
-          <div class="sheet">
-            <div class="sh-h"><span class="sh-b"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Land Desk</span><span data-i18n="rD">21 Dec 2026</span></div>
-            <p class="sh-t" data-i18n="rT">Due diligence report</p>
-            <p class="sh-s" id="shT">Plot near Piacenza Sud</p>
-            <img data-img="v-plot" src="assets/v-plot-en.webp" width="1400" height="950" loading="lazy" alt="">
-            <table class="sh-r"><tbody id="shR"></tbody></table>
+        </article>
+        <article class="gcard reveal">
+          <img data-img="v-layers" src="assets/v-layers-en.webp" width="1400" height="950" loading="lazy" alt="">
+          <div class="gc-t">
+            <p class="step"><b>1</b><span data-i18n="nFind">Find</span></p>
+            <h3 data-i18n="f2H">All the layers, plus your own</h3>
+            <p class="gc-p" data-i18n="f2P">Switch on what matters, then build the layer that follows your brief.</p>
           </div>
-        </div>
+        </article>
+        <article class="gcard reveal">
+          <img data-img="v-check" src="assets/v-check-en.webp" width="1400" height="950" loading="lazy" alt="">
+          <div class="gc-t">
+            <p class="step"><b>2</b><span data-i18n="nCheck">Check</span></p>
+            <h3 data-i18n="c1H">One page for every plot</h3>
+            <p class="gc-p" data-i18n="g2P">Open a plot and read zoning, flood risk, grid, motorway access and owners on one page, each with its source.</p>
+          </div>
+        </article>
+        <article class="gcard reveal">
+          <div class="gc-v" aria-hidden="true">
+            <div class="sheet back"></div>
+            <div class="sheet">
+              <div class="sh-h"><span class="sh-b"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Land Desk</span><span data-i18n="rD">21 Dec 2026</span></div>
+              <p class="sh-t" data-i18n="rT">Due diligence report</p>
+              <p class="sh-s" id="shT">Plot near Piacenza Sud</p>
+              <img data-img="v-plot" src="assets/v-plot-en.webp" width="1400" height="950" loading="lazy" alt="">
+              <table class="sh-r"><tbody id="shR"></tbody></table>
+            </div>
+          </div>
+          <div class="gc-t">
+            <p class="step"><b>2</b><span data-i18n="nCheck">Check</span></p>
+            <h3 data-i18n="rH">Your report, ready to share</h3>
+            <p class="gc-p" data-i18n="rP">Every row with its source and date.</p>
+          </div>
+        </article>
       </div>
+      <p class="fine" data-i18n="pN">Example around the A1 exit Piacenza Sud. Real data from the cadastre, ISPRA and OpenStreetMap.</p>
     </section>
 
     <section class="sec" id="why" aria-labelledby="why-h">
@@ -215,8 +178,8 @@
     <nav aria-labelledby="ft-ld">
       <h2 id="ft-ld">Land Desk</h2>
       <ul>
-        <li><a href="#find" data-i18n="nFind">Find</a></li>
-        <li><a href="#check" data-i18n="nCheck">Check</a></li>
+        <li><a href="#film" data-jump=".47" data-i18n="nFind">Find</a></li>
+        <li><a href="#film" data-jump=".85" data-i18n="nCheck">Check</a></li>
         <li><a href="#who" data-i18n="nWho">Who it’s for</a></li>
         <li><a href="#sources" data-i18n="nData">Data</a></li>
         <li><a href="#demo" data-i18n="demo">Book a demo</a></li>
