@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4C7F93">
+<meta name="robots" content="noindex, nofollow">
+<title>Land Desk: find the right plot in Italy, then check every detail</title>
+<meta name="description" content="Land Desk finds the right plot for logistics and data centers in Italy, then checks every detail: area, flood risk, grid, motorway access, zoning and owners, with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="film.css">
+<link rel="preload" as="image" href="assets/sky.webp">
+</head>
+<body>
+<a class="skip" href="#after" data-i18n="skip">Skip the film</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Land Desk by TrustBuild, back to top">
+    <span class="mk" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    Land Desk<small>by TrustBuild</small>
+  </a>
+  <div class="nav-r">
+    <nav class="nav-l" aria-label="Main">
+      <a href="#film" data-jump="0.2" data-i18n="nFind">Find</a>
+      <a href="#film" data-jump="0.69" data-i18n="nCheck">Check</a>
+      <a href="#who" data-i18n="nWho">Who it’s for</a>
+      <a href="#sources" data-i18n="nData">Data</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+    </div>
+    <a class="btn sm" href="#demo" data-i18n="demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="film" id="film" aria-labelledby="film-title">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="sky" id="sky" aria-hidden="true"><div class="sky-bg"></div><canvas class="sky-cv" id="skyCv"></canvas></div>
+      <div class="beats" id="beats"></div>
+      <div class="hud" aria-hidden="true">
+        <div class="prog"><div class="lbls" id="hLbl"></div><div class="bar"><i id="hBar"></i></div></div>
+      </div>
+      <p class="credits" aria-hidden="true">© Esri, Maxar, OpenStreetMap, Agenzia delle Entrate, ISPRA, Comune di Piacenza</p>
+      <div class="loader" id="loader" aria-hidden="true"><span data-i18n="loading">Loading Italy</span><i><b id="ldBar"></b></i></div>
+    </div>
+  </section>
+
+  <div class="after" id="after">
+    <section class="sec" id="who" aria-labelledby="who-h">
+      <p class="kicker reveal" data-i18n="whoK">Who it’s for</p>
+      <h2 class="reveal" id="who-h" data-i18n="whoH">What you look for depends on what you build.</h2>
+      <div class="who">
+        <article class="reveal">
+          <figure><img src="assets/who-log.webp" width="1400" height="860" loading="lazy" alt=""><figcaption data-i18n="logC">Le Mose logistics park, Piacenza</figcaption></figure>
+          <h3 data-i18n="logT">Logistics</h3>
+          <p data-i18n="logP">Close to the exit and out of the water: every motorway exit, flood and landslide zone, zoning rule and owner on one map.</p>
+        </article>
+        <article class="reveal">
+          <figure><img src="assets/who-dc.webp" width="1400" height="860" loading="lazy" alt=""><figcaption data-i18n="dcC">Montale 132 kV substation, Piacenza</figcaption></figure>
+          <h3 data-i18n="dcT">Data centers</h3>
+          <p data-i18n="dcP">Power comes first: substations and lines from 132 kV, authorised Terna stations and data center grid requests by province.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="sources" aria-labelledby="src-h">
+      <p class="kicker reveal" data-i18n="srcK">Data</p>
+      <h2 class="reveal" id="src-h" data-i18n="srcH">Official Italian data, all on one map.</h2>
+      <dl class="src reveal">
+        <div><dt>Agenzia delle Entrate</dt><dd data-i18n="s1">Cadastre and parcels</dd></div>
+        <div><dt>ISPRA IdroGEO</dt><dd data-i18n="s2">Flood and landslides</dd></div>
+        <div><dt>Terna</dt><dd data-i18n="s3">Grid and planned stations</dd></div>
+        <div><dt data-i18n="s4b">Comuni</dt><dd data-i18n="s4">PRG zoning rules</dd></div>
+        <div><dt>Geoportale Nazionale</dt><dd data-i18n="s5">Base maps</dd></div>
+        <div><dt>SITAP</dt><dd data-i18n="s6">Landscape constraints</dd></div>
+        <div><dt>OMI</dt><dd data-i18n="s7">Property values</dd></div>
+        <div><dt data-i18n="s8b">Registro imprese</dt><dd data-i18n="s8">Owner companies</dd></div>
+      </dl>
+    </section>
+
+    <section class="close" id="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h" class="reveal" data-i18n="cH">Your next site is already on the map.</h2>
+      <p class="reveal" data-i18n="cP">Bring your brief and see it live in 30 minutes.</p>
+      <a class="btn reveal" href="mailto:info@trustbuild.it?subject=Land%20Desk%20demo"><span data-i18n="demo">Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <a class="brand" href="#top" aria-label="Land Desk by TrustBuild, back to top">
+        <span class="mk" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Land Desk<small>by TrustBuild</small>
+      </a>
+      <p data-i18n="fTag">Find the right plot in Italy, then check every detail.</p>
+    </div>
+    <nav aria-labelledby="ft-ld">
+      <h2 id="ft-ld">Land Desk</h2>
+      <ul>
+        <li><a href="#film" data-jump="0.2" data-i18n="nFind">Find</a></li>
+        <li><a href="#film" data-jump="0.69" data-i18n="nCheck">Check</a></li>
+        <li><a href="#who" data-i18n="nWho">Who it’s for</a></li>
+        <li><a href="#sources" data-i18n="nData">Data</a></li>
+        <li><a href="#demo" data-i18n="demo">Book a demo</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="ft-tb">
+      <h2 id="ft-tb">TrustBuild</h2>
+      <ul>
+        <li><a href="https://trustbuild.it">trustbuild.it</a></li>
+        <li><a href="https://trustbuild.it/prodotti" data-i18n="fProd">Products</a></li>
+        <li><a href="https://trustbuild.it/piani" data-i18n="fPlans">Plans</a></li>
+        <li><a href="https://trustbuild.it/gare" data-i18n="fGare">Tenders</a></li>
+        <li><a href="https://trustbuild.it/login" data-i18n="fLogin">Log in</a></li>
+      </ul>
+    </nav>
+    <div class="ft-contact">
+      <h2 data-i18n="fCont">Contacts</h2>
+      <ul>
+        <li><a href="mailto:info@trustbuild.it">info@trustbuild.it</a></li>
+        <li><span>PEC</span> <a href="mailto:trustbuildsrl@namirialpec.it">trustbuildsrl@namirialpec.it</a></li>
+        <li><a href="https://www.linkedin.com/company/trustbuild/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <p data-i18n="fCo">© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Rome, Italy. VAT no. 18815491008</p>
+    <p><a href="https://trustbuild.it/privacy" data-i18n="fPriv">Privacy</a><a href="https://trustbuild.it/termini" data-i18n="fTerms">Terms</a></p>
+  </div>
+  <p class="fine" data-i18n="foot">Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Sky photo: Unsplash.</p>
+</footer>
+
+<script src="geo.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
