@@ -18,15 +18,19 @@
   const C = G.area.counts;
   const COPY = {
     en: {
-      skip: 'Skip to the page', nFind: 'Search', nCheck: 'Analyze', nRep: 'Report', nData: 'Data', demo: 'Book a demo', loading: 'Loading Italy', nSteps: 'Steps',
+      skip: 'Skip to the page', nFind: 'Search', nFilter: 'Filter', nCheck: 'Analyze', nRep: 'Report', nData: 'Data', demo: 'Book a demo', loading: 'Loading Italy', nSteps: 'Steps',
       hero: { h: ['Find the right land,', 'check every detail'],
         p: 'Motorway exits, power grid, zoning and constraints: everything you need to choose where to build a logistics park or a data center.', cue: 'Scroll to fly in' },
-      find: { eb: 'Step 1', h: 'Search every parcel in Italy for the area that suits you best',
+      italy: { eb: 'Step 1', h: 'Stop waiting for the broker’s list, find the best plot yourself',
+        p: 'Search every parcel in Italy for the area that suits what you need to build.', ch: 'Example for a logistics park',
+        r: [['all', 'All of Italy'], ['flat', 'Flat land'], ['mw', 'Motorway exit within 10 km'], ['hv', 'High-voltage grid within 2 km']],
+        n: 'Share of the country that is left. Worked out on cells of about 8 km; flat means a slope below 5%.' },
+      find: { eb: 'Step 2', h: 'Filter by everything that matters, from zoning to the power grid',
         p: 'Set the criteria for what you need to build. Only the areas that meet them stay on the map.', ch: 'Your criteria',
         r: [['mw', 'A1 motorway exit', 'within 5 km'], ['hv', 'High-voltage grid', 'within 2 km'], ['flood', 'Flood risk', 'outside P2 and P3'], ['cad', 'Area', '10 ha or more']],
         res: `parcels meet the criteria`, res2: `They form ${C.sites10} areas of 10 ha or more`,
-        own: 'Add a layer', ownP: 'PRG, Natura 2000 or your own' },
-      plot: { eb: 'Step 2', h: 'Open a plot and analyze every aspect of it',
+        mh: 'More filters', more: ['Zoning plan (PRG)', 'Natura 2000', 'Landslide risk', 'Slope', 'Railway', 'Fibre', 'Substations', 'Your own layer'] },
+      plot: { eb: 'Step 3', h: 'Open a plot and analyze every aspect of it',
         p: 'Zoning, constraints, risks, power, access and owners on a single page.', t: 'Plot near Piacenza Sud', st: 'Montale, Piacenza (PC), 3 parcels', ha: '12.9 ha',
         rows: [['Zoning', 'Farmland, industrial next door', 2], ['Constraints', 'Natura 2000 site 4.8 km away'], ['Flood risk', 'Low, outside P2 and P3'],
           ['Power', '132 kV substation next door'], ['Access', 'A1 Piacenza Sud exit, 2.8 km'], ['Owners', '2, one of them a company', 1]],
@@ -44,20 +48,24 @@
         cH: 'Your next site is already on the map', cP: 'Bring your brief and see it live in 30 minutes.',
         fTag: 'Find the right land, check every detail', fProd: 'Products', fPlans: 'Plans', fGare: 'Tenders', fLogin: 'Log in', fCont: 'Contacts', fPriv: 'Privacy', fTerms: 'Terms',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Rome, Italy. VAT no. 18815491008',
-        foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Sky photo: Unsplash.',
+        foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles (Mapzen), from SRTM, GMTED2010 and EU-DEM. Sky photo: Unsplash.',
       },
       map: { ring: '5 km from the A1 exit', sub: 'Substation', ha: '12.9 ha', exit: 'Piacenza Sud', next: 'next door', prod: 'Productive, art. 77', farm: 'Farmland, art. 85', old: 'Old town' },
     },
     it: {
-      skip: 'Vai alla pagina', nFind: 'Cerca', nCheck: 'Analizza', nRep: 'Report', nData: 'Dati', demo: 'Prenota una demo', loading: 'Carico l’Italia', nSteps: 'Passi',
+      skip: 'Vai alla pagina', nFind: 'Cerca', nFilter: 'Filtra', nCheck: 'Analizza', nRep: 'Report', nData: 'Dati', demo: 'Prenota una demo', loading: 'Carico l’Italia', nSteps: 'Passi',
       hero: { h: ['Trova il terreno giusto,', 'verifica ogni dettaglio'],
         p: 'Caselli, rete elettrica, PRG e vincoli: tutto quello che ti serve per scegliere dove costruire un polo logistico o un data center.', cue: 'Scorri per entrare' },
-      find: { eb: 'Passo 1', h: 'Cerca l’area più adatta tra tutte le particelle d’Italia',
+      italy: { eb: 'Passo 1', h: 'Basta aspettare la lista del broker, trova tu il lotto migliore',
+        p: 'Cerca l’area più adatta tra tutte le particelle d’Italia per quello che devi costruire.', ch: 'Esempio per un polo logistico',
+        r: [['all', 'Tutta Italia'], ['flat', 'Terreno pianeggiante'], ['mw', 'Casello entro 10 km'], ['hv', 'Alta tensione entro 2 km']],
+        n: 'Quota del territorio che resta. Calcolo su celle di circa 8 km; pianeggiante vuol dire pendenza sotto il 5%.' },
+      find: { eb: 'Passo 2', h: 'Filtra per tutto quello che conta, dal PRG alla rete elettrica',
         p: 'Imposta i criteri per quello che devi costruire. Sulla mappa restano solo le aree che li rispettano.', ch: 'I tuoi criteri',
         r: [['mw', 'Casello A1', 'entro 5 km'], ['hv', 'Rete ad alta tensione', 'entro 2 km'], ['flood', 'Rischio alluvione', 'fuori da P2 e P3'], ['cad', 'Superficie', 'almeno 10 ha']],
         res: `particelle rispettano i criteri`, res2: `Formano ${C.sites10} aree da almeno 10 ha`,
-        own: 'Aggiungi un livello', ownP: 'PRG, Natura 2000 o uno tuo' },
-      plot: { eb: 'Passo 2', h: 'Apri un terreno e analizzalo in tutti i suoi aspetti',
+        mh: 'Altri filtri', more: ['PRG', 'Natura 2000', 'Rischio frane', 'Pendenza', 'Ferrovia', 'Fibra ottica', 'Cabine primarie', 'Un tuo livello'] },
+      plot: { eb: 'Passo 3', h: 'Apri un terreno e analizzalo in tutti i suoi aspetti',
         p: 'Destinazione urbanistica, vincoli, rischi, rete elettrica, accessi e proprietari in un’unica scheda.', t: 'Terreno vicino a Piacenza Sud', st: 'Montale, Piacenza (PC), 3 particelle', ha: '12,9 ha',
         rows: [['Urbanistica', 'Agricolo, zona produttiva accanto', 2], ['Vincoli', 'Natura 2000 più vicino a 4,8 km'], ['Alluvione', 'Rischio basso, fuori da P2 e P3'],
           ['Rete', 'Cabina primaria 132 kV accanto'], ['Accessi', 'Casello A1 Piacenza Sud a 2,8 km'], ['Proprietari', '2, di cui una società', 1]],
@@ -75,7 +83,7 @@
         cH: 'Il tuo prossimo terreno è già sulla mappa', cP: 'Porta il tuo brief e guardalo dal vivo in 30 minuti.',
         fTag: 'Trova il terreno giusto, verifica ogni dettaglio', fProd: 'Prodotti', fPlans: 'Piani', fGare: 'Gare', fLogin: 'Accedi', fCont: 'Contatti', fPriv: 'Privacy', fTerms: 'Termini',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Roma. P. IVA 18815491008',
-        foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. La riga proprietari è un dato d’esempio. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Foto del cielo: Unsplash.',
+        foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. La riga proprietari è un dato d’esempio. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Altimetria: Terrain Tiles (Mapzen), da SRTM, GMTED2010 ed EU-DEM. Foto del cielo: Unsplash.',
       },
       map: { ring: '5 km dal casello A1', sub: 'Cabina primaria', ha: '12,9 ha', exit: 'Piacenza Sud', next: 'accanto', prod: 'Produttivo, art. 77', farm: 'Agricolo, art. 85', old: 'Centro storico' },
     },
@@ -88,7 +96,8 @@
   // a/b: the stretch of the flight each step covers; at: where in the flight its copy comes in
   const BEATS = [
     { id: 'hero', a: 0, b: .1, at: 0, len: 1500 },
-    { id: 'find', a: .16, b: .635, at: .16, len: 2700 },
+    { id: 'italy', a: .1, b: .16, at: .1, len: 1500 },
+    { id: 'find', a: .2, b: .635, at: .24, len: 2700 },
     { id: 'plot', a: .66, b: 1, at: .64, len: 2100 },
   ];
   const PLS = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
@@ -102,10 +111,14 @@
       case 'hero': return `<h1 class="t" id="film-title">${lines(t.hero.h, 60, 110)}</h1>
         <p class="lede a" data-d="420">${t.hero.p}</p>
         <div class="ctas a hit" data-d="560"><a class="btn" href="#demo">${t.demo}${ARR}</a></div>`;
+      case 'italy': { let from = 100; return `${eb(t.italy.eb)}<h2 class="t a" data-d="60">${t.italy.h}</h2><p class="lede a" data-d="180">${t.italy.p}</p>
+        <div class="card a" data-d="320"><p class="card-h">${t.italy.ch}</p>
+        <ul class="fun">${t.italy.r.map((r, i) => { const to = i ? G.it.share[i - 1] : 100, li = `<li data-from="${from}" data-to="${to}"><i class="swc ${r[0]}" aria-hidden="true"></i><span>${r[1]}</span><b>${to}%</b></li>`; from = to; return li; }).join('')}</ul>
+        <p class="note">${t.italy.n}</p></div>`; }
       case 'find': return `${eb(t.find.eb)}<h2 class="t a" data-d="60">${t.find.h}</h2><p class="lede a" data-d="180">${t.find.p}</p>
         <div class="card a" data-d="320"><p class="card-h">${t.find.ch}</p>
         <ul class="crit">${t.find.r.map((r, i) => `<li class="a" data-d="${420 + i * 170}"><i class="swc ${r[0]}" aria-hidden="true"></i><span>${r[1]}</span><b>${r[2]}</b></li>`).join('')}
-        <li class="add a" data-d="1100"><i class="swc" aria-hidden="true">${PLS}</i><span><b>${t.find.own}</b>${t.find.ownP}</span></li></ul>
+        </ul><div class="more a" data-d="1100"><p>${t.find.mh}</p><ul>${t.find.more.map(x => `<li${/PRG|Natura/.test(x) ? '' : ' class="lc"'}>${x}</li>`).join('')}</ul></div>
         <div class="res a" data-d="1240"><b data-count="${C.parcels10}" data-from="${C.inRing}" data-d="1300">${C.parcels10}</b><p>${t.find.res}<strong>${t.find.res2}</strong></p></div></div>`;
       case 'plot': return `${eb(t.plot.eb)}<h2 class="t a" data-d="60">${t.plot.h}</h2><p class="lede a" data-d="180">${t.plot.p}</p>
         <div class="card a" data-d="320"><div class="plot-h"><div><h3>${t.plot.t}</h3><p>${t.plot.st}</p></div><b class="ha">${t.plot.ha}</b></div>
@@ -221,7 +234,19 @@
   const CITIES = G.cities.map(c => ({ n: c.n, w: W(c.c) }));
   const PLOT_TOP = (() => { let x = 0, y = 0, n = PLOT.length / 2 - 1; for (let i = 0; i < n; i++) { x += PLOT[2 * i]; y += PLOT[2 * i + 1]; } return [x / n, y / n]; })();
   const PLOT_HA = (() => { let e = 0; for (let i = 2; i < PLOT.length; i += 2) if (PLOT[i] > PLOT[e]) e = i; return [(PLOT_TOP[0] + PLOT[e]) / 2, (PLOT_TOP[1] + PLOT[e + 1]) / 2]; })();
-  const PHONE_PINS = ['Piacenza', 'Genova', 'Firenze', 'Roma'];
+  // Italy at a glance: hexagons of about 8 km (0 steep, 1 too far from an exit, 2 too far from the grid, 3 to 5 the areas left), and the 220 and 380 kV lines
+  const ITA = (() => {
+    const g = G.it, rows = [], edge = [], U = 256; let n = 0;
+    for (const [r, c0, s] of g.rows) {
+      const y = -r * g.rh * U, off = r & 1 ? .5 : 0, xs = [], cs = [], rs = [];
+      for (let i = 0; i < s.length; i++) if (s[i] !== '.') { xs.push((c0 + i + off) * g.s * U); cs.push(+s[i]); rs.push((n * 7919 % 997) / 997); n++; }
+      rows.push({ y, xs, cs, rs }); edge.push([xs[0], y], [xs[xs.length - 1], y]);
+    }
+    const lines = l => l.map(o => { const a = new Float64Array(o.length), d = new Float32Array(o.length / 2); let x = 0, y = 0; for (let i = 0; i < o.length; i += 2) { x += o[i]; y += o[i + 1]; a[i] = x * U / 2; a[i + 1] = -y * U / 2; d[i / 2] = Math.hypot(a[i], a[i + 1]) / KM; } return { a, d }; }), hv = lines(g.hv), mw = lines(g.mw);
+    const top = rows[0].y, bot = rows[rows.length - 1].y;
+    return { rows, edge, hv, mw, R: g.s * U / Math.sqrt(3), top, bot };
+  })();
+  const PHONE_PINS = ['Piacenza', 'Roma', 'Napoli'], DESK_SKIP = ['Parma', 'Verona', 'Genova'];
   let NAVY = 96;
   let plotLen = 0; for (let i = 2; i < PLOT.length; i += 2) plotLen += Math.hypot(PLOT[i] - PLOT[i - 2], PLOT[i + 1] - PLOT[i - 1]);
 
@@ -229,15 +254,19 @@
   // One straight flight. The place being flown to keeps the same spot on screen from the clouds to the plot, the camera
   // never turns, and the zoom keeps an even speed. Keys: place in the flight, zoom, tilt from straight down.
   const KEYS = [
-    [0.0000, 5.350, 38.00], [0.0080, 5.350, 38.00], [0.0239, 5.351, 38.00], [0.0436, 5.447, 38.00], [0.0632, 5.680, 38.00], [0.0900, 6.085, 38.00],
-    [0.1121, 6.407, 38.00], [0.1395, 6.779, 38.00], [0.1697, 7.185, 38.00], [0.2019, 7.607, 38.00], [0.2380, 8.030, 38.00], [0.2738, 8.454, 38.00],
-    [0.3045, 8.877, 38.00], [0.3297, 9.300, 38.00], [0.3524, 9.723, 38.00], [0.3750, 10.146, 38.00], [0.3964, 10.570, 38.00], [0.4165, 10.993, 38.00],
-    [0.4344, 11.415, 38.00], [0.4521, 11.821, 38.00], [0.4721, 12.193, 38.00], [0.4954, 12.515, 38.00], [0.5192, 12.779, 38.00], [0.5400, 12.980, 38.00],
-    [0.5564, 13.119, 38.00], [0.5702, 13.203, 38.00], [0.5828, 13.241, 38.00], [0.6000, 13.250, 38.00], [0.6043, 13.254, 38.01], [0.6095, 13.280, 38.09],
-    [0.6181, 13.344, 38.27], [0.6290, 13.454, 38.59], [0.6414, 13.611, 39.05], [0.6550, 13.809, 39.63], [0.6700, 14.036, 40.29], [0.6864, 14.271, 40.97],
-    [0.7035, 14.507, 41.66], [0.7208, 14.743, 42.34], [0.7388, 14.978, 43.03], [0.7572, 15.208, 43.70], [0.7750, 15.420, 44.31], [0.7928, 15.603, 44.85],
-    [0.8102, 15.752, 45.28], [0.8250, 15.864, 45.60], [0.8360, 15.939, 45.82], [0.8445, 15.981, 45.94], [0.8520, 15.997, 45.99], [0.8600, 16.000, 46.00],
-    [1.0000, 16.020, 46.00],
+    [0.0000, 5.050, 38.00], [0.0036, 5.050, 38.00], [0.0102, 5.050, 38.00], [0.0204, 5.051, 38.00], [0.0325, 5.064, 38.00], [0.0457, 5.108, 38.00],
+    [0.0593, 5.188, 38.00], [0.0725, 5.299, 38.00], [0.0846, 5.422, 38.00], [0.0949, 5.542, 38.00], [0.1035, 5.652, 38.00], [0.1111, 5.747, 38.00],
+    [0.1185, 5.823, 38.00], [0.1254, 5.881, 38.00], [0.1310, 5.919, 38.00], [0.1348, 5.940, 38.00], [0.1374, 5.949, 38.00], [0.1400, 5.950, 38.00],
+    [0.1434, 5.952, 38.00], [0.1468, 5.964, 38.00], [0.1506, 5.996, 38.00], [0.1549, 6.054, 38.00], [0.1593, 6.143, 38.00], [0.1641, 6.266, 38.00],
+    [0.1695, 6.424, 38.00], [0.1760, 6.616, 38.00], [0.1835, 6.838, 38.00], [0.1921, 7.087, 38.00], [0.2022, 7.356, 38.00], [0.2142, 7.635, 38.00],
+    [0.2281, 7.915, 38.00], [0.2440, 8.196, 38.00], [0.2627, 8.477, 38.00], [0.2831, 8.758, 38.00], [0.3021, 9.038, 38.00], [0.3199, 9.319, 38.00],
+    [0.3367, 9.600, 38.00], [0.3522, 9.881, 38.00], [0.3665, 10.162, 38.00], [0.3800, 10.442, 38.00], [0.3927, 10.723, 38.00], [0.4049, 11.004, 38.00],
+    [0.4171, 11.285, 38.00], [0.4292, 11.565, 38.00], [0.4415, 11.839, 38.00], [0.4544, 12.100, 38.00], [0.4679, 12.341, 38.00], [0.4818, 12.556, 38.00],
+    [0.4960, 12.743, 38.00], [0.5107, 12.899, 38.00], [0.5258, 13.024, 38.00], [0.5406, 13.118, 38.00], [0.5545, 13.183, 38.00], [0.5673, 13.223, 38.00],
+    [0.5796, 13.243, 38.00], [0.5918, 13.250, 38.00], [0.6000, 13.250, 38.00], [0.6043, 13.254, 38.01], [0.6095, 13.280, 38.09], [0.6181, 13.344, 38.27],
+    [0.6290, 13.454, 38.59], [0.6414, 13.611, 39.05], [0.6550, 13.809, 39.63], [0.6700, 14.036, 40.29], [0.6864, 14.271, 40.97], [0.7035, 14.507, 41.66],
+    [0.7208, 14.743, 42.34], [0.7388, 14.978, 43.03], [0.7572, 15.208, 43.70], [0.7750, 15.420, 44.31], [0.7928, 15.603, 44.85], [0.8102, 15.752, 45.28],
+    [0.8250, 15.864, 45.60], [0.8360, 15.939, 45.82], [0.8445, 15.981, 45.94], [0.8520, 15.997, 45.99], [0.8600, 16.000, 46.00], [1.0000, 16.020, 46.00],
   ];
   function mono(xs, ys) { // monotone cubic Hermite (Fritsch–Carlson)
     const n = xs.length, d = [], m = new Array(n);
@@ -260,7 +289,7 @@
   const KF = [1, 2].map(j => mono(KX, KEYS.map(k => k[j])));
   const FOC = 3; // 1 / tan(fov/2), fov 36.87°
 
-  const ZR = [5.35, 13.25, 16.0]; // zoom at the hero, step 1 and step 2
+  const ZR = [5.05, 5.95, 13.25, 16.0]; // zoom at the hero and at the three steps
   const AIM = [.635, .56]; // where the subject sits on screen, right of the copy
   const aimX = (vw, vh) => vw / vh < .85 ? .5 : vw < 1100 ? .5 + (AIM[0] - .5) * 1.2 : AIM[0];
   const aimY = (p, vw, vh) => vw / vh < .85 ? (PF ? PF.fy(p) : .37) : AIM[1];
@@ -269,33 +298,55 @@
     const Zr = Z, fx = aimX(vw, vh), fy = aimY(p, vw, vh);
     const sc = clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6);
     let tg = [0, 0];
-    Z += sc;
-    if (vw / vh < 0.85 && PF) {
-      // Phones: the search area sits in the middle of the map left free by the copy, at a zoom that shows all of it.
-      // From there the camera goes to the plot in a straight line: its aim point moves in step with its height.
-      const [z0, z1, z2] = ZR, zb = z2 + sc, up = z => 2 ** (17 - z);
-      Z = Zr < z1 ? lerp(z0 + sc, PF.zfit, (Zr - z0) / (z1 - z0)) : lerp(PF.zfit, zb, (Zr - z1) / (z2 - z1));
+    const ph = vw / vh < .85 && PF, [z0, zi, z1, z2] = ZR, zb = z2 + sc, up = z => 2 ** (17 - z);
+    if (IF && Zr < z1) {
+      // The camera falls towards the middle of Italy and stops with the whole country in view. From there the place it flies
+      // to moves in a straight line from its spot on the map of Italy to its spot at the next step, in time with the zoom.
+      const u = clamp((Zr - zi) / (z1 - zi)), end = ph ? PF.zfit : z1 + sc, sub = ph ? TOLL : [0, 0];
+      Z = Zr < zi ? IF.Z - (zi - Zr) : lerp(IF.Z, end, u);
+      const g = unproject(mk([0, 0], (vh / 2) * up(Z) * FOC, pitch * DEG, vw, vh, fx, fy), lerp(IF.S[0], fx * vw, u), lerp(IF.S[1], fy * vh, u));
+      tg = Zr < zi ? IF.T : [sub[0] - g[0], sub[1] - g[1]];
+    } else if (ph) {
+      Z = lerp(PF.zfit, zb, (Zr - z1) / (z2 - z1));
       const w = clamp((up(Z) - up(zb)) / (up(PF.zfit) - up(zb)));
       tg = [TOLL[0] * w, TOLL[1] * w];
-    }
+    } else Z += sc;
     const s = 2 ** (17 - Z), D = (vh / 2) * s * FOC, th = pitch * DEG;
     const cam = mk(tg, D, th, vw, vh, fx, fy);
     cam.Z = Z; cam.Zr = Zr; cam.s = s; cam.pitch = pitch; cam.bearing = 0;
     return cam;
   }
+  // Italy's frame: the zoom and the centre that show the whole country in the part of the window the copy leaves free
+  let IF = null;
+  function frameItaly() {
+    IF = null; if (!BS[1].el) return;
+    const ph = vw / vh < .85, fx = aimX(vw, vh), fy = aimY(0, vw, vh), th = KF[1](0) * DEG, el = BS[1].el, sub = ph ? TOLL : [0, 0];
+    const x0 = ph ? 16 : el.offsetLeft + el.offsetWidth + 24, x1 = vw - (ph ? 16 : 30), y0 = NAVY + (ph ? 0 : 6), y1 = ph ? el.offsetTop - 16 : vh - 34;
+    let Z = 6, tg = W([12.4, 42]);
+    for (let i = 0; i < 12; i++) {
+      const cam = mk(tg, (vh / 2) * 2 ** (17 - Z) * FOC, th, vw, vh, fx, fy); let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+      for (const e of ITA.edge) { const q = proj(cam, e[0], e[1]); if (!q) continue; a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); }
+      const k = Math.min(ph ? (x1 - x0) / (b - a) : Math.min((fx * vw - x0) / (fx * vw - a), (x1 - fx * vw) / (b - fx * vw)), (y1 - y0) / (d - c));
+      const g = unproject(cam, (a + b) / 2, (c + d) / 2), h = unproject(cam, (x0 + x1) / 2, (y0 + y1) / 2);
+      tg = [ph ? tg[0] + g[0] - h[0] : 0, tg[1] + g[1] - h[1]]; Z += clamp(Math.log2(k), -1, 1);
+    }
+    IF = { Z, T: tg, S: proj(mk(tg, (vh / 2) * 2 ** (17 - Z) * FOC, th, vw, vh, fx, fy), sub[0], sub[1]) };
+  }
   let PF = null, scrimC = '', ringAt = -1;
   function framePortrait() {
-    PF = null;
+    PF = null; frameSteps(); frameItaly(); dirty = true;
+  }
+  function frameSteps() {
     if (!(vw / vh < 0.85) || !BS[1].el) return;
-    const xs = [0, .075], ys = [.39, .39], cs = [.5, .5]; let free = vh * .4;
+    const xs = [0, .075], ys = [.39, .39], cs = [.5, .5]; let free = vh * .4, fy = .37;
     for (const b of BS) {
       if (b.id === 'hero') continue;
       const top = b.el.offsetTop, f = clamp((NAVY + top) / 2 / vh, .19, .46);
-      if (b.id === 'find') free = top - NAVY;
+      if (b.id === 'find') { free = top - NAVY; fy = f; }
       xs.push(b.a + .012, Math.min(b.b, 1) - .008); ys.push(f, f); cs.push(top / vh, top / vh);
     }
     const r = Math.max(90, Math.min(.42 * vw, free / 2 / .86 - 14));
-    PF = { fy: () => ys[2], ct: mono(xs, cs), zfit: 17 - Math.log2(5 * KM / r) };
+    PF = { fy: () => fy, ct: mono(xs, cs), zfit: 17 - Math.log2(5 * KM / r) };
   }
   function mk(Tg, D, th, vw, vh, fx, fy) { // the view axis goes through the screen at fx, fy: Tg is drawn there
     const b = 0;
@@ -331,8 +382,10 @@
   /* ---------------- layer schedule (scroll-linked) ---------------- */
   function layers(p) {
     return {
-      mw: ss(.295, .315, p) * (1 - .85 * ss(.64, .72, p)),
-      mwR: ss(.297, .42, p) * 700,
+      mw: ss(1.5, 1.7, tI) * (1 - .85 * ss(.64, .72, p)),
+      mwR: ss(1.5, 3.1, tI) * 1350,
+      cells: 1 - ss(.19, .29, p),
+      hvIt: ss(2.9, 3.1, tI) * (1 - ss(.32, .36, p)),
       rail: ss(.318, .345, p) * (1 - .55 * ss(.40, .42, p)) * (1 - ss(.49, .54, p)),
       hvl: ss(.34, .372, p) * (1 - .4 * ss(.40, .42, p)) * (1 - ss(.66, .72, p)),
       n2k: ss(.362, .39, p) * (1 - .55 * ss(.405, .43, p)) * (1 - ss(.50, .54, p)),
@@ -350,7 +403,7 @@
       power: ss(.71, .785, p),
       subCall: ss(.785, .82, p) * (1 - ss(.868, .885, p)),
       tollArc: ss(.81, .86, p) * (1 - ss(.868, .885, p)),
-      cities: ss(.075, .11, p) * (1 - ss(.2, .27, p)),
+      cities: ss(.085, .12, p) * (1 - ss(.2, .27, p)),
       day: ss(.02, .09, p),
     };
   }
@@ -597,6 +650,62 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
+  /* ---------------- the search over Italy ---------------- */
+  // tI runs once, from the moment the country is in view: all cells, then flat land, then near an exit, then near the grid
+  const TI = [.75, 1.6, 3.0], TI_END = 4.6; let tI = 0;
+  function drawItaly(cam, L) {
+    if (L.cells > .01 && tI > 0) {
+      const e = cam.e, k = cam.k, u = cam.u, foc = FOC * cam.vh / 2, sweep = ITA.top + (ITA.bot - ITA.top) * ss(0, .9, tI) * 1.06;
+      const bins = [[], [], [], []]; // white, and three strengths of orange
+      for (const r of ITA.rows) {
+        if (r.y < sweep) continue;
+        const dy = r.y - e[1], z = k[1] * dy - k[2] * e[2]; if (z > -cam.near) continue;
+        const sc = foc / -z, y = cam.cy - (u[1] * dy - u[2] * e[2]) * sc, R = ITA.R * sc * .9, sq = Math.min(1, Math.abs(u[1]) + .06); if (y < -R || y > vh + R) continue;
+        for (let i = 0; i < r.xs.length; i++) {
+          const x = cam.cx + (r.xs[i] - e[0]) * sc; if (x < -R || x > vw + R) continue;
+          const c = r.cs[i], j = r.rs[i] * .55; let f = 1, b = 0;
+          if (c < 3) f = 1 - ss(0, .45, tI - TI[c] - j); else if (tI > TI[2] + .35 + j) { b = c - 2; f = 1 + .35 * Math.sin(Math.PI * clamp((tI - TI[2] - .35 - j) / .4)); }
+          if (f > .02) bins[b].push(x, y, R * f, sq);
+        }
+      }
+      const cells = (b, c) => {
+        const a = bins[b]; if (!a.length) return;
+        ctx.globalAlpha = L.cells; ctx.fillStyle = c; ctx.beginPath();
+        for (let i = 0; i < a.length; i += 4) {
+          const x = a[i], y = a[i + 1], h = a[i + 2], v = h * a[i + 3], w = h * .866;
+          ctx.moveTo(x, y - v); ctx.lineTo(x + w, y - v / 2); ctx.lineTo(x + w, y + v / 2); ctx.lineTo(x, y + v); ctx.lineTo(x - w, y + v / 2); ctx.lineTo(x - w, y - v / 2); ctx.closePath();
+        }
+        ctx.fill(); ctx.globalAlpha = 1;
+      };
+      cells(0, 'rgba(255,255,255,.5)'); italyLines(cam, L); cells(1, 'rgba(234,88,12,.78)'); cells(2, 'rgba(234,88,12,.9)'); cells(3, '#EA580C');
+    } else italyLines(cam, L);
+  }
+  function italyLines(cam, L) {
+    const near = ss(6.6, 9, cam.Z), thin = PORTRAIT ? .6 : 1, calm = lerp(1, .55, ss(3.6, 4.5, tI) * (1 - near)); // the lines step back once the result is there
+    if (L.mw > .01 && near < .99) { // the regional motorways take over as the camera comes closer
+      ctx.globalAlpha = L.mw * (1 - near) * calm; ctx.strokeStyle = '#fff'; ctx.lineWidth = lerp(1.5 * thin, 3.4, near);
+      for (const l of ITA.mw) { pathWorld(cam, l.a, 0, L.mwR, l.d); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    if (L.hvIt > .01) {
+      const R = 1350 * ss(2.9, 4.2, tI), w = lerp(1.1 * thin, 2.6, near);
+      ctx.globalAlpha = L.hvIt * calm;
+      for (const l of ITA.hv) { pathWorld(cam, l.a, 0, R, l.d); ctx.strokeStyle = 'rgba(10,10,10,.5)'; ctx.lineWidth = w + 1.1; ctx.stroke(); ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = w; ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+  }
+  // the card counts along with the map
+  let itLast = -1;
+  function syncItaly() {
+    if (itLast === tI) return; itLast = tI;
+    BS[1].el.querySelectorAll('.fun li').forEach((li, i) => {
+      const from = +li.dataset.from, to = +li.dataset.to, e = i ? ss(0, 1, tI - TI[i - 1] - .1) : 1, v = lerp(from, to, e), n = li.querySelector('b'), txt = Math.round(v) + '%';
+      li.style.opacity = i ? .38 + .62 * ss(-.1, .3, tI - TI[i - 1]) : 1;
+      li.style.setProperty('--v', (i && e === 0 ? 0 : v) / 100);
+      if (i && e === 0) { if (n.textContent) n.textContent = ''; } else if (n.textContent !== txt) n.textContent = txt;
+    });
+  }
+
   /* ---------------- 2D overlay ---------------- */
   function pathWorld(cam, a, H = 0, upto = Infinity, d = null) {
     ctx.beginPath(); let pen = false;
@@ -670,10 +779,11 @@
     ctx.clearRect(0, 0, vw, vh);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     const t = T().map;
+    drawItaly(cam, L);
     // cities, seen from above the clouds
     if (L.cities > 0.01) {
       for (const c of CITIES) {
-        if (PORTRAIT && !PHONE_PINS.includes(c.n)) continue; // a phone is too narrow for every label
+        if (PORTRAIT ? !PHONE_PINS.includes(c.n) : DESK_SKIP.includes(c.n)) continue; // too close together for every label
         const q = proj(cam, c.w[0], c.w[1]); if (!q || q[1] > (PORTRAIT ? vh * .4 : vh - 96)) continue;
         if (c.n === 'Piacenza') {
           const ph = (time * .6) % 1;
@@ -683,7 +793,7 @@
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, 7); ctx.fill();
           ctx.fillStyle = '#EA580C'; ctx.beginPath(); ctx.arc(q[0], q[1], 4.6, 0, 7); ctx.fill();
           ctx.globalAlpha = 1;
-          label(q[0] + 14, q[1], c.n, { alpha: L.cities, size: 11, bg: '#EA580C', color: '#fff' });
+          label(q[0] + 6, q[1], c.n, { alpha: L.cities, size: 11 });
         } else {
           ctx.globalAlpha = L.cities;
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], q[1], 3.4, 0, 7); ctx.fill();
@@ -725,7 +835,7 @@
     // motorways: region-wide, revealed outward from the plot; near detail when close
     const nearT = ss(11.8, 12.8, cam.Z);
     if (L.mw > 0.01) {
-      const ra = L.mw * (1 - nearT);
+      const ra = L.mw * (1 - nearT) * ss(6.6, 8.6, cam.Z);
       if (ra > 0.01) {
         ctx.globalAlpha = ra;
         for (const pass of [0, 1]) {
@@ -836,7 +946,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 4; ctx.stroke();
       ctx.restore();
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
-      if (L.extrude > .55) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 20 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) });
+      if (L.extrude > .55 && !PORTRAIT) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 20 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) });
     }
     // substation callout
     if (L.subCall > 0.01) {
@@ -844,7 +954,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       pathWorld(cam, SUBPOLY); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.globalAlpha = 1;
       if (PORTRAIT) pin(cam, SUBC[0], SUBC[1], 0, '132 kV', { up: 26, left: 1, alpha: L.subCall });
-      else pin(cam, SUBC[0], SUBC[1], 0, `${t.sub}, 132 kV`, { up: 74, left: 1, alpha: L.subCall });
+      else pin(cam, SUBC[0], SUBC[1], 0, vw < 1400 ? '132 kV' : `${t.sub}, 132 kV`, { up: 74, left: 1, alpha: L.subCall });
     }
     // line to the A1 exit: low arc from the plot to the toll, labels kept on screen
     if (L.tollArc > 0.01) {
@@ -1082,34 +1192,36 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   }
 
   /* ---------------- steps ----------------
-     One gesture is one step: hero, search, analyze, then the page. The camera flies by itself and the visitor
+     One gesture is one step: hero, Italy, filters, plot, then the page. The camera flies by itself and the visitor
      cannot rest in between. The film is one screen tall; the page starts right under it. */
   const film = document.getElementById('film'), nav = document.getElementById('nav');
   let pS = 0, dirty = true, clock = 0, lastT = performance.now();
   let cur = 0, run = null, gliding = null, unlockAt = 0;
-  const REST = [0, .60, .86];
-  // seconds → place in the flight: to step 1, step 1 to step 2, and straight to step 2. The next gesture counts from "free", when the camera has all but landed.
-  const FLY = [null,
-    { k: [[0, 0], [0.35, 0.008], [1.55, 0.09], [2.05, 0.18], [2.55, 0.295], [2.95, 0.36], [3.3, 0.41], [3.75, 0.465], [4.25, 0.54], [4.9, 0.6]], free: .55 },
-    { k: [[0, 0.6], [0.35, 0.612], [0.9, 0.655], [1.45, 0.715], [1.95, 0.775], [2.4, 0.825], [3, 0.86]], free: .835 },
-    { k: [[0, 0], [0.35, 0.008], [1, 0.0404], [1.25, 0.0595], [1.5, 0.0852], [1.75, 0.1237], [2, 0.1744], [2.25, 0.2334], [2.5, 0.2927], [2.75, 0.3371], [3, 0.3759], [3.25, 0.4119], [3.5, 0.4432], [3.75, 0.4828], [4, 0.5516], [4.25, 0.6551], [4.5, 0.7052], [4.75, 0.753], [5, 0.7943], [5.25, 0.8281], [5.5, 0.8472], [5.7, 0.86]], free: .835 }];
-  for (const f of FLY) if (f) { f.at = mono(f.k.map(x => x[0]), f.k.map(x => x[1])); f.end = f.k[f.k.length - 1][0]; }
+  const REST = [0, .14, .60, .86], LAST = 3;
+  // seconds → place in the flight, for every pair of steps. The next gesture counts from "free", when the camera has all but landed.
+  const FLY = {
+    '01': { k: [[0, 0], [0.35, 0.008], [1.7, 0.09], [2.25, 0.113], [2.8, 0.131], [3.4, 0.14]], free: 0.128 },
+    '12': { k: [[0, 0.14], [0.5, 0.152], [1.2, 0.176], [1.7, 0.206], [2.1, 0.244], [2.5, 0.296], [2.9, 0.342], [3.3, 0.38], [3.7, 0.413], [4.15, 0.45], [4.65, 0.496], [5.2, 0.55], [5.8, 0.6]], free: 0.55 },
+    '23': { k: [[0, 0.6], [0.35, 0.612], [0.9, 0.655], [1.45, 0.715], [1.95, 0.775], [2.4, 0.825], [3, 0.86]], free: 0.835 },
+    '02': { k: [[0, 0], [0.35, 0.008], [0.7, 0.0263], [1.1, 0.0525], [1.5, 0.0787], [1.58, 0.0835], [1.66, 0.0881], [1.74, 0.0928], [1.82, 0.0975], [1.9, 0.1026], [1.98, 0.1082], [2.06, 0.1152], [2.14, 0.1249], [2.22, 0.1479], [2.3, 0.156], [2.38, 0.161], [2.46, 0.1654], [2.54, 0.1697], [2.62, 0.1741], [2.7, 0.1787], [2.78, 0.1834], [2.86, 0.1883], [2.94, 0.1935], [3.02, 0.1988], [3.1, 0.2045], [3.18, 0.2107], [3.26, 0.2173], [3.34, 0.2245], [3.42, 0.2321], [3.5, 0.2403], [3.58, 0.2492], [3.66, 0.259], [3.74, 0.2692], [3.82, 0.2798], [3.9, 0.2899], [3.98, 0.2996], [4.06, 0.309], [4.14, 0.318], [4.22, 0.3268], [4.3, 0.3354], [4.38, 0.3436], [4.46, 0.3514], [4.54, 0.3589], [4.62, 0.3662], [4.7, 0.3732], [4.78, 0.3801], [4.86, 0.3867], [4.94, 0.3932], [5.02, 0.3994], [5.1, 0.4056], [5.18, 0.4119], [5.26, 0.4182], [5.34, 0.4244], [5.42, 0.4307], [5.5, 0.4371], [5.58, 0.4437], [5.66, 0.4506], [5.74, 0.4577], [5.82, 0.465], [5.9, 0.4725], [5.98, 0.4802], [6.06, 0.488], [6.14, 0.4958], [6.22, 0.5039], [6.3, 0.5122], [6.38, 0.5206], [6.46, 0.529], [6.54, 0.5374], [6.62, 0.5454], [6.7, 0.5531], [6.78, 0.5605], [6.86, 0.5676], [6.94, 0.5746], [7.02, 0.5813], [7.1, 0.5876], [7.23, 0.6]], free: 0.55 },
+    '03': { k: [[0, 0], [0.35, 0.008], [0.7, 0.0263], [1.1, 0.0525], [1.5, 0.0787], [1.58, 0.0835], [1.66, 0.0881], [1.74, 0.0928], [1.82, 0.0977], [1.9, 0.1028], [1.98, 0.1086], [2.06, 0.116], [2.14, 0.1264], [2.22, 0.1497], [2.3, 0.1571], [2.38, 0.162], [2.46, 0.1665], [2.54, 0.171], [2.62, 0.1757], [2.7, 0.1806], [2.78, 0.1856], [2.86, 0.1909], [2.94, 0.1965], [3.02, 0.2024], [3.1, 0.2087], [3.18, 0.2156], [3.26, 0.2231], [3.34, 0.2311], [3.42, 0.2398], [3.5, 0.2492], [3.58, 0.2596], [3.66, 0.2705], [3.74, 0.2817], [3.82, 0.2923], [3.9, 0.3025], [3.98, 0.3123], [4.06, 0.3218], [4.14, 0.3311], [4.22, 0.34], [4.3, 0.3484], [4.38, 0.3565], [4.46, 0.3643], [4.54, 0.3718], [4.62, 0.3791], [4.7, 0.3862], [4.78, 0.3931], [4.86, 0.3997], [4.94, 0.4063], [5.02, 0.413], [5.1, 0.4196], [5.18, 0.4262], [5.26, 0.4329], [5.34, 0.4398], [5.42, 0.4471], [5.5, 0.4549], [5.58, 0.4633], [5.66, 0.4725], [5.74, 0.4828], [5.82, 0.4943], [5.9, 0.5083], [5.98, 0.5266], [6.06, 0.5544], [6.14, 0.6171], [6.22, 0.6319], [6.3, 0.6436], [6.38, 0.6541], [6.46, 0.6642], [6.54, 0.6745], [6.62, 0.6852], [6.7, 0.6962], [6.78, 0.7073], [6.86, 0.7182], [6.94, 0.7291], [7.02, 0.7397], [7.1, 0.7501], [7.18, 0.7601], [7.26, 0.7697], [7.34, 0.7791], [7.42, 0.7884], [7.5, 0.7976], [7.58, 0.8065], [7.66, 0.8146], [7.74, 0.822], [7.82, 0.8284], [7.9, 0.8337], [7.98, 0.8384], [8.06, 0.8425], [8.14, 0.8463], [8.22, 0.8499], [8.3, 0.8538], [8.43, 0.86]], free: 0.835 },
+    '13': { k: [[0, 0.14], [0.08, 0.1418], [0.16, 0.1443], [0.24, 0.1464], [0.32, 0.1487], [0.4, 0.1513], [0.48, 0.154], [0.56, 0.1568], [0.64, 0.1596], [0.72, 0.1626], [0.8, 0.1658], [0.88, 0.1693], [0.96, 0.1731], [1.04, 0.1774], [1.12, 0.182], [1.2, 0.1869], [1.28, 0.1923], [1.36, 0.1981], [1.44, 0.2043], [1.52, 0.2111], [1.6, 0.2184], [1.68, 0.2264], [1.76, 0.235], [1.84, 0.2442], [1.92, 0.2546], [2, 0.2656], [2.08, 0.2772], [2.16, 0.2884], [2.24, 0.2991], [2.32, 0.3094], [2.4, 0.3193], [2.48, 0.329], [2.56, 0.3382], [2.64, 0.3471], [2.72, 0.3555], [2.8, 0.3636], [2.88, 0.3714], [2.96, 0.379], [3.04, 0.3863], [3.12, 0.3934], [3.2, 0.4002], [3.28, 0.4071], [3.36, 0.414], [3.44, 0.4209], [3.52, 0.4277], [3.6, 0.4347], [3.68, 0.4419], [3.76, 0.4496], [3.84, 0.4579], [3.92, 0.4669], [4, 0.4768], [4.08, 0.4879], [4.16, 0.5009], [4.24, 0.5173], [4.32, 0.5404], [4.4, 0.6086], [4.48, 0.6271], [4.56, 0.64], [4.64, 0.6511], [4.72, 0.6616], [4.8, 0.6722], [4.88, 0.6832], [4.96, 0.6945], [5.04, 0.706], [5.12, 0.7172], [5.2, 0.7283], [5.28, 0.7392], [5.36, 0.7498], [5.44, 0.76], [5.52, 0.7698], [5.6, 0.7794], [5.68, 0.7888], [5.76, 0.7981], [5.84, 0.8071], [5.92, 0.8153], [6, 0.8227], [6.08, 0.829], [6.16, 0.8343], [6.24, 0.839], [6.32, 0.8431], [6.4, 0.8469], [6.48, 0.8505], [6.67, 0.86]], free: 0.835 },
+  };
+  for (const f of Object.values(FLY)) { f.at = mono(f.k.map(x => x[0]), f.k.map(x => x[1])); f.end = f.k[f.k.length - 1][0]; }
   const timeOf = (f, p) => { let a = 0, b = f.end; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (f.at(m) < p) a = m; else b = m; } return (a + b) / 2; };
-  function settle(n) { cur = n; run = null; pS = REST[n]; for (const [i, b] of BS.entries()) { b.act = b.vis = i === n ? 1 : 0; b.last = -1; } BS[0].act = 1; hud(); dirty = true; }
+  function settle(n) { cur = n; run = null; pS = REST[n]; for (const [i, b] of BS.entries()) { b.act = b.vis = i === n ? 1 : 0; b.last = -1; } BS[0].act = 1; tI = n ? TI_END : 0; hud(); dirty = true; }
   function go(n) {
     if (n === cur && !run) return;
     if (RM) { settle(n); unlockAt = performance.now() + 900; return; }
     const from = pS, back = REST[n] < pS; cur = n; hud(); dirty = true;
-    const [, a, b, c] = FLY, M = REST[1];
     if (!back) {
-      const two = n === 2 && from >= M - .08, f = two ? b : n === 1 ? a : c;
-      const t0 = two && from <= M ? 0 : timeOf(f, from);
-      const off = from - f.at(t0);
+      let m = 0; for (let i = 1; i < n; i++) if (from >= REST[i] - (i === 1 ? .025 : .08)) m = i; // the step it leaves from
+      const f = FLY[`${m}${n}`], t0 = from <= REST[m] ? 0 : timeOf(f, from), off = from - f.at(t0);
       run = { t: 0, end: f.end - t0, lock: Math.max(.8, timeOf(f, f.free) - t0), f: t => f.at(t0 + t) + off * (1 - ss(0, .9, t)) };
     } else {
       // the way back is the same flight in reverse, a little faster
-      const v = 1.45, two = n === 1, f = two ? b : from <= M ? a : c;
-      const t0 = timeOf(f, from), end = Math.max(.9, t0 / v);
+      let m = LAST; for (let i = LAST; i > n; i--) if (from <= REST[i] + 1e-4) m = i;
+      const f = FLY[`${n}${m}`], v = 1.45, t0 = timeOf(f, from), end = Math.max(.9, t0 / v);
       run = { t: 0, end, lock: end - .15, f: t => f.at(Math.max(0, t0 * (1 - t / end))) };
     }
   }
@@ -1121,7 +1233,9 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       if (was < run.lock && run.t >= run.lock) unlockAt = performance.now();
       if (run.t >= run.end) { pS = REST[cur]; run = null; }
     }
-    updateBeats(pS, dt);
+    // the search starts when the country is in view, ends quickly if the visitor moves on, and stays done until the hero
+    if (RM) tI = cur ? TI_END : 0; else if (pS > .108 && tI < TI_END) tI = Math.min(TI_END, tI + dt * (cur === 1 ? 1 : 4)); else if (cur === 0 && pS < .07) tI = 0;
+    updateBeats(pS, dt); syncItaly();
     let cam = camera(pS, vw, vh);
     if (sgl && pS < DIVE) cam = diveCam(pS, cam); lastCam = cam; // through the clouds the map shares the sky camera
     const L = layers(pS);
@@ -1157,7 +1271,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     if (locked()) return true;
     const y = scrollY, H = filmH();
     if (y > 1 && y < H - 1) { glide(dir > 0 ? H : 0); return true; }
-    if (dir > 0) { if (cur < 2) go(cur + 1); else glide(H); return true; }
+    if (dir > 0) { if (cur < LAST) go(cur + 1); else glide(H); return true; }
     if (cur > 0) { go(cur - 1); return true; }
     return false;
   }
@@ -1231,7 +1345,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   function onScroll() {
     const y = scrollY; if (Math.abs(y - lastY) > .5) down = y > lastY; lastY = y;
     navState();
-    if (y >= filmH() - 1 && (cur !== 2 || run) && !(gliding && gliding.keep)) settle(2); // coming back up from the page, the film waits on the plot
+    if (y >= filmH() - 1 && (cur !== LAST || run) && !(gliding && gliding.keep)) settle(LAST); // coming back up from the page, the film waits on the plot
     if (!gliding) idle();
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -1254,7 +1368,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
 
   resize();
   applyLang(LANG);
-  if (scrollY > filmH() / 2) settle(2);
+  if (scrollY > filmH() / 2) settle(LAST);
   navState();
   if (!CAPTURE) requestAnimationFrame(t => { lastT = t; loop(t); });
 
@@ -1264,6 +1378,6 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   window.__go = n => go(n);                                   // start the flight to a step
   window.__tick = dtMs => { clock += dtMs / 1000; frame(dtMs / 1000); return pS; }; // advance everything by dtMs
   window.__settle = n => { settle(n); frame(0); };            // jump to a step at rest
-  window.__state = () => ({ cur, p: pS, y: Math.round(scrollY), flying: !!run, aim: lastCam && [proj(lastCam, 0, 0), proj(lastCam, TOLL[0], TOLL[1])], z: lastCam && lastCam.Z, tilt: lastCam && lastCam.pitch, bearing: lastCam && lastCam.bearing, gliding: !!gliding });
+  window.__state = () => ({ cur, p: pS, y: Math.round(scrollY), flying: !!run, aim: lastCam && [proj(lastCam, 0, 0), proj(lastCam, TOLL[0], TOLL[1])], z: lastCam && lastCam.Z, it: lastCam && [Math.min, Math.max].map(f => ITA.edge.map(e => proj(lastCam, e[0], e[1])).reduce((a, q) => q ? [f(a[0], q[0]), f(a[1], q[1])] : a, f === Math.min ? [1e9, 1e9] : [-1e9, -1e9]).map(Math.round)), tI, tilt: lastCam && lastCam.pitch, bearing: lastCam && lastCam.bearing, gliding: !!gliding });
   window.__lang = l => applyLang(l);
 })();
