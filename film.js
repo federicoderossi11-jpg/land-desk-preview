@@ -18,116 +18,62 @@
   const C = G.area.counts;
   const COPY = {
     en: {
-      skip: 'Skip the film', nFind: 'Find', nCheck: 'Check', nWho: 'Who it’s for', nData: 'Data', demo: 'Book a demo', loading: 'Loading Italy',
-      prog: ['Italy', 'Po Valley', 'Piacenza Sud', 'The plot'],
-      hero: { h: ['Find the right plot', 'Then check <em>every detail</em>'],
-        p: 'From 34.7 million parcels in Italy to the one you need.', cue: 'Scroll to fly in' },
-      glance: { eb: 'Land Desk at a glance', h: ['One map', 'Two jobs'],
-        j: [['Find', 'Look for the plot that fits your brief'], ['Check', 'Analyze every limit on it before you commit']] },
-      layers: { eb: 'Find', h: ['All the layers,', 'plus your own'],
-        l: ['Motorways', 'Railways', 'HV grid', 'Natura 2000', 'Flood zones', 'PRG zoning', 'Cadastre'], more: '20 more',
-        own: 'Your own layer', rule: '10 ha or more, no flood risk, near the grid' },
-      area: { eb: 'Find', h: [`${C.pass} parcels`, 'fit the brief'],
-        s: [['~15,600', 'parcels within 5 km of the exit', 15600, '~'], [String(C.pass), 'pass every filter', C.pass, ''], [String(C.sites10), 'areas of 10 ha or more', C.sites10, '']],
-        n: 'Real data from the cadastre, ISPRA and OpenStreetMap.' },
-      check: { t: 'Plot near Piacenza Sud', st: 'Montale, Piacenza (PC)', pill: '12.9 ha',
-        rows: [['Zoning', 'Farmland, art. 85. Industrial zone next door', 'Comune di Piacenza, RUE P2.00', 2],
-          ['Flood risk', 'Low, outside P2 and P3', 'ISPRA IdroGEO'],
-          ['Grid', 'Montale 132 kV substation, next door', 'OpenStreetMap'], ['A1 exit', 'Piacenza Sud, 2.8 km', 'OpenStreetMap'],
-          ['Area', '12.9 ha in 3 parcels', 'Agenzia delle Entrate'],
-          ['Owners', '2, one of them a company', 'Sample', 1]],
-        n: 'Real field, real data. The owners row is a sample.' },
-      more: { eb: 'Check', h: ['And there’s more', 'on every plot'],
-        tags: ['Slope', 'Heritage', 'Fibre', 'Landslides', 'Land value', 'Soil', 'Planned roads', 'Seismic risk', 'Contamination', 'Solar yield', 'Auctions', 'Old aerial photos', 'Airports', 'Building fees', 'Parcel history', 'Street access'] },
+      skip: 'Skip to the page', nFind: 'Search', nCheck: 'Analyze', nRep: 'Report', nData: 'Data', demo: 'Book a demo', loading: 'Loading Italy', nSteps: 'Steps',
+      hero: { h: ['Find the right land,', 'check every detail'],
+        p: 'Motorway exits, power grid, zoning and constraints: everything you need to choose where to build a logistics park or a data center.', cue: 'Scroll to fly in' },
+      find: { eb: 'Step 1', h: 'Search every parcel in Italy for the area that suits you best',
+        p: 'Set the criteria for what you need to build. Only the areas that meet them stay on the map.', ch: 'Your criteria',
+        r: [['mw', 'A1 motorway exit', 'within 5 km'], ['hv', 'High-voltage grid', 'within 2 km'], ['flood', 'Flood risk', 'outside P2 and P3'], ['cad', 'Area', '10 ha or more']],
+        res: `parcels meet the criteria`, res2: `They form ${C.sites10} areas of 10 ha or more`,
+        own: 'Add a layer', ownP: 'PRG, Natura 2000 or your own' },
+      plot: { eb: 'Step 2', h: 'Open a plot and analyze every aspect of it',
+        p: 'Zoning, constraints, risks, power, access and owners on a single page.', t: 'Plot near Piacenza Sud', st: 'Montale, Piacenza (PC), 3 parcels', ha: '12.9 ha',
+        rows: [['Zoning', 'Farmland, industrial next door', 2], ['Constraints', 'Natura 2000 site 4.8 km away'], ['Flood risk', 'Low, outside P2 and P3'],
+          ['Power', '132 kV substation next door'], ['Access', 'A1 Piacenza Sud exit, 2.8 km'], ['Owners', '2, one of them a company', 1]],
+        smp: 'sample', more: 'Slope, heritage, fibre, landslides, value and more',
+        n: 'Data: Comune di Piacenza, Regione Emilia-Romagna, ISPRA, OpenStreetMap.' },
       after: {
-        glK: 'Land Desk at a glance',
-        glH: 'The map where logistics and data center developers find their next site in Italy <span>and check every limit on it before they commit</span>',
-        g1H: 'Look for the plot that fits your brief', g1P: 'Say what you build. Land Desk screens every parcel in the area and keeps the ones that fit.', g1L: 'How Find works',
-        g2H: 'Analyze it before you commit', g2P: 'Open a plot and read zoning, flood risk, grid, motorway access and owners on one page, each with its source.', g2L: 'How Check works',
-        fH: 'Start with what you build <span>and let the map do the search</span>',
-        f1H: 'Your brief becomes the search', f1P: 'Size, distance from the exit, power, risk. Land Desk reads every parcel in the area and keeps the ones that fit.',
-        f1C: 'Example search around the A1 exit Piacenza Sud. Real data from the cadastre, ISPRA and OpenStreetMap.',
-        f2H: 'All the layers, plus your own', f2P: 'Switch on what matters, then build the layer that follows your brief.',
-        cHd: 'Pick a plot <span>and read everything about it on one page</span>',
-        c1H: 'One page for every plot', c1P: '12.9 ha with a substation next door and the A1 exit 2.8 km away. Every row says where it comes from.',
-        pK: 'What’s inside', pH: 'Four tools on one map <span>from the first search to the report you share</span>', p1T: 'Search by brief',
-        pN: 'Example around the A1 exit Piacenza Sud. Real data from the cadastre, ISPRA and OpenStreetMap.',
-        rH: 'Your report, ready to share', rP: 'Every row with its source and date.', rD: '21 Dec 2026', rT: 'Due diligence report',
-        yK: 'Why Land Desk', yH: 'Every source on one map, <span>every parcel screened against your brief</span>',
-        yA: 'The usual way', yB: 'With Land Desk',
-        y: [['One plot at a time, from a broker’s list', 'Every parcel in the area, screened at once'],
-          ['Cadastre, ISPRA, Terna and the Comune, each on its own portal', 'All the layers on one map, plus your own'],
-          ['Zoning rules read PDF by PDF', 'Zoning, flood risk, grid and owners on one page'],
-          ['Findings spread across emails and spreadsheets', 'A report with source and date on every row']],
-        whoK: 'Who it’s for', whoH: 'Built for the developers <span>who choose where Italy builds next</span>', wL: 'What you screen for',
-        logT: 'Logistics developers', logP: 'Close to the exit and out of the water.',
-        logR: ['Motorway exits and planned roads', 'Flood and landslide zones', 'PRG zoning, rule by rule', 'The owners behind every parcel'],
+        repH: 'Share the analysis with your team and management', repP: 'Download the plot report as a PDF, with maps, critical points and sources.', repB: 'Download an example report', repF: 'PDF, 3 pages',
+        repA: 'First page of the example report on a plot near Piacenza Sud', repA2: 'Second page of the example report, with every check and its source',
+        logT: 'For a logistics park', logP: 'Distance from motorway exits and railways, plot shape, industrial zoning and residents within 30 km.',
         logC: 'Le Mose logistics park, Piacenza',
-        dcT: 'Data center developers', dcP: 'Power comes first.',
-        dcR: ['Substations and lines from 132 kV', 'Authorised Terna stations', 'Data center grid requests by province', 'Fibre, seismic risk and airports'],
+        dcT: 'For a data center', dcP: 'Primary substations, high-voltage lines, authorised Terna stations and grid connection requests by province.',
         dcC: 'Montale 132 kV substation, Piacenza',
-        srcK: 'Data', srcH: 'Official Italian data, <span>all on one map</span>',
+        srcH: 'Official Italian data, all on one map',
         s1: 'Cadastre and parcels', s2: 'Flood and landslides', s3: 'Grid and planned stations', s4b: 'Comuni', s4: 'PRG zoning rules', s5: 'Base maps', s6: 'Landscape constraints', s7: 'Property values', s8b: 'Registro imprese', s8: 'Owner companies',
         cH: 'Your next site is already on the map', cP: 'Bring your brief and see it live in 30 minutes.',
-        fTag: 'Find the right plot in Italy, then check every detail.', fProd: 'Products', fPlans: 'Plans', fGare: 'Tenders', fLogin: 'Log in', fCont: 'Contacts', fPriv: 'Privacy', fTerms: 'Terms',
+        fTag: 'Find the right land, check every detail', fProd: 'Products', fPlans: 'Plans', fGare: 'Tenders', fLogin: 'Log in', fCont: 'Contacts', fPriv: 'Privacy', fTerms: 'Terms',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Rome, Italy. VAT no. 18815491008',
         foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Sky photo: Unsplash.',
       },
       map: { ring: '5 km from the A1 exit', sub: 'Substation', ha: '12.9 ha', exit: 'Piacenza Sud', next: 'next door', prod: 'Productive, art. 77', farm: 'Farmland, art. 85', old: 'Old town' },
     },
     it: {
-      skip: 'Salta il film', nFind: 'Trova', nCheck: 'Verifica', nWho: 'Per chi è', nData: 'Dati', demo: 'Prenota una demo', loading: 'Carico l’Italia',
-      prog: ['Italia', 'Pianura Padana', 'Piacenza Sud', 'Il terreno'],
-      hero: { h: ['Trova il terreno giusto', 'Poi verifica <em>ogni dettaglio</em>'],
-        p: 'Da 34,7 milioni di particelle in Italia a quella che ti serve.', cue: 'Scorri per entrare' },
-      glance: { eb: 'Land Desk in breve', h: ['Una mappa', 'Due mosse'],
-        j: [['Trova', 'Cerca il terreno adatto al tuo brief'], ['Verifica', 'Analizza ogni vincolo prima di impegnarti']] },
-      layers: { eb: 'Trova', h: ['Tutti i layer,', 'più il tuo'],
-        l: ['Autostrade', 'Ferrovie', 'Rete AT', 'Natura 2000', 'Alluvioni', 'PRG', 'Catasto'], more: 'altri 20',
-        own: 'Il tuo layer', rule: 'Almeno 10 ha, niente alluvioni, vicino alla rete' },
-      area: { eb: 'Trova', h: [`${C.pass} particelle`, 'rispettano il brief'],
-        s: [['~15.600', 'particelle entro 5 km dal casello', 15600, '~'], [String(C.pass), 'superano tutti i filtri', C.pass, ''], [String(C.sites10), 'aree da 10 ha o più', C.sites10, '']],
-        n: 'Dati reali da catasto, ISPRA e OpenStreetMap.' },
-      check: { t: 'Terreno vicino a Piacenza Sud', st: 'Montale, Piacenza (PC)', pill: '12,9 ha',
-        rows: [['Urbanistica', 'Agricolo, art. 85. Zona produttiva accanto', 'Comune di Piacenza, RUE P2.00', 2],
-          ['Alluvione', 'Rischio basso, fuori da P2 e P3', 'ISPRA IdroGEO'],
-          ['Rete', 'Cabina primaria Montale 132 kV, accanto', 'OpenStreetMap'], ['Casello A1', 'Piacenza Sud, 2,8 km', 'OpenStreetMap'],
-          ['Superficie', '12,9 ha in 3 particelle', 'Agenzia delle Entrate'],
-          ['Proprietari', '2, di cui una società', 'Esempio', 1]],
-        n: 'Terreno reale, dati reali. La riga proprietari è un esempio.' },
-      more: { eb: 'Verifica', h: ['E c’è molto altro', 'su ogni terreno'],
-        tags: ['Pendenza', 'Beni culturali', 'Fibra', 'Frane', 'Valore del terreno', 'Suolo', 'Strade previste', 'Rischio sismico', 'Siti contaminati', 'Resa solare', 'Aste', 'Foto aeree storiche', 'Aeroporti', 'Oneri', 'Storia catastale', 'Accesso stradale'] },
+      skip: 'Vai alla pagina', nFind: 'Cerca', nCheck: 'Analizza', nRep: 'Report', nData: 'Dati', demo: 'Prenota una demo', loading: 'Carico l’Italia', nSteps: 'Passi',
+      hero: { h: ['Trova il terreno giusto,', 'verifica ogni dettaglio'],
+        p: 'Caselli, rete elettrica, PRG e vincoli: tutto quello che ti serve per scegliere dove costruire un polo logistico o un data center.', cue: 'Scorri per entrare' },
+      find: { eb: 'Passo 1', h: 'Cerca l’area più adatta tra tutte le particelle d’Italia',
+        p: 'Imposta i criteri per quello che devi costruire. Sulla mappa restano solo le aree che li rispettano.', ch: 'I tuoi criteri',
+        r: [['mw', 'Casello A1', 'entro 5 km'], ['hv', 'Rete ad alta tensione', 'entro 2 km'], ['flood', 'Rischio alluvione', 'fuori da P2 e P3'], ['cad', 'Superficie', 'almeno 10 ha']],
+        res: `particelle rispettano i criteri`, res2: `Formano ${C.sites10} aree da almeno 10 ha`,
+        own: 'Aggiungi un livello', ownP: 'PRG, Natura 2000 o uno tuo' },
+      plot: { eb: 'Passo 2', h: 'Apri un terreno e analizzalo in tutti i suoi aspetti',
+        p: 'Destinazione urbanistica, vincoli, rischi, rete elettrica, accessi e proprietari in un’unica scheda.', t: 'Terreno vicino a Piacenza Sud', st: 'Montale, Piacenza (PC), 3 particelle', ha: '12,9 ha',
+        rows: [['Urbanistica', 'Agricolo, zona produttiva accanto', 2], ['Vincoli', 'Natura 2000 più vicino a 4,8 km'], ['Alluvione', 'Rischio basso, fuori da P2 e P3'],
+          ['Rete', 'Cabina primaria 132 kV accanto'], ['Accessi', 'Casello A1 Piacenza Sud a 2,8 km'], ['Proprietari', '2, di cui una società', 1]],
+        smp: 'esempio', more: 'Pendenza, beni culturali, fibra, frane e altro',
+        n: 'Dati: Comune di Piacenza, Regione Emilia-Romagna, ISPRA, OpenStreetMap.' },
       after: {
-        glK: 'Land Desk in breve',
-        glH: 'La mappa dove chi sviluppa logistica e data center trova il prossimo sito in Italia <span>e ne verifica ogni vincolo prima di impegnarsi</span>',
-        g1H: 'Cerca il terreno adatto al tuo brief', g1P: 'Di’ cosa costruisci. Land Desk legge ogni particella della zona e tiene quelle giuste.', g1L: 'Come funziona Trova',
-        g2H: 'Analizzalo prima di impegnarti', g2P: 'Apri un terreno e leggi urbanistica, rischio alluvione, rete, casello e proprietari in una pagina, ognuno con la sua fonte.', g2L: 'Come funziona Verifica',
-        fH: 'Parti da quello che costruisci <span>e lascia la ricerca alla mappa</span>',
-        f1H: 'Il tuo brief diventa la ricerca', f1P: 'Superficie, distanza dal casello, rete, rischio. Land Desk legge ogni particella della zona e tiene quelle giuste.',
-        f1C: 'Ricerca d’esempio intorno al casello A1 Piacenza Sud. Dati reali da catasto, ISPRA e OpenStreetMap.',
-        f2H: 'Tutti i layer, più il tuo', f2P: 'Accendi quello che conta, poi crea il layer che segue il tuo brief.',
-        cHd: 'Scegli un terreno <span>e leggi tutto in una pagina</span>',
-        c1H: 'Una pagina per ogni terreno', c1P: '12,9 ha con la cabina primaria accanto e il casello A1 a 2,8 km. Ogni riga dice da dove arriva.',
-        pK: 'Cosa c’è dentro', pH: 'Quattro strumenti su una mappa <span>dalla prima ricerca al report da condividere</span>', p1T: 'Ricerca da brief',
-        pN: 'Esempio intorno al casello A1 Piacenza Sud. Dati reali da catasto, ISPRA e OpenStreetMap.',
-        rH: 'Il tuo report, pronto da condividere', rP: 'Ogni riga con fonte e data.', rD: '21 dic 2026', rT: 'Report di due diligence',
-        yK: 'Perché Land Desk', yH: 'Tutte le fonti su una mappa, <span>ogni particella confrontata con il tuo brief</span>',
-        yA: 'Il metodo solito', yB: 'Con Land Desk',
-        y: [['Un terreno alla volta, dalla lista di un mediatore', 'Tutte le particelle della zona, filtrate in una volta'],
-          ['Catasto, ISPRA, Terna e Comune, ognuno sul suo portale', 'Tutti i layer su una mappa, più il tuo'],
-          ['Norme urbanistiche lette PDF per PDF', 'Urbanistica, alluvioni, rete e proprietari in una pagina'],
-          ['Risultati sparsi tra email e fogli Excel', 'Un report con fonte e data su ogni riga']],
-        whoK: 'Per chi è', whoH: 'Pensato per chi sceglie <span>dove l’Italia costruirà domani</span>', wL: 'Cosa guardi',
-        logT: 'Chi sviluppa logistica', logP: 'Vicino al casello e lontano dall’acqua.',
-        logR: ['Caselli e strade previste', 'Aree a rischio alluvione e frana', 'PRG, norma per norma', 'I proprietari di ogni particella'],
+        repH: 'Condividi l’analisi con il team e la direzione', repP: 'Scarica il report del terreno in PDF, con mappe, punti critici e fonti.', repB: 'Scarica un report di esempio', repF: 'PDF, 3 pagine',
+        repA: 'Prima pagina del report di esempio su un terreno vicino a Piacenza Sud', repA2: 'Seconda pagina del report di esempio, con ogni verifica e la sua fonte',
+        logT: 'Per un polo logistico', logP: 'Distanza da caselli e ferrovia, forma del lotto, destinazione produttiva e residenti entro 30 km.',
         logC: 'Polo logistico Le Mose, Piacenza',
-        dcT: 'Chi sviluppa data center', dcP: 'Prima viene la rete.',
-        dcR: ['Cabine e linee da 132 kV', 'Stazioni Terna autorizzate', 'Richieste di connessione dei data center per provincia', 'Fibra, rischio sismico e aeroporti'],
+        dcT: 'Per un data center', dcP: 'Cabine primarie, linee ad alta tensione, stazioni Terna autorizzate e richieste di connessione per provincia.',
         dcC: 'Cabina primaria Montale 132 kV, Piacenza',
-        srcK: 'Dati', srcH: 'I dati ufficiali italiani, <span>tutti su una mappa</span>',
+        srcH: 'I dati ufficiali italiani, tutti su una mappa',
         s1: 'Catasto e particelle', s2: 'Alluvioni e frane', s3: 'Rete e nuove stazioni', s4b: 'Comuni', s4: 'Norme dei PRG', s5: 'Cartografia di base', s6: 'Vincoli paesaggistici', s7: 'Valori immobiliari', s8b: 'Registro imprese', s8: 'Società proprietarie',
-        cH: 'Il tuo prossimo sito è già sulla mappa', cP: 'Porta il tuo brief e guardalo dal vivo in 30 minuti.',
-        fTag: 'Trova il terreno giusto in Italia, poi verifica ogni dettaglio.', fProd: 'Prodotti', fPlans: 'Piani', fGare: 'Gare', fLogin: 'Accedi', fCont: 'Contatti', fPriv: 'Privacy', fTerms: 'Termini',
+        cH: 'Il tuo prossimo terreno è già sulla mappa', cP: 'Porta il tuo brief e guardalo dal vivo in 30 minuti.',
+        fTag: 'Trova il terreno giusto, verifica ogni dettaglio', fProd: 'Prodotti', fPlans: 'Piani', fGare: 'Gare', fLogin: 'Accedi', fCont: 'Contatti', fPriv: 'Privacy', fTerms: 'Termini',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Roma. P. IVA 18815491008',
         foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. La riga proprietari è un dato d’esempio. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Foto del cielo: Unsplash.',
       },
@@ -139,21 +85,16 @@
   const nf = () => new Intl.NumberFormat(LANG === 'it' ? 'it-IT' : 'en-US');
 
   /* ---------------- beats ---------------- */
-  // Six screens: the hero, the two jobs at a glance, two on Find, two on Check
+  // a/b: the stretch of the flight each step covers; at: where in the flight its copy comes in
   const BEATS = [
-    { id: 'hero', a: -1, b: RM ? .087 : .052, anchor: 0, len: 1500 },
-    { id: 'glance', a: .088, b: .128, anchor: .11, len: 1500 },
-    { id: 'layers', a: .285, b: .5, anchor: .492, len: 1200 },
-    { id: 'area', a: .525, b: .635, anchor: .6, len: 2200 },
-    { id: 'check', a: .75, b: .865, anchor: .85, len: 1800 },
-    { id: 'more', a: .88, b: 9, anchor: .93, len: 2600 },
+    { id: 'hero', a: 0, b: .1, at: 0, len: 1500 },
+    { id: 'find', a: .16, b: .635, at: .16, len: 2700 },
+    { id: 'plot', a: .66, b: 1, at: .64, len: 2100 },
   ];
-  const LAYER_ON = [.298, .32, .342, .364, .386, .408, .437, .465];
   const PLS = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
-  const LYR = ['mw', 'rail', 'hv', 'n2k', 'flood', 'prg', 'cad'];
   const ARR = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const lines = (arr, d0 = 80, step = 90) => arr.map((t, i) => `<span class="ln"><span class="a" data-k="ln" data-d="${d0 + i * step}">${t}</span></span>`).join('');
-  const eb = (t, n) => `<p class="eyebrow a" data-d="0">${n ? `<b>${n}</b>` : ''}${t}</p>`;
+  const lines = (arr, d0 = 80, gap = 90) => arr.map((t, i) => `<span class="ln"><span class="a" data-k="ln" data-d="${d0 + i * gap}">${t}</span></span>`).join('');
+  const eb = (t) => `<p class="eyebrow a" data-d="0">${t}</p>`;
 
   function beatHTML(id) {
     const t = T();
@@ -161,21 +102,19 @@
       case 'hero': return `<h1 class="t" id="film-title">${lines(t.hero.h, 60, 110)}</h1>
         <p class="lede a" data-d="420">${t.hero.p}</p>
         <div class="ctas a hit" data-d="560"><a class="btn" href="#demo">${t.demo}${ARR}</a></div>`;
-      case 'glance': return `${eb(t.glance.eb)}<h2 class="t">${lines(t.glance.h)}</h2>
-        <div class="card a" data-d="260"><ol class="jobs">${t.glance.j.map((j, i) => `<li class="a" data-d="${400 + i * 240}"><b>${i + 1}</b><div><strong>${j[0]}</strong><p>${j[1]}</p></div></li>`).join('')}</ol></div>`;
-      case 'layers': return `${eb(t.nFind, 1)}<h2 class="t">${lines(t.layers.h)}</h2>
-        <div class="card a" data-d="260"><ul class="layers">${t.layers.l.map((l, i) => `<li data-sw="${i}"><i class="swc ${LYR[i]}"></i><span>${l}</span><b class="sw"></b></li>`).join('')}<li class="plus"><i class="swc">${PLS}</i><span>${t.layers.more}</span></li></ul>
-        <div class="own" data-sw="7"><i>${PLS}</i><div><strong>${t.layers.own}</strong><p>${t.layers.rule}</p></div><b class="sw"></b></div></div>`;
-      case 'area': return `${eb(t.nFind, 1)}<h2 class="t">${lines(t.area.h)}</h2>
-        <div class="card a" data-d="320"><ul class="stats">${t.area.s.map((s, i) => `<li class="${i === 1 ? 'hi' : ''}"><b data-count="${s[2]}" data-pre="${s[3]}" data-d="${450 + i * 260}">${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul>
-        <p class="note">${t.area.n}</p></div>`;
-      case 'check': return `${eb(t.nCheck, 2)}<div class="card a" data-d="120" style="margin-top:0"><div class="plot-h"><div><h3>${t.check.t}</h3><p>${t.check.st}</p></div><b class="ha">${t.check.pill}</b></div>
-        <ul class="rows">${t.check.rows.map((r, i) => `<li class="a${r[3] === 2 ? ' flag' : ''}" data-d="${320 + i * 150}"><span class="k">${r[0]}</span><span class="v">${r[1]}<span class="s${r[3] === 1 ? ' smp' : ''}">${r[2]}</span></span></li>`).join('')}</ul>
-        <p class="note">${t.check.n}</p></div>`;
-      case 'more': return `${eb(t.nCheck, 2)}<h2 class="t">${lines(t.more.h)}</h2><ul class="sr">${t.more.tags.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      case 'find': return `${eb(t.find.eb)}<h2 class="t a" data-d="60">${t.find.h}</h2><p class="lede a" data-d="180">${t.find.p}</p>
+        <div class="card a" data-d="320"><p class="card-h">${t.find.ch}</p>
+        <ul class="crit">${t.find.r.map((r, i) => `<li class="a" data-d="${420 + i * 170}"><i class="swc ${r[0]}" aria-hidden="true"></i><span>${r[1]}</span><b>${r[2]}</b></li>`).join('')}
+        <li class="add a" data-d="1100"><i class="swc" aria-hidden="true">${PLS}</i><span><b>${t.find.own}</b>${t.find.ownP}</span></li></ul>
+        <div class="res a" data-d="1240"><b data-count="${C.parcels10}" data-from="${C.inRing}" data-d="1300">${C.parcels10}</b><p>${t.find.res}<strong>${t.find.res2}</strong></p></div></div>`;
+      case 'plot': return `${eb(t.plot.eb)}<h2 class="t a" data-d="60">${t.plot.h}</h2><p class="lede a" data-d="180">${t.plot.p}</p>
+        <div class="card a" data-d="320"><div class="plot-h"><div><h3>${t.plot.t}</h3><p>${t.plot.st}</p></div><b class="ha">${t.plot.ha}</b></div>
+        <ul class="rows">${t.plot.rows.map((r, i) => `<li class="a${r[2] === 2 ? ' flag' : ''}" data-d="${460 + i * 120}"><span class="k">${r[0]}</span><span class="v">${r[1]}${r[2] === 1 ? ` <em>(${t.plot.smp})</em>` : ''}</span></li>`).join('')}
+        <li class="add a" data-d="1240"><i class="swc" aria-hidden="true">${PLS}</i><span>${t.plot.more}</span></li></ul>
+        <p class="note">${t.plot.n}</p></div>`;
     }
   }
-  const beatsEl = document.getElementById('beats'), cueEl = document.getElementById('cue');
+  const beatsEl = document.getElementById('beats'), cueEl = document.getElementById('cue'), stepsEl = document.getElementById('steps');
   const BS = BEATS.map(b => ({ ...b, act: 0, vis: 0, el: null, items: [] }));
   function buildBeats() {
     beatsEl.innerHTML = '';
@@ -187,32 +126,30 @@
       beatsEl.appendChild(el);
       b.el = el;
       b.items = [...el.querySelectorAll('.a')].map(n => ({ n, d: +n.dataset.d || 0, k: n.dataset.k || 'fade' }));
-      b.typed = el.querySelector('[data-type]');
       b.counts = [...el.querySelectorAll('[data-count]')];
-      b.sw = [...el.querySelectorAll('[data-sw]')];
       b.last = -1;
     }
   }
-  // Entrance plays forward once (act 0→1). Leaving never rewinds it: the whole beat
-  // fades and lifts out (vis 1→0), then resets. The next beat waits for the old one.
+  // The step decides which copy is on, not the camera, so nothing flashes by on the way. Entrance plays forward once (act 0→1);
+  // leaving fades the whole block (vis 1→0), and the next one waits for the old one to be gone.
   function updateBeats(p, dt) {
-    const leaving = BS.some(b => !(p >= b.a && p < b.b) && b.vis > 0);
-    for (const b of BS) {
-      const on = p >= b.a && p < b.b;
+    const leaving = BS.some((b, i) => i !== cur && b.vis > 0);
+    for (const [i, b] of BS.entries()) {
+      const on = i === cur;
       if (RM) { b.act = b.vis = on ? 1 : 0; }
-      // the headline never moves: it holds its place and dissolves with the scroll as the camera enters the cloud
+      // the headline never moves: it holds its place and dissolves as the camera enters the cloud
       else if (b.id === 'hero') { b.vis = Math.min(b.vis + dt / .22, 1 - ss(.016, .04, p)); b.act = Math.min(1, b.act + dt * 1000 / b.len); }
       else if (on) {
-        if (b.vis > 0 || !leaving) {
+        if (b.vis > 0 || (!leaving && p >= b.at)) {
           b.vis = Math.min(1, b.vis + dt / .22);
           b.act = Math.min(1, b.act + dt * 1000 / b.len);
         }
       } else if (b.vis > 0) {
-        b.vis = Math.max(0, b.vis - dt / .42);
+        b.vis = Math.max(0, b.vis - dt / .3);
         if (b.vis === 0) b.act = 0;
       } else b.act = 0;
       const a = b.act, v = b.vis;
-      if (a === b.last && v === b.lastV && !b.sw.length) continue;
+      if (a === b.last && v === b.lastV) continue;
       b.last = a; b.lastV = v;
       b.el.classList.toggle('live', v > 0.001);
       b.el.setAttribute('aria-hidden', v * a > 0.5 ? 'false' : 'true');
@@ -225,18 +162,13 @@
         else if (it.k === 'pop') { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 8}px,0) scale(${.92 + .08 * e})`; }
         else { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 16}px,0)`; }
       }
-      if (b.typed) {
-        const s = b.typed.dataset.type; const n = Math.round(clamp((tt - 650) / (1550 / s.length) / s.length) * s.length);
-        if (b.typed.textContent.length !== n) b.typed.textContent = s.slice(0, n);
-      }
-      b.sw.forEach((s, i) => s.classList.toggle('on', (RM ? b.anchor : p) > LAYER_ON[i]));
       for (const c of b.counts) {
-        const v = +c.dataset.count, d = +c.dataset.d; const e = easeOut((tt - d) / 1100);
-        const txt = c.dataset.pre + nf().format(Math.round(v * e / (v > 1000 ? 100 : 1)) * (v > 1000 ? 100 : 1));
+        const v = +c.dataset.count, w = +c.dataset.from, e = easeIO((tt - +c.dataset.d) / 1300);
+        const n = lerp(w, v, e), txt = nf().format(e < 1 && n > 1000 ? Math.round(n / 100) * 100 : Math.round(n));
         if (c.textContent !== txt) c.textContent = txt;
+        c.nextElementSibling.style.opacity = clamp((1000 - n) / 500, 0, 1);
       }
     }
-    // the scroll cue sits at the foot of the hero and leaves with it
     const h = BS[0]; cueEl.style.opacity = RM ? h.vis : h.vis * easeOut((h.act * h.len - 760) / 650);
   }
 
@@ -247,24 +179,14 @@
     const t = T();
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     document.querySelectorAll('[data-i18n]').forEach(n => { const k = n.dataset.i18n; const v = t[k] ?? t.after[k]; if (v != null) n.textContent = v; });
-    document.querySelectorAll('[data-i18n-html]').forEach(n => { n.innerHTML = t.after[n.dataset.i18nHtml]; });
-    document.querySelectorAll('img[data-img]').forEach(n => { const u = `assets/${n.dataset.img}-${l}.webp`; if (n.getAttribute('src') !== u) n.src = u; });
+    document.querySelectorAll('[data-src-lang]').forEach(n => { n.src = n.dataset.srcLang.replace('{l}', l); });
+    document.querySelectorAll('[data-alt]').forEach(n => { n.alt = t.after[n.dataset.alt]; });
+    const rb = document.getElementById('repBtn'); rb.href = `assets/land-desk-report-${l}.pdf`; rb.download = l === 'it' ? 'Land Desk, report di esempio.pdf' : 'Land Desk, example report.pdf';
+    stepsEl.setAttribute('aria-label', t.nSteps);
     cueEl.firstElementChild.textContent = t.hero.cue;
-    document.getElementById('hLbl').innerHTML = t.prog.map(s => `<span>${s}</span>`).join('');
-    renderPage();
     buildBeats(); framePortrait();
     for (const b of BS) b.last = -1;
-    updateBeats(pS, 0);
-    dirty = true;
-  }
-
-  /* ---------------- the page after the film: lists that follow the language ---------------- */
-  function renderPage() {
-    const t = T(), a = t.after, $ = id => document.getElementById(id), li = x => `<li>${x}</li>`;
-    $('shT').textContent = t.check.t;
-    $('shR').innerHTML = t.check.rows.slice(0, 4).map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
-    $('cmp').innerHTML = `<p class="c-a c-h">${a.yA}</p><p class="c-b c-h">${a.yB}</p>` + a.y.map(r => `<p class="c-a">${r[0]}</p><p class="c-b">${r[1]}</p>`).join('');
-    $('logR').innerHTML = a.logR.map(li).join(''); $('dcR').innerHTML = a.dcR.map(li).join('');
+    updateBeats(pS, 0); hud(); dirty = true;
   }
 
   /* ---------------- geo helpers ---------------- */
@@ -297,9 +219,9 @@
   const PRG = { c: W([9.745, 45.047]), at: { prod: W([9.7555, 45.0375]), farm: W([9.79, 45.079]), old: W([9.692, 45.052]) } };
   const RING = circle(TOLL, 5 * KM, 120);
   const CITIES = G.cities.map(c => ({ n: c.n, w: W(c.c) }));
-  const PHONE_PINS = ['Piacenza', 'Genova', 'Firenze', 'Roma'];
   const PLOT_TOP = (() => { let x = 0, y = 0, n = PLOT.length / 2 - 1; for (let i = 0; i < n; i++) { x += PLOT[2 * i]; y += PLOT[2 * i + 1]; } return [x / n, y / n]; })();
   const PLOT_HA = (() => { let e = 0; for (let i = 2; i < PLOT.length; i += 2) if (PLOT[i] > PLOT[e]) e = i; return [(PLOT_TOP[0] + PLOT[e]) / 2, (PLOT_TOP[1] + PLOT[e + 1]) / 2]; })();
+  const PHONE_PINS = ['Piacenza', 'Genova', 'Firenze', 'Roma'];
   let NAVY = 96;
   let plotLen = 0; for (let i = 2; i < PLOT.length; i += 2) plotLen += Math.hypot(PLOT[i] - PLOT[i - 2], PLOT[i + 1] - PLOT[i - 1]);
 
@@ -379,7 +301,7 @@
     for (const b of BS) {
       if (b.id === 'hero') continue;
       const top = b.el.offsetTop, f = clamp((NAVY + top) / 2 / vh, .19, .46);
-      if (b.id === 'area') free = top - NAVY;
+      if (b.id === 'find') free = top - NAVY;
       xs.push(b.a + .012, Math.min(b.b, 1) - .008); ys.push(f, f); cs.push(top / vh, top / vh);
     }
     const r = Math.max(90, Math.min(.42 * vw, free / 2 / .86 - 14));
@@ -736,8 +658,6 @@
     ctx.fillStyle = '#0A0A0A'; ctx.textBaseline = 'middle'; ctx.fillText(text, -pw / 2 + (PORTRAIT ? 21 : 26), .5);
     ctx.restore();
   }
-  const SLOTS = [[-.135, -.375], [.01, -.405], [.165, -.36], [-.175, -.275], [-.045, -.30], [.095, -.27], [.23, -.265], [-.15, -.175], [.195, -.165], [-.185, -.07], [.225, -.06], [-.175, .045], [.215, .05], [-.13, .165], [.02, .235], [.18, .16]];
-  const SLOTS_M = [[-.28, -.115], [.22, -.12], [-.31, -.05], [.32, -.045], [-.3, .055], [.31, .06], [-.2, .115], [.17, .12], [-.27, .175], [.1, .18]];
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function pin(cam, X, Y, H, text, o = {}) {
     const a = proj(cam, X, Y, H); if (!a) return;
@@ -855,7 +775,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
         ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#EA580C'; ctx.beginPath(); ctx.moveTo(q[0] + 1, q[1] - 5); ctx.lineTo(q[0] - 3, q[1] + 1); ctx.lineTo(q[0], q[1] + 1); ctx.lineTo(q[0] - 1, q[1] + 5); ctx.lineTo(q[0] + 3, q[1] - 1); ctx.lineTo(q[0], q[1] - 1); ctx.closePath(); ctx.fill();
         ctx.globalAlpha = 1;
-        if (cam.Z > 11.4 && L.subCall < .01 && L.hvRings > .05 && q[1] > NAVY && !used.some(u => Math.abs(u[0] - q[0]) < 70 && Math.abs(u[1] - q[1]) < 20)) { used.push(q); label(q[0] + 4, q[1], `${s.kv} kV`, { alpha: ga * L.hvRings, size: 10 }); }
+        if ((!PORTRAIT || m) && cam.Z > 11.4 && L.subCall < .01 && L.hvRings > .05 && q[1] > NAVY && !used.some(u => Math.abs(u[0] - q[0]) < 70 && Math.abs(u[1] - q[1]) < 20)) { used.push(q); label(q[0] + 4, q[1], `${s.kv} kV`, { alpha: ga * L.hvRings, size: 10 }); }
       }
     }
     // zoning labels
@@ -869,7 +789,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       const q = proj(cam, TOLL[0], TOLL[1]);
       if (q) {
         const a = ss(9.4, 10.2, cam.Z);
-        ctx.globalAlpha = a;
+        ctx.globalAlpha = a * ss(NAVY - 34, NAVY - 6, q[1]); // never behind the menu
         ctx.fillStyle = '#EA580C'; rr(q[0] - 13, q[1] - 10, 26, 20, 5); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = '700 11px "Space Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('A1', q[0], q[1] + .5); ctx.textAlign = 'left';
         ctx.globalAlpha = 1;
@@ -925,7 +845,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 4; ctx.stroke();
       ctx.restore();
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
-      if (L.extrude > .55) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 34 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) * (1 - ss(.866, .88, p) * (1 - ss(.948, .96, p))) });
+      if (L.extrude > .55) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 34 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) });
     }
     // substation callout
     if (L.subCall > 0.01) {
@@ -957,21 +877,6 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
         label(right ? lastOn[0] + 14 : lastOn[0] - 14, lastOn[1], txt, { bg: '#EA580C', color: '#fff', alpha: ss(.35, .7, k), size: 11, align: right ? 'left' : 'right' });
       }
     }
-  }
-
-  function drawTags(cam) {
-    const b = BS.find(x => x.id === 'more'); if (!b || b.vis < .01) return;
-    const c = proj(cam, PLOT_TOP[0], PLOT_TOP[1], 34); if (!c) return;
-    const S = PORTRAIT ? SLOTS_M : SLOTS, tags = T().more.tags, tt = b.act * b.len;
-    const pos = S.map((o, i) => { const e = easeOut((tt - 280 - i * 90) / 520); return { x: c[0] + o[0] * vw, y: c[1] + o[1] * vh + Math.sin(clock * .9 + i * 1.7) * (RM ? 0 : 2.5), e }; });
-    ctx.lineWidth = 1.4;
-    for (const q of pos) {
-      if (q.e <= 0) continue;
-      ctx.globalAlpha = q.e * b.vis * .7; ctx.strokeStyle = '#fff';
-      ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(lerp(c[0], q.x, q.e), lerp(c[1], q.y, q.e)); ctx.stroke();
-    }
-    ctx.globalAlpha = b.vis; ctx.fillStyle = '#EA580C'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0], c[1], 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
-    pos.forEach((q, i) => { if (q.e > 0) tag(q.x, q.y, tags[i], q.e, b.vis); });
   }
 
   /* ---------------- opening sky ---------------- */
@@ -1147,8 +1052,8 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     const on = p < SKY_END;
     if (on !== skyOn) { skyOn = on; sky.style.display = on ? '' : 'none'; }
     scrim.style.opacity = ss(.082, .104, p);
-    if (PF) { const c = (PF.ct(p) * 100).toFixed(1) + '%'; if (c !== scrimC) scrim.style.setProperty('--c', scrimC = c); }
-    hudEl.style.opacity = crEl.style.opacity = ss(.082, .104, p); ldEl.style.visibility = vw < 820 && p > .06 ? 'hidden' : '';
+    if (PF) { const c = (PF.ct(p) * 100).toFixed(1) + '%'; if (c !== scrimC) scrim.style.setProperty('--c', scrimC = c); } // phones: the shade starts where the copy starts
+    { const o = ss(.082, .104, p); hudEl.style.opacity = crEl.style.opacity = o; hudEl.style.visibility = o > .02 ? 'visible' : 'hidden'; } ldEl.style.visibility = vw < 820 && p > .06 ? 'hidden' : '';
     if (!on) return;
     sky.style.setProperty('--top', ss(.02, .045, p).toFixed(3));
     if (sgl) {
@@ -1175,77 +1080,196 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     }
   }
 
-  const hBar = document.getElementById('hBar');
-  let hudLast = '';
-  function hud(p) {
-    const s = p.toFixed(3);
-    if (s === hudLast) return; hudLast = s;
-    hBar.style.transform = `scaleX(${p2s(p).toFixed(4)})`;
-    const idx = p < .27 ? 0 : p < .41 ? 1 : p < .64 ? 2 : 3;
-    [...document.getElementById('hLbl').children].forEach((n, i) => n.classList.toggle('on', i === idx));
+  /* ---------------- stepper ---------------- */
+  const stepBtns = [...stepsEl.querySelectorAll('[data-go]')];
+  let hudLast = -1;
+  function hud() {
+    if (cur === hudLast) return; hudLast = cur;
+    stepBtns.forEach(b => { if (+b.dataset.go === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   }
 
-  /* ---------------- loop ---------------- */
-  const film = document.getElementById('film'), nav = document.getElementById('nav'), afterEl = document.getElementById('after');
-  let pT = 0, pS = 0, vS = 0, dirty = true, clock = 0, lastT = performance.now();
-  // Under three screens of scroll. Each knot is [scroll in screen heights x 100, film position]: the dive through
-  // the clouds, the two jobs at a glance, a fast drop to the search area, Find, a fast drop to the plot, Check.
-  // The page then slides up over the last frame.
-  const KV = [0, 24, 42, 46, 80, 100, 150, 182, 196, 236, 240, 280], KP = [0, .052, .088, .094, .128, .285, .5, .635, .75, .865, .88, .945];
-  const SM = mono(KV.map(v => v / 280), KP);
-  const s2p = s => SM(clamp(s));
-  const p2s = p => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (s2p(m) < p) lo = m; else hi = m; } return hi; };
-  const LEN = () => Math.max(1, film.offsetHeight - 2 * window.innerHeight);
-  const scrollP = () => s2p(clamp(-film.getBoundingClientRect().top / LEN()));
-  function camP(p) { if (!RM) return p; let a = BS[0].anchor; for (const b of BS) if (p >= b.a) a = b.anchor; return a; }
+  /* ---------------- steps ----------------
+     One gesture is one step: hero, search, analyze, then the page. The camera flies by itself and the visitor
+     cannot rest in between. The film is one screen tall; the page starts right under it. */
+  const film = document.getElementById('film'), nav = document.getElementById('nav');
+  let pS = 0, dirty = true, clock = 0, lastT = performance.now();
+  let cur = 0, run = null, gliding = null, unlockAt = 0;
+  const REST = [0, .60, .86];
+  // seconds → place in the flight. After landing the camera keeps drifting while the map fills in.
+  const FLY = [null,
+    { k: [[0, 0], [.35, .03], [.8, .09], [1.25, .26], [1.7, .425], [2.5, .52], [3.7, .60]], free: .43 },
+    { k: [[0, 0], [.35, .03], [.8, .09], [1.25, .26], [1.75, .46], [2.15, .62], [2.8, .80], [3.7, .86]], free: .79 }];
+  for (const f of FLY) if (f) { f.at = mono(f.k.map(x => x[0]), f.k.map(x => x[1])); f.end = f.k[f.k.length - 1][0]; }
+  const timeOf = (f, p) => { let a = 0, b = f.end; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (f.at(m) < p) a = m; else b = m; } return (a + b) / 2; };
+  const soft = t => t < .5 ? t * t : t - .25; // the camera picks up speed instead of jerking into motion
+
+  function settle(n) { cur = n; run = null; pS = REST[n]; for (const [i, b] of BS.entries()) { b.act = b.vis = i === n ? 1 : 0; b.last = -1; } BS[0].act = 1; hud(); dirty = true; }
+  function go(n) {
+    if (n === cur && !run) return;
+    if (RM) { settle(n); unlockAt = performance.now() + 900; return; }
+    const from = pS, back = n < cur; cur = n; hud(); dirty = true;
+    if (!back) {
+      const f = FLY[n], t0 = timeOf(f, from), t1 = timeOf(f, f.free);
+      run = { t: 0, end: f.end - t0 + .25, lock: Math.max(.6, t1 - t0 + .25), f: t => f.at(t0 + soft(t)) };
+    } else {
+      // the way back: the same path, faster, at an even pace
+      const f = FLY[1], hi = f.k.map(x => x.slice()); hi[5] = [2.45, .60]; hi[6] = [3.3, .86];
+      const path = { at: mono(hi.map(x => x[0]), hi.map(x => x[1])), end: 3.3 };
+      if (n === 0) { const t0 = timeOf(path, from), d = lerp(1.1, 1.7, clamp(t0 / 3.3)); run = { t: 0, end: d, lock: d - .1, f: t => path.at(t0 * (1 - easeS(t / d))) }; }
+      else run = { t: 0, end: 1.15, lock: 1, f: t => lerp(from, REST[n], easeS(t / 1.15)) };
+    }
+  }
+  const easeS = t => (t = clamp(t), t * t * (3 - 2 * t));
+
   function frame(dt) {
-    if (RM) pS = pT; else {
-      const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n;
-      for (let i = 0; i < n; i++) { const acc = (-70 * (pS - pT) - 22 * vS) / .5; vS += acc * h; pS += vS * h; }
-      if (Math.abs(pS - pT) < 1e-5 && Math.abs(vS) < 1e-5) { pS = pT; vS = 0; }
+    if (run) {
+      const was = run.t; run.t += dt; pS = clamp(run.f(run.t));
+      if (was < run.lock && run.t >= run.lock) unlockAt = performance.now();
+      if (run.t >= run.end) { pS = REST[cur]; run = null; }
     }
     updateBeats(pS, dt);
-    const cp = camP(pS);
-    let cam = camera(cp, vw, vh);
-    if (sgl && cp < DIVE) cam = diveCam(cp, cam); // through the clouds the map shares the sky camera
-    const L = layers(cp);
-    if (gl) renderGL(cam, L, cp, clock);
-    draw2D(cam, L, cp, clock);
-    drawTags(cam);
-    updateSky(cp, dt);
-    hud(cp);
+    let cam = camera(pS, vw, vh);
+    if (sgl && pS < DIVE) cam = diveCam(pS, cam); // through the clouds the map shares the sky camera
+    const L = layers(pS);
+    if (gl) renderGL(cam, L, pS, clock);
+    draw2D(cam, L, pS, clock);
+    updateSky(pS, dt);
   }
   function loop(now) {
     const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
     clock += dt;
-    pT = scrollP();
-    if (afterEl.getBoundingClientRect().top <= 0 && !dirty) { requestAnimationFrame(loop); return; } // the page covers the film
-    const active = dirty || Math.abs(pS - pT) > 1e-5 || Math.abs(vS) > 1e-5 || BS.some(b => (b.act > 0 && b.act < 1) || (b.vis > 0 && b.vis < 1)) || !RM;
-    if (active) { frame(dt); dirty = false; }
+    if (film.getBoundingClientRect().bottom < -40 && !dirty) { requestAnimationFrame(loop); return; }
+    if (dirty || !RM) { dirty = false; frame(dt); }
     requestAnimationFrame(loop);
   }
 
+  /* ---------------- one gesture, one step ---------------- */
+  const filmH = () => film.offsetHeight;
+  const locked = () => (gliding && !gliding.soft) || (run && run.t < run.lock);
+  const lockLeft = () => gliding ? (gliding.until - performance.now()) / 1000 : run ? run.lock - run.t : 0;
+  function glide(to, ms = 850, isSoft = false) {
+    const from = scrollY, t0 = performance.now(), id = gliding = { soft: isSoft, until: t0 + ms };
+    if (RM || Math.abs(to - from) < 1) { scrollTo({ top: to, behavior: 'instant' }); gliding = null; unlockAt = performance.now() + (RM ? 900 : 0); return; }
+    const tick = () => {
+      if (gliding !== id) return;
+      const k = clamp((performance.now() - t0) / ms);
+      scrollTo({ top: lerp(from, to, easeIO(k)), behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(tick); else { gliding = null; unlockAt = performance.now(); }
+    };
+    requestAnimationFrame(tick);
+  }
+  // returns false when there is nothing to do in that direction
+  function next(dir) {
+    if (locked()) return true;
+    const y = scrollY, H = filmH();
+    if (y > 1 && y < H - 1) { glide(dir > 0 ? H : 0); return true; }
+    if (dir > 0) { if (cur < 2) go(cur + 1); else glide(H); return true; }
+    if (cur > 0) { go(cur - 1); return true; }
+    return false;
+  }
+  function goStep(n) { // from the menu, the stepper and the logo
+    if (scrollY >= filmH() - 1) settle(n); else go(n);
+    if (scrollY > 0) { glide(0, scrollY > innerHeight * 2 ? 1100 : 850); if (gliding) gliding.keep = true; }
+  }
+
+  // wheel and trackpad: a flick keeps sending events for a second or more, so tell a new gesture from the tail of the last one
+  let wl = [], wDir = 0, wStart = -1e9, acc = 0, used = false, swallow = false;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) return;
+    const dy = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? innerHeight : 1); if (!dy) return;
+    const now = Math.min(performance.now(), e.timeStamp || Infinity), dir = Math.sign(dy), m = Math.abs(dy), H = filmH(), y = scrollY;
+    // speeds are sums over a time window, so a slow frame that bundles several events does not look like a new push
+    const win = (a, b) => wl.reduce((x, w) => now - w[0] >= a && now - w[0] < b ? x + w[1] : x, 0), peak = wl.reduce((x, w) => now - w[0] < 900 ? Math.max(x, w[1]) : x, 0);
+    const lastE = wl.length ? wl[wl.length - 1] : [-1e9, 0], gap = now - lastE[0], old = now - wStart > 450, s1 = win(0, 200) + m;
+    const fresh = gap > 400 || dir !== wDir || (old && ((gap > 150 && m >= lastE[1] && m >= peak * .8) || s1 > Math.max(win(200, 400), win(400, 900) * .4) * 1.5 + 40 || (!locked() && now > unlockAt + 350 && s1 > win(400, 900) * .32 && win(400, 900) > 0)));
+    if (fresh) wStart = now;
+    wl.push([now, m]); if (wl.length > 180) wl.shift(); wDir = dir;
+    if (fresh) { used = false; acc = 0; swallow = false; }
+    if (gliding && gliding.soft) gliding = null;
+    const inFilm = y < H - 1 || gliding || (dir < 0 && y - m < H - 1);
+    if (!inFilm) { if (swallow && e.cancelable) e.preventDefault(); return; }
+    if (y < 1 && cur === 0 && dir < 0 && !run) return; // top of the page: nothing above
+    if (e.cancelable) e.preventDefault();
+    if (used) return;
+    if (locked()) { if (lockLeft() > .25) used = swallow = true; return; }
+    acc += dy; if (Math.abs(acc) < 10) return;
+    used = true; swallow = true;
+    if (y >= H - 1) glide(0); else next(dir);
+  }, { passive: false });
+
+  // touch: one swipe, one step
+  let t0 = null, tDone = false;
+  addEventListener('touchstart', e => { t0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; tDone = false; if (gliding && gliding.soft) gliding = null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!t0 || e.touches.length > 1) return;
+    const d = t0[1] - e.touches[0].clientY, dx = Math.abs(t0[0] - e.touches[0].clientX), H = filmH(), y = scrollY;
+    const inFilm = y < H - 1 || gliding;
+    if (!inFilm && !(d < 0 && y <= H + 1)) return;
+    if (e.cancelable) e.preventDefault();
+    if (tDone || Math.abs(d) < 28 || Math.abs(d) < dx) return;
+    tDone = true;
+    if (locked()) return;
+    if (!inFilm) glide(0); else next(Math.sign(d));
+  }, { passive: false });
+  const touchEnd = () => { t0 = null; idle(); };
+  addEventListener('touchend', touchEnd, { passive: true }); addEventListener('touchcancel', touchEnd, { passive: true });
+
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    const el = e.target.closest ? e.target : document.body, space = e.key === ' ';
+    if (el.closest('input,textarea,select,[contenteditable]') || (space && el.closest('a,button'))) return;
+    if (e.key === 'Home') { e.preventDefault(); goStep(0); return; }
+    const dir = space ? (e.shiftKey ? -1 : 1) : { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!dir) return;
+    const H = filmH();
+    if (scrollY >= H - 1 && !gliding) { if (dir < 0 && scrollY < H + 40) { e.preventDefault(); glide(0); } return; }
+    e.preventDefault();
+    if (e.repeat && (locked() || performance.now() < unlockAt + 500)) return;
+    next(dir);
+  });
+
+  // any other way of scrolling (scroll bar, momentum, tabbing) never leaves the page halfway between the film and the first section
+  let idleT = 0, lastY = scrollY, down = true;
+  function idle() {
+    clearTimeout(idleT);
+    idleT = setTimeout(() => { const y = scrollY, H = filmH(); if (!gliding && !t0 && y > 1 && y < H - 1) glide(down ? H : 0, 500); }, 140);
+  }
+  const navState = () => nav.classList.toggle('solid', film.getBoundingClientRect().bottom < 76); // clear over the film, paper after it
+  function onScroll() {
+    const y = scrollY; if (Math.abs(y - lastY) > .5) down = y > lastY; lastY = y;
+    navState();
+    if (y >= filmH() - 1 && (cur !== 2 || run) && !(gliding && gliding.keep)) settle(2); // coming back up from the page, the film waits on the plot
+    if (!gliding) idle();
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
   /* ---------------- page chrome ---------------- */
-  const navState = () => nav.classList.toggle('solid', afterEl.getBoundingClientRect().top < 76); // clear over the film, paper after it
-  addEventListener('scroll', navState, { passive: true }); navState();
   addEventListener('resize', () => { resize(); navState(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { framePortrait(); dirty = true; });
-  document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); scrollTo({ top: film.offsetTop + LEN() * p2s(+a.dataset.jump), behavior: RM ? 'auto' : 'smooth' });
-  }));
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); goStep(+g.dataset.go); return; }
+    const a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
+    e.preventDefault();
+    const top = to.getBoundingClientRect().top + scrollY - (to.id === 'after' ? 0 : to.id === 'demo' ? 90 : 40);
+    glide(clamp(top, filmH(), document.documentElement.scrollHeight - innerHeight), 1000, true);
+    to.setAttribute('tabindex', '-1'); to.focus({ preventScroll: true });
+  });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.reveal').forEach(n => io.observe(n));
 
   resize();
   applyLang(LANG);
+  if (scrollY > filmH() / 2) settle(2);
+  navState();
   if (!CAPTURE) requestAnimationFrame(t => { lastT = t; loop(t); });
 
   /* capture hooks: deterministic frames for video/screenshots */
   window.__ready = () => Promise.all([ready, skyP]);
   if (CAPTURE) window.__skyBench = (p, n) => { if (!sgl || !sTex) return -1; const px = new Uint8Array(4), t0 = performance.now(); for (let i = 0; i < n; i++) { updateSky(p, 0); sgl.readPixels(0, 0, 1, 1, sgl.RGBA, sgl.UNSIGNED_BYTE, px); } return +((performance.now() - t0) / n).toFixed(1); };
-  window.__seek = p => { pT = pS = clamp(p); vS = 0; for (const b of BS) { b.act = b.vis = (pS >= b.a && pS < b.b) ? 1 : 0; b.last = -1; } frame(0); };
-  window.__p2s = p2s; window.__s2p = s2p; window.__len = LEN;
-  window.__frame = (p, dtMs) => { pT = pS = clamp(p); vS = 0; clock += dtMs / 1000; frame(dtMs / 1000); };
+  window.__go = n => go(n);                                   // start the flight to a step
+  window.__tick = dtMs => { clock += dtMs / 1000; frame(dtMs / 1000); return pS; }; // advance everything by dtMs
+  window.__settle = n => { settle(n); frame(0); };            // jump to a step at rest
+  window.__state = () => ({ cur, p: pS, y: Math.round(scrollY), flying: !!run, gliding: !!gliding });
   window.__lang = l => applyLang(l);
 })();

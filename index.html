@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4C7F93">
 <meta name="robots" content="noindex, nofollow">
-<title>Land Desk: find the right plot in Italy, then check every detail</title>
-<meta name="description" content="Land Desk finds the right plot for logistics and data centers in Italy, then checks every detail: area, flood risk, grid, motorway access, zoning and owners, with sources.">
+<title>Land Desk: find the right land, check every detail</title>
+<meta name="description" content="Search every parcel in Italy for the right area, then analyze it in every aspect: zoning, constraints, risks, power, access and owners. For logistics parks and data centers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,18 +14,18 @@
 <link rel="preload" as="image" href="assets/sky.webp">
 </head>
 <body>
-<a class="skip" href="#after" data-i18n="skip">Skip the film</a>
+<a class="skip" href="#after" data-i18n="skip">Skip to the page</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Land Desk by TrustBuild, back to top">
+  <a class="brand" href="#top" data-go="0" aria-label="Land Desk by TrustBuild, back to top">
     <span class="mk" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     Land Desk<small>by TrustBuild</small>
   </a>
   <div class="nav-r">
     <nav class="nav-l" aria-label="Main">
-      <a href="#film" data-jump=".47" data-i18n="nFind">Find</a>
-      <a href="#film" data-jump=".85" data-i18n="nCheck">Check</a>
-      <a href="#who" data-i18n="nWho">Who it’s for</a>
+      <a href="#film" data-go="1" data-i18n="nFind">Search</a>
+      <a href="#film" data-go="2" data-i18n="nCheck">Analyze</a>
+      <a href="#report" data-i18n="nRep">Report</a>
       <a href="#sources" data-i18n="nData">Data</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -45,107 +45,48 @@
       <div class="sky" id="sky" aria-hidden="true"><div class="sky-bg"></div><canvas class="sky-cv" id="skyCv"></canvas></div>
       <div class="beats" id="beats"></div>
       <p class="cue" id="cue" aria-hidden="true"><span>Scroll to fly in</span><b></b></p>
-      <div class="hud" aria-hidden="true"><div class="prog"><div class="lbls" id="hLbl"></div><div class="bar"><i id="hBar"></i></div></div></div>
+      <div class="hud">
+        <nav class="steps" id="steps" aria-label="Steps">
+          <button type="button" data-go="1"><b>1</b><span data-i18n="nFind">Search</span></button>
+          <button type="button" data-go="2"><b>2</b><span data-i18n="nCheck">Analyze</span></button>
+        </nav>
+      </div>
       <p class="credits" aria-hidden="true">© Esri, Maxar, OpenStreetMap, Agenzia delle Entrate, ISPRA, Comune di Piacenza</p>
       <div class="loader" id="loader" aria-hidden="true"><span data-i18n="loading">Loading Italy</span><i><b id="ldBar"></b></i></div>
     </div>
   </section>
 
   <div class="after" id="after">
-    <section class="sec" id="glance" aria-labelledby="gl-h">
-      <div class="split">
-        <p class="kicker" data-i18n="glK">Land Desk at a glance</p>
-        <h2 class="big" id="gl-h" data-i18n-html="glH">The map where logistics and data center developers find their next site in Italy <span>and check every limit on it before they commit</span></h2>
+    <section class="sec rep" id="report" aria-labelledby="rep-h">
+      <div class="rep-c reveal">
+        <h2 id="rep-h" data-i18n="repH">Share the analysis with your team and management</h2>
+        <p data-i18n="repP">Download the plot report as a PDF, with maps, critical points and sources.</p>
+        <div class="rep-b">
+          <a class="btn" id="repBtn" href="assets/land-desk-report-en.pdf" download="Land Desk, example report.pdf"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.6M4.6 7L8 10.4 11.4 7M3 13.2h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="repB">Download an example report</span></a>
+          <span data-i18n="repF">PDF, 3 pages</span>
+        </div>
+      </div>
+      <div class="rep-v reveal">
+        <img class="pg2" src="assets/report-2-en.webp" data-src-lang="assets/report-2-{l}.webp" data-alt="repA2" width="900" height="1273" loading="lazy" alt="Second page of the example report, with every check and its source">
+        <img class="pg1" src="assets/report-1-en.webp" data-src-lang="assets/report-1-{l}.webp" data-alt="repA" width="900" height="1273" loading="lazy" alt="First page of the example report on a plot near Piacenza Sud">
       </div>
     </section>
 
-    <section class="sec" id="product" aria-labelledby="pr-h">
-      <div class="split">
-        <p class="kicker" data-i18n="pK">What’s inside</p>
-        <h2 class="big" id="pr-h" data-i18n-html="pH">Four tools on one map <span>from the first search to the report you share</span></h2>
-      </div>
-      <div class="duo quad">
-        <article class="gcard reveal">
-          <img data-img="v-find" src="assets/v-find-en.webp" width="1400" height="950" loading="lazy" alt="">
-          <div class="gc-t">
-            <p class="step"><b>1</b><span data-i18n="nFind">Find</span></p>
-            <h3 data-i18n="p1T">Search by brief</h3>
-            <p class="gc-p" data-i18n="g1P">Say what you build. Land Desk screens every parcel in the area and keeps the ones that fit.</p>
-          </div>
-        </article>
-        <article class="gcard reveal">
-          <img data-img="v-layers" src="assets/v-layers-en.webp" width="1400" height="950" loading="lazy" alt="">
-          <div class="gc-t">
-            <p class="step"><b>1</b><span data-i18n="nFind">Find</span></p>
-            <h3 data-i18n="f2H">All the layers, plus your own</h3>
-            <p class="gc-p" data-i18n="f2P">Switch on what matters, then build the layer that follows your brief.</p>
-          </div>
-        </article>
-        <article class="gcard reveal">
-          <img data-img="v-check" src="assets/v-check-en.webp" width="1400" height="950" loading="lazy" alt="">
-          <div class="gc-t">
-            <p class="step"><b>2</b><span data-i18n="nCheck">Check</span></p>
-            <h3 data-i18n="c1H">One page for every plot</h3>
-            <p class="gc-p" data-i18n="g2P">Open a plot and read zoning, flood risk, grid, motorway access and owners on one page, each with its source.</p>
-          </div>
-        </article>
-        <article class="gcard reveal">
-          <div class="gc-v" aria-hidden="true">
-            <div class="sheet back"></div>
-            <div class="sheet">
-              <div class="sh-h"><span class="sh-b"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Land Desk</span><span data-i18n="rD">21 Dec 2026</span></div>
-              <p class="sh-t" data-i18n="rT">Due diligence report</p>
-              <p class="sh-s" id="shT">Plot near Piacenza Sud</p>
-              <img data-img="v-plot" src="assets/v-plot-en.webp" width="1400" height="950" loading="lazy" alt="">
-              <table class="sh-r"><tbody id="shR"></tbody></table>
-            </div>
-          </div>
-          <div class="gc-t">
-            <p class="step"><b>2</b><span data-i18n="nCheck">Check</span></p>
-            <h3 data-i18n="rH">Your report, ready to share</h3>
-            <p class="gc-p" data-i18n="rP">Every row with its source and date.</p>
-          </div>
-        </article>
-      </div>
-      <p class="fine" data-i18n="pN">Example around the A1 exit Piacenza Sud. Real data from the cadastre, ISPRA and OpenStreetMap.</p>
-    </section>
-
-    <section class="sec" id="why" aria-labelledby="why-h">
-      <div class="split">
-        <p class="kicker" data-i18n="yK">Why Land Desk</p>
-        <h2 class="big" id="why-h" data-i18n-html="yH">Every source on one map, <span>every parcel screened against your brief</span></h2>
-      </div>
-      <div class="cmp reveal" id="cmp"></div>
-    </section>
-
-    <section class="sec" id="who" aria-labelledby="who-h">
-      <div class="split">
-        <p class="kicker" data-i18n="whoK">Who it’s for</p>
-        <h2 class="big" id="who-h" data-i18n-html="whoH">Built for the developers <span>who choose where Italy builds next</span></h2>
-      </div>
-      <div class="who">
-        <article class="reveal">
-          <figure><img src="assets/who-log.webp" width="1400" height="860" loading="lazy" alt=""><figcaption data-i18n="logC">Le Mose logistics park, Piacenza</figcaption></figure>
-          <h3 data-i18n="logT">Logistics developers</h3>
-          <p class="who-p" data-i18n="logP">Close to the exit and out of the water.</p>
-          <p class="who-l" data-i18n="wL">What you screen for</p>
-          <ul class="who-r" id="logR"></ul>
-        </article>
-        <article class="reveal">
-          <figure><img src="assets/who-dc.webp" width="1400" height="860" loading="lazy" alt=""><figcaption data-i18n="dcC">Montale 132 kV substation, Piacenza</figcaption></figure>
-          <h3 data-i18n="dcT">Data center developers</h3>
-          <p class="who-p" data-i18n="dcP">Power comes first.</p>
-          <p class="who-l" data-i18n="wL">What you screen for</p>
-          <ul class="who-r" id="dcR"></ul>
-        </article>
-      </div>
+    <section class="sec who" id="who" aria-label="Land Desk">
+      <article class="reveal">
+        <figure><img src="assets/who-log.webp" width="1400" height="860" loading="lazy" alt=""><figcaption data-i18n="logC">Le Mose logistics park, Piacenza</figcaption></figure>
+        <h2 data-i18n="logT">For a logistics park</h2>
+        <p data-i18n="logP">Distance from motorway exits and railways, plot shape, industrial zoning and residents within 30 km.</p>
+      </article>
+      <article class="reveal">
+        <figure><img src="assets/who-dc.webp" width="1400" height="860" loading="lazy" alt=""><figcaption data-i18n="dcC">Montale 132 kV substation, Piacenza</figcaption></figure>
+        <h2 data-i18n="dcT">For a data center</h2>
+        <p data-i18n="dcP">Primary substations, high-voltage lines, authorised Terna stations and grid connection requests by province.</p>
+      </article>
     </section>
 
     <section class="sec" id="sources" aria-labelledby="src-h">
-      <div class="split">
-        <p class="kicker" data-i18n="srcK">Data</p>
-        <h2 class="big" id="src-h" data-i18n-html="srcH">Official Italian data, <span>all on one map</span></h2>
-      </div>
+      <h2 class="reveal" id="src-h" data-i18n="srcH">Official Italian data, all on one map</h2>
       <dl class="src reveal">
         <div><dt>Agenzia delle Entrate</dt><dd data-i18n="s1">Cadastre and parcels</dd></div>
         <div><dt>ISPRA IdroGEO</dt><dd data-i18n="s2">Flood and landslides</dd></div>
@@ -159,7 +100,7 @@
     </section>
 
     <section class="close" id="demo" aria-labelledby="demo-h">
-      <h2 id="demo-h" class="reveal" data-i18n="cH">Your next site is already on the map.</h2>
+      <h2 id="demo-h" class="reveal" data-i18n="cH">Your next site is already on the map</h2>
       <p class="reveal" data-i18n="cP">Bring your brief and see it live in 30 minutes.</p>
       <a class="btn reveal" href="mailto:info@trustbuild.it?subject=Land%20Desk%20demo"><span data-i18n="demo">Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
@@ -169,18 +110,18 @@
 <footer>
   <div class="ft">
     <div class="ft-brand">
-      <a class="brand" href="#top" aria-label="Land Desk by TrustBuild, back to top">
+      <a class="brand" href="#top" data-go="0" aria-label="Land Desk by TrustBuild, back to top">
         <span class="mk" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M8 4l4 4-4 4" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         Land Desk<small>by TrustBuild</small>
       </a>
-      <p data-i18n="fTag">Find the right plot in Italy, then check every detail.</p>
+      <p data-i18n="fTag">Find the right land, check every detail</p>
     </div>
     <nav aria-labelledby="ft-ld">
       <h2 id="ft-ld">Land Desk</h2>
       <ul>
-        <li><a href="#film" data-jump=".47" data-i18n="nFind">Find</a></li>
-        <li><a href="#film" data-jump=".85" data-i18n="nCheck">Check</a></li>
-        <li><a href="#who" data-i18n="nWho">Who it’s for</a></li>
+        <li><a href="#film" data-go="1" data-i18n="nFind">Search</a></li>
+        <li><a href="#film" data-go="2" data-i18n="nCheck">Analyze</a></li>
+        <li><a href="#report" data-i18n="nRep">Report</a></li>
         <li><a href="#sources" data-i18n="nData">Data</a></li>
         <li><a href="#demo" data-i18n="demo">Book a demo</a></li>
       </ul>
