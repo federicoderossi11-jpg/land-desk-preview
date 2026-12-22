@@ -226,27 +226,18 @@
   let plotLen = 0; for (let i = 2; i < PLOT.length; i += 2) plotLen += Math.hypot(PLOT[i] - PLOT[i - 2], PLOT[i + 1] - PLOT[i - 1]);
 
   /* ---------------- camera path ---------------- */
-  // p, Z, fx, fy, pitch, bearing  (desktop 1440x900 reference)
+  // One straight flight. The place being flown to keeps the same spot on screen from the clouds to the plot, the camera
+  // never turns, and the zoom keeps an even speed. Keys: place in the flight, zoom, tilt from straight down.
   const KEYS = [
-    [0.000, 5.75, .43, .27, 0, 0],
-    [0.060, 5.98, .45, .29, 0, 0],
-    [0.090, 6.16, .53, .32, 0, 0],
-    [0.130, 6.50, .68, .37, 0, 0],
-    [0.255, 8.05, .66, .46, 0, 0],
-    [0.285, 8.60, .66, .48, 2, -1],
-    [0.340, 9.75, .66, .51, 8, -3],
-    [0.400, 11.45, .68, .56, 14, -5],
-    [0.430, 12.02, .70, .59, 16, -6],
-    [0.460, 12.30, .69, .59, 18, -7],
-    [0.500, 12.62, .66, .57, 23, -8],
-    [0.525, 12.80, .65, .56, 27, -9],
-    [0.635, 13.45, .63, .57, 36, -12],
-    [0.725, 15.00, .62, .61, 48, -15],
-    [0.750, 15.35, .62, .62, 51, -15],
-    [0.865, 16.00, .63, .65, 56, -25],
-    [0.900, 16.04, .69, .60, 56, -28],
-    [0.945, 16.10, .69, .58, 57, -31],
-    [1.000, 16.30, .62, .66, 60, -36],
+    [0.0000, 5.350, 38.00], [0.0080, 5.350, 38.00], [0.0239, 5.351, 38.00], [0.0436, 5.447, 38.00], [0.0632, 5.680, 38.00], [0.0900, 6.085, 38.00],
+    [0.1121, 6.407, 38.00], [0.1395, 6.779, 38.00], [0.1697, 7.185, 38.00], [0.2019, 7.607, 38.00], [0.2380, 8.030, 38.00], [0.2738, 8.454, 38.00],
+    [0.3045, 8.877, 38.00], [0.3297, 9.300, 38.00], [0.3524, 9.723, 38.00], [0.3750, 10.146, 38.00], [0.3964, 10.570, 38.00], [0.4165, 10.993, 38.00],
+    [0.4344, 11.415, 38.00], [0.4521, 11.821, 38.00], [0.4721, 12.193, 38.00], [0.4954, 12.515, 38.00], [0.5192, 12.779, 38.00], [0.5400, 12.980, 38.00],
+    [0.5564, 13.119, 38.00], [0.5702, 13.203, 38.00], [0.5828, 13.241, 38.00], [0.6000, 13.250, 38.00], [0.6043, 13.254, 38.01], [0.6095, 13.280, 38.09],
+    [0.6181, 13.344, 38.27], [0.6290, 13.454, 38.59], [0.6414, 13.611, 39.05], [0.6550, 13.809, 39.63], [0.6700, 14.036, 40.29], [0.6864, 14.271, 40.97],
+    [0.7035, 14.507, 41.66], [0.7208, 14.743, 42.34], [0.7388, 14.978, 43.03], [0.7572, 15.208, 43.70], [0.7750, 15.420, 44.31], [0.7928, 15.603, 44.85],
+    [0.8102, 15.752, 45.28], [0.8250, 15.864, 45.60], [0.8360, 15.939, 45.82], [0.8445, 15.981, 45.94], [0.8520, 15.997, 45.99], [0.8600, 16.000, 46.00],
+    [1.0000, 16.020, 46.00],
   ];
   function mono(xs, ys) { // monotone cubic Hermite (Fritsch–Carlson)
     const n = xs.length, d = [], m = new Array(n);
@@ -266,31 +257,30 @@
     };
   }
   const KX = KEYS.map(k => k[0]);
-  const KF = [1, 2, 3, 4, 5].map(j => mono(KX, KEYS.map(k => k[j])));
+  const KF = [1, 2].map(j => mono(KX, KEYS.map(k => k[j])));
   const FOC = 3; // 1 / tan(fov/2), fov 36.87°
 
+  const ZR = [5.35, 13.25, 16.0]; // zoom at the hero, step 1 and step 2
+  const AIM = [.635, .56]; // where the subject sits on screen, right of the copy
+  const aimX = (vw, vh) => vw / vh < .85 ? .5 : vw < 1100 ? .5 + (AIM[0] - .5) * 1.2 : AIM[0];
+  const aimY = (p, vw, vh) => vw / vh < .85 ? (PF ? PF.fy(p) : .37) : AIM[1];
   function camera(p, vw, vh) {
-    let [Z, fx, fy, pitch, bearing] = KF.map(f => f(p));
-    const Zr = Z;
-    Z += clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6);
+    let [Z, pitch] = KF.map(f => f(p));
+    const Zr = Z, fx = aimX(vw, vh), fy = aimY(p, vw, vh);
+    const sc = clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6);
     let tg = [0, 0];
-    if (vw / vh < 0.85) {
-      // Phones: the subject sits in the middle of the map left free between the header and the copy.
-      // While the 5 km search area is on screen the camera aims at its centre and holds a zoom that shows all of it.
-      fx = 0.5; pitch *= 0.9;
-      fy = PF ? PF.fy(p) : 0.2 + (fy - 0.36) * 0.12 + 0.2 * (1 - ss(.075, .165, p));
-      if (PF) {
-        const x = Z - PF.zfit, k = ss(.40, .48, p) * (1 - ss(.635, .70, p));
-        Z -= .5 * (x + Math.sqrt(x * x + .03)) * (1 - ss(.63, .705, p));
-        tg = [TOLL[0] * k, TOLL[1] * k];
-      }
+    Z += sc;
+    if (vw / vh < 0.85 && PF) {
+      // Phones: the search area sits in the middle of the map left free by the copy, at a zoom that shows all of it.
+      // From there the camera goes to the plot in a straight line: its aim point moves in step with its height.
+      const [z0, z1, z2] = ZR, zb = z2 + sc, up = z => 2 ** (17 - z);
+      Z = Zr < z1 ? lerp(z0 + sc, PF.zfit, (Zr - z0) / (z1 - z0)) : lerp(PF.zfit, zb, (Zr - z1) / (z2 - z1));
+      const w = clamp((up(Z) - up(zb)) / (up(PF.zfit) - up(zb)));
+      tg = [TOLL[0] * w, TOLL[1] * w];
     }
-    else if (vw < 1100) { fx = 0.5 + (fx - 0.5) * 1.25; }
-    const s = 2 ** (17 - Z), D = (vh / 2) * s * FOC, th = pitch * DEG, b = bearing * DEG;
-    const c = mk([0, 0], D, th, b, vw, vh);
-    const g = unproject(c, fx * vw, fy * vh);
-    const cam = mk([tg[0] - g[0], tg[1] - g[1]], D, th, b, vw, vh);
-    cam.Z = Z; cam.Zr = Zr; cam.s = s; cam.pitch = pitch; cam.bearing = bearing;
+    const s = 2 ** (17 - Z), D = (vh / 2) * s * FOC, th = pitch * DEG;
+    const cam = mk(tg, D, th, vw, vh, fx, fy);
+    cam.Z = Z; cam.Zr = Zr; cam.s = s; cam.pitch = pitch; cam.bearing = 0;
     return cam;
   }
   let PF = null, scrimC = '', ringAt = -1;
@@ -305,9 +295,10 @@
       xs.push(b.a + .012, Math.min(b.b, 1) - .008); ys.push(f, f); cs.push(top / vh, top / vh);
     }
     const r = Math.max(90, Math.min(.42 * vw, free / 2 / .86 - 14));
-    PF = { fy: mono(xs, ys), ct: mono(xs, cs), zfit: 17 - Math.log2(5 * KM / r) };
+    PF = { fy: () => ys[2], ct: mono(xs, cs), zfit: 17 - Math.log2(5 * KM / r) };
   }
-  function mk(Tg, D, th, b, vw, vh) {
+  function mk(Tg, D, th, vw, vh, fx, fy) { // the view axis goes through the screen at fx, fy: Tg is drawn there
+    const b = 0;
     const sb = Math.sin(b), cb = Math.cos(b), st = Math.sin(th), ct = Math.cos(th);
     const f = [sb, cb];
     const e = [Tg[0] - f[0] * D * st, Tg[1] - f[1] * D * st, D * ct];
@@ -317,13 +308,13 @@
     const near = D * 0.05, far = D * 60, asp = vw / vh;
     const V = [r[0], u[0], k[0], 0, r[1], u[1], k[1], 0, r[2], u[2], k[2], 0,
       -(r[0] * e[0] + r[1] * e[1] + r[2] * e[2]), -(u[0] * e[0] + u[1] * e[1] + u[2] * e[2]), -(k[0] * e[0] + k[1] * e[1] + k[2] * e[2]), 1];
-    const P = [FOC / asp, 0, 0, 0, 0, FOC, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
+    const P = [FOC / asp, 0, 0, 0, 0, FOC, 0, 0, 1 - 2 * fx, 2 * fy - 1, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
     const VP = new Float32Array(16);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let v = 0; for (let q = 0; q < 4; q++) v += P[q * 4 + j] * V[i * 4 + q]; VP[i * 4 + j] = v; }
-    return { T: Tg, D, e, r, u, k, f, vw, vh, VP, near };
+    return { T: Tg, D, e, r, u, k, f, vw, vh, cx: fx * vw, cy: fy * vh, VP, near };
   }
   function unproject(c, sx, sy) {
-    const xn = (sx - c.vw / 2) / (FOC * c.vh / 2), yn = -(sy - c.vh / 2) / (FOC * c.vh / 2);
+    const xn = (sx - c.cx) / (FOC * c.vh / 2), yn = -(sy - c.cy) / (FOC * c.vh / 2);
     const d = [c.r[0] * xn + c.u[0] * yn - c.k[0], c.r[1] * xn + c.u[1] * yn - c.k[1], c.r[2] * xn + c.u[2] * yn - c.k[2]];
     const t = d[2] < -1e-6 ? -c.e[2] / d[2] : 1e9;
     return [c.e[0] + t * d[0], c.e[1] + t * d[1]];
@@ -334,7 +325,7 @@
     if (z > -c.near) return null;
     const x = c.r[0] * dx + c.r[1] * dy + c.r[2] * dz, y = c.u[0] * dx + c.u[1] * dy + c.u[2] * dz;
     const sc = FOC * c.vh / 2 / -z;
-    return [c.vw / 2 + x * sc, c.vh / 2 - y * sc, -z];
+    return [c.cx + x * sc, c.cy - y * sc, -z];
   }
 
   /* ---------------- layer schedule (scroll-linked) ---------------- */
@@ -845,7 +836,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 4; ctx.stroke();
       ctx.restore();
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
-      if (L.extrude > .55) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 34 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) });
+      if (L.extrude > .55) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 20 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) });
     }
     // substation callout
     if (L.subCall > 0.01) {
@@ -853,7 +844,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       pathWorld(cam, SUBPOLY); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.globalAlpha = 1;
       if (PORTRAIT) pin(cam, SUBC[0], SUBC[1], 0, '132 kV', { up: 26, left: 1, alpha: L.subCall });
-      else pin(cam, SUBC[0], SUBC[1], 0, `${t.sub}, 132 kV`, { up: 120, alpha: L.subCall });
+      else pin(cam, SUBC[0], SUBC[1], 0, `${t.sub}, 132 kV`, { up: 74, left: 1, alpha: L.subCall });
     }
     // line to the A1 exit: low arc from the plot to the toll, labels kept on screen
     if (L.tollArc > 0.01) {
@@ -863,7 +854,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       const k = easeIO(L.tollArc);
       ctx.beginPath(); let pen = false, lastOn = null;
       for (let i = 0; i <= N * k; i++) {
-        const q = proj(cam, ...pts[i]); if (!q) { pen = false; continue; }
+        const q = proj(cam, ...pts[i]); if (!q || q[1] < NAVY - 14) { pen = false; continue; } // never behind the menu
         if (pen) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); pen = true; }
         if (q[1] > (PORTRAIT ? NAVY + 34 : vh * .2) && q[0] > 0 && q[0] < vw) lastOn = q;
       }
@@ -886,27 +877,29 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   // same camera angle, so the land shows between the clouds in true perspective. Nothing cross-fades and nothing is
   // enlarged: every change on screen comes from the camera moving. Under the cloud deck no cloud is left in view.
   const DIVE = .09, SKY_END = .0915, ZEND = .05, GV = .6, MAXP = 58, NS = 128;
-  // camera path, t = 0..1 over the dive: where the camera is (cloud units; the deck is 0..1 high, the gap is at y = 0)
-  // and its pitch from straight down (deg; above 90 looks over the horizon). It flies level, noses down over the gap, then drops through it
+  // camera path, t = 0..1 over the dive, at an even speed (cloud units; the deck is 0..1 high). It starts level, bends down
+  // once and ends on the straight line to the target, looking where it flies. After the clouds the same line and tilt go on.
+  const TILT = KF[1](0) * DEG;
   function skyPath(up) {
-    const T = [0, .2, .4, .55, .7, .82, .92, 1, 1.1];
-    const thF = mono(T, [up, up - 1.6, 74, 46, 24, 11, 3.5, 0, 0]), yF = mono(T, [-4.2, -3.1, -1.8, -.95, -.42, -.16, -.04, 0, 0]), zF = mono(T, [1.5, 1.5, 1.5, 1.5, 1.45, 1.2, .7, ZEND, ZEND - .6]);
-    const at = z => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (zF(m) > z) lo = m; else hi = m; } return yF(hi); };
-    return { thF, yF, zF, sh: [at(0), at(.5), at(1)] };
+    const tn = Math.tan(TILT), A = [-4.7, 1.5], C = [-tn * (ZEND + GV), ZEND], B = [-tn * (A[1] + GV), A[1]];
+    const at = u => [0, 1].map(i => (1 - u) * (1 - u) * A[i] + 2 * u * (1 - u) * B[i] + u * u * C[i]);
+    const N = 200, L = [0]; for (let i = 1; i <= N; i++) { const a = at((i - 1) / N), b = at(i / N); L.push(L[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const uOf = t => { const l = t * L[N]; let i = 0; while (i < N - 1 && L[i + 1] < l) i++; return (i + (l - L[i]) / (L[i + 1] - L[i])) / N; };
+    const yAt = z => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (at(m)[1] > z) lo = m; else hi = m; } return at(hi)[0]; };
+    return { f: t => { const u = uOf(t), [y, z] = at(u), dy = (1 - u) * (B[0] - A[0]) + u * (C[0] - B[0]), dz = u * (C[1] - B[1]); return { y, z, th: Math.atan2(dy, -dz) + (up - 90) * DEG * (1 - ss(0, .75, t)) }; }, sh: [-tn * GV, yAt(.5), yAt(1)] };
   }
-  const PATHS = [skyPath(94.6), skyPath(96.8)];
+  const PATHS = [skyPath(92.3), skyPath(99.5)];
   function skyState(p) {
     const P = PATHS[PORTRAIT ? 1 : 0], t = clamp(p / DIVE);
-    return { t, th: P.thF(t) * DEG, y: P.yF(t), z: P.zF(t), sh: P.sh };
+    return { t, ...P.f(t), sh: P.sh };
   }
   // the map camera during the dive: same angle as the sky camera, looking at the land under the gap
   function diveCam(p, c0) {
     const st = skyState(p), th = Math.min(st.th, MAXP * DEG), sn = Math.sin(st.th), cs = Math.cos(st.th);
-    const G = unproject(c0, vw / 2, vh / 2);
     const dy = -st.y, dz = -GV - st.z, zc = dy * sn - dz * cs, yc = dy * cs + dz * sn; // a point under the gap, in camera space
-    const sy = clamp(vh / 2 - yc / Math.max(zc, 1e-3) * FOC * vh / 2, -.1 * vh, 3 * vh);
-    const g = unproject(mk([0, 0], c0.D, th, 0, vw, vh), vw / 2, sy);
-    const cam = mk([G[0] - g[0], G[1] - g[1]], c0.D, th, 0, vw, vh);
+    const sy = clamp(c0.cy - yc / Math.max(zc, 1e-3) * FOC * vh / 2, -.1 * vh, 3 * vh);
+    const fx = c0.cx / vw, fy = c0.cy / vh, g = unproject(mk([0, 0], c0.D, th, vw, vh, fx, fy), c0.cx, sy);
+    const cam = mk([c0.T[0] - g[0], c0.T[1] - g[1]], c0.D, th, vw, vh, fx, fy);
     cam.Z = c0.Z; cam.Zr = c0.Zr; cam.s = c0.s; cam.pitch = th / DEG; cam.bearing = 0;
     return cam;
   }
@@ -935,7 +928,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   }`;
   const FS_SKY = `#version 300 es
   precision highp float; precision highp sampler3D; out vec4 o;
-  uniform sampler3D uN; uniform vec2 uRes; uniform vec3 uEye, uU, uF, uSh; uniform float uFoc, uTime, uVeil, uFr;
+  uniform sampler3D uN; uniform vec2 uRes, uAim; uniform vec3 uEye, uU, uF, uSh; uniform float uFoc, uTime, uVeil, uFr;
   const vec3 SUN = vec3(-.945, .12, .30);
   const float F = .19, DENS = 24., GAIN = 11., LD = 21.;
   float ign(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
@@ -970,7 +963,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     return sd;
   }
   void main(){
-    vec2 px = gl_FragCoord.xy, nn = (px - .5*uRes)/(uFoc*.5*uRes.y);
+    vec2 px = gl_FragCoord.xy, nn = (px - uAim*uRes)/(uFoc*.5*uRes.y);
     vec3 rd = normalize(vec3(nn.x, 0., 0.) + uU*nn.y + uF), ro = uEye;
     float mu = dot(rd, SUN), T = 1., wL = 0., wF = 0.; vec3 acc = vec3(0.);
     float ta = 0., tb = -1.;
@@ -1009,7 +1002,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     }
     vec3 col = (1. - exp(-acc/max(wL, 1e-4)*.98))*.97*wL + hazeC*wF; float al;
     if (rd.z >= 0.) { col += T*skyCol(rd); al = 1.; }
-    else { float hz = max(1. - smoothstep(.26, .58, -rd.z), uVeil); col += T*hz*hazeC; al = 1. - T*(1. - hz); }
+    else { float hz = max(1. - smoothstep(.2, .5, -rd.z), uVeil); col += T*hz*hazeC; al = 1. - T*(1. - hz); }
     col += (ign(px*1.7 + 31.) - .5)*al/170.;
     o = vec4(col, al);
   }`;
@@ -1022,7 +1015,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       const prog = fs => { const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS_POST)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, fs)); g.bindAttribLocation(pr, 0, 'aP'); g.linkProgram(pr);
         if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(pr)); return pr; };
       const nP = prog(FS_NOISE), nZ = g.getUniformLocation(nP, 'uZ'), nD = g.getUniformLocation(nP, 'uDi'), pr = prog(FS_SKY);
-      sP = { p: pr, u: {} }; 'uN uRes uEye uU uF uSh uFoc uTime uVeil uFr'.split(' ').forEach(n => sP.u[n] = g.getUniformLocation(pr, n));
+      sP = { p: pr, u: {} }; 'uN uRes uAim uEye uU uF uSh uFoc uTime uVeil uFr'.split(' ').forEach(n => sP.u[n] = g.getUniformLocation(pr, n));
       const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b);
       g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
       g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
@@ -1065,7 +1058,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       if (W !== sW || H !== sH) { skyCv.width = sW = W; skyCv.height = sH = H; }
       g.viewport(0, 0, W, H); g.useProgram(sP.p);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_3D, sTex); g.uniform1i(u.uN, 0);
-      g.uniform2f(u.uRes, W, H); g.uniform3f(u.uEye, 0, st.y, st.z); g.uniform3f(u.uU, 0, cs, sn); g.uniform3f(u.uF, 0, sn, -cs);
+      g.uniform2f(u.uRes, W, H); g.uniform2f(u.uAim, aimX(vw, vh), 1 - aimY(0, vw, vh)); g.uniform3f(u.uEye, 0, st.y, st.z); g.uniform3f(u.uU, 0, cs, sn); g.uniform3f(u.uF, 0, sn, -cs);
       g.uniform3f(u.uSh, st.sh[0], st.sh[1], st.sh[2]); g.uniform1f(u.uFoc, FOC); g.uniform1f(u.uTime, clock);
       g.uniform1f(u.uVeil, .1 * (1 - ss(.55, 1, st.t))); g.uniform1f(u.uFr, sFr = (sFr + 1) % 64);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
@@ -1095,32 +1088,33 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   let pS = 0, dirty = true, clock = 0, lastT = performance.now();
   let cur = 0, run = null, gliding = null, unlockAt = 0;
   const REST = [0, .60, .86];
-  // seconds → place in the flight. After landing the camera keeps drifting while the map fills in.
+  // seconds → place in the flight: to step 1, step 1 to step 2, and straight to step 2. The next gesture counts from "free", when the camera has all but landed.
   const FLY = [null,
-    { k: [[0, 0], [.35, .03], [.8, .09], [1.25, .26], [1.7, .425], [2.5, .52], [3.7, .60]], free: .43 },
-    { k: [[0, 0], [.35, .03], [.8, .09], [1.25, .26], [1.75, .46], [2.15, .62], [2.8, .80], [3.7, .86]], free: .79 }];
+    { k: [[0, 0], [0.35, 0.008], [1.55, 0.09], [2.05, 0.18], [2.55, 0.295], [2.95, 0.36], [3.3, 0.41], [3.75, 0.465], [4.25, 0.54], [4.9, 0.6]], free: .55 },
+    { k: [[0, 0.6], [0.35, 0.612], [0.9, 0.655], [1.45, 0.715], [1.95, 0.775], [2.4, 0.825], [3, 0.86]], free: .835 },
+    { k: [[0, 0], [0.35, 0.008], [1, 0.0404], [1.25, 0.0595], [1.5, 0.0852], [1.75, 0.1237], [2, 0.1744], [2.25, 0.2334], [2.5, 0.2927], [2.75, 0.3371], [3, 0.3759], [3.25, 0.4119], [3.5, 0.4432], [3.75, 0.4828], [4, 0.5516], [4.25, 0.6551], [4.5, 0.7052], [4.75, 0.753], [5, 0.7943], [5.25, 0.8281], [5.5, 0.8472], [5.7, 0.86]], free: .835 }];
   for (const f of FLY) if (f) { f.at = mono(f.k.map(x => x[0]), f.k.map(x => x[1])); f.end = f.k[f.k.length - 1][0]; }
   const timeOf = (f, p) => { let a = 0, b = f.end; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (f.at(m) < p) a = m; else b = m; } return (a + b) / 2; };
-  const soft = t => t < .5 ? t * t : t - .25; // the camera picks up speed instead of jerking into motion
-
   function settle(n) { cur = n; run = null; pS = REST[n]; for (const [i, b] of BS.entries()) { b.act = b.vis = i === n ? 1 : 0; b.last = -1; } BS[0].act = 1; hud(); dirty = true; }
   function go(n) {
     if (n === cur && !run) return;
     if (RM) { settle(n); unlockAt = performance.now() + 900; return; }
-    const from = pS, back = n < cur; cur = n; hud(); dirty = true;
+    const from = pS, back = REST[n] < pS; cur = n; hud(); dirty = true;
+    const [, a, b, c] = FLY, M = REST[1];
     if (!back) {
-      const f = FLY[n], t0 = timeOf(f, from), t1 = timeOf(f, f.free);
-      run = { t: 0, end: f.end - t0 + .25, lock: Math.max(.6, t1 - t0 + .25), f: t => f.at(t0 + soft(t)) };
+      const two = n === 2 && from >= M - .08, f = two ? b : n === 1 ? a : c;
+      const t0 = two && from <= M ? 0 : timeOf(f, from);
+      const off = from - f.at(t0);
+      run = { t: 0, end: f.end - t0, lock: Math.max(.8, timeOf(f, f.free) - t0), f: t => f.at(t0 + t) + off * (1 - ss(0, .9, t)) };
     } else {
-      // the way back: the same path, faster, at an even pace
-      const f = FLY[1], hi = f.k.map(x => x.slice()); hi[5] = [2.45, .60]; hi[6] = [3.3, .86];
-      const path = { at: mono(hi.map(x => x[0]), hi.map(x => x[1])), end: 3.3 };
-      if (n === 0) { const t0 = timeOf(path, from), d = lerp(1.1, 1.7, clamp(t0 / 3.3)); run = { t: 0, end: d, lock: d - .1, f: t => path.at(t0 * (1 - easeS(t / d))) }; }
-      else run = { t: 0, end: 1.15, lock: 1, f: t => lerp(from, REST[n], easeS(t / 1.15)) };
+      // the way back is the same flight in reverse, a little faster
+      const v = 1.45, two = n === 1, f = two ? b : from <= M ? a : c;
+      const t0 = timeOf(f, from), end = Math.max(.9, t0 / v);
+      run = { t: 0, end, lock: end - .15, f: t => f.at(Math.max(0, t0 * (1 - t / end))) };
     }
   }
-  const easeS = t => (t = clamp(t), t * t * (3 - 2 * t));
 
+  let lastCam = null;
   function frame(dt) {
     if (run) {
       const was = run.t; run.t += dt; pS = clamp(run.f(run.t));
@@ -1129,7 +1123,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     }
     updateBeats(pS, dt);
     let cam = camera(pS, vw, vh);
-    if (sgl && pS < DIVE) cam = diveCam(pS, cam); // through the clouds the map shares the sky camera
+    if (sgl && pS < DIVE) cam = diveCam(pS, cam); lastCam = cam; // through the clouds the map shares the sky camera
     const L = layers(pS);
     if (gl) renderGL(cam, L, pS, clock);
     draw2D(cam, L, pS, clock);
@@ -1147,14 +1141,14 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   const filmH = () => film.offsetHeight;
   const locked = () => (gliding && !gliding.soft) || (run && run.t < run.lock);
   const lockLeft = () => gliding ? (gliding.until - performance.now()) / 1000 : run ? run.lock - run.t : 0;
-  function glide(to, ms = 850, isSoft = false) {
+  function glide(to, ms = 1100, isSoft = false) {
     const from = scrollY, t0 = performance.now(), id = gliding = { soft: isSoft, until: t0 + ms };
     if (RM || Math.abs(to - from) < 1) { scrollTo({ top: to, behavior: 'instant' }); gliding = null; unlockAt = performance.now() + (RM ? 900 : 0); return; }
     const tick = () => {
       if (gliding !== id) return;
       const k = clamp((performance.now() - t0) / ms);
       scrollTo({ top: lerp(from, to, easeIO(k)), behavior: 'instant' });
-      if (k < 1) requestAnimationFrame(tick); else { gliding = null; unlockAt = performance.now(); }
+      if (k < 1) requestAnimationFrame(tick); else { gliding = null; unlockAt = performance.now(); if (!isSoft) calm = unlockAt + 350; }
     };
     requestAnimationFrame(tick);
   }
@@ -1169,11 +1163,11 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   }
   function goStep(n) { // from the menu, the stepper and the logo
     if (scrollY >= filmH() - 1) settle(n); else go(n);
-    if (scrollY > 0) { glide(0, scrollY > innerHeight * 2 ? 1100 : 850); if (gliding) gliding.keep = true; }
+    if (scrollY > 0) { glide(0, scrollY > innerHeight * 2 ? 1300 : 1100); if (gliding) gliding.keep = true; }
   }
 
   // wheel and trackpad: a flick keeps sending events for a second or more, so tell a new gesture from the tail of the last one
-  let wl = [], wDir = 0, wStart = -1e9, acc = 0, used = false, swallow = false;
+  let calm = 0, wl = [], wDir = 0, wStart = -1e9, acc = 0, used = false, swallow = false;
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) return;
     const dy = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? innerHeight : 1); if (!dy) return;
@@ -1181,17 +1175,17 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     // speeds are sums over a time window, so a slow frame that bundles several events does not look like a new push
     const win = (a, b) => wl.reduce((x, w) => now - w[0] >= a && now - w[0] < b ? x + w[1] : x, 0), peak = wl.reduce((x, w) => now - w[0] < 900 ? Math.max(x, w[1]) : x, 0);
     const lastE = wl.length ? wl[wl.length - 1] : [-1e9, 0], gap = now - lastE[0], old = now - wStart > 450, s1 = win(0, 200) + m;
-    const fresh = gap > 400 || dir !== wDir || (old && ((gap > 150 && m >= lastE[1] && m >= peak * .8) || s1 > Math.max(win(200, 400), win(400, 900) * .4) * 1.5 + 40 || (!locked() && now > unlockAt + 350 && s1 > win(400, 900) * .32 && win(400, 900) > 0)));
+    const fresh = gap > 700 || (gap > 400 && m >= lastE[1]) || dir !== wDir || (old && ((gap > 150 && m >= lastE[1] && m >= peak * .8) || s1 > Math.max(win(200, 400), win(400, 900) * .4) * 1.5 + 40 || (!locked() && now > unlockAt + 350 && s1 > win(400, 900) * .32 && win(400, 900) > 0)));
     if (fresh) wStart = now;
     wl.push([now, m]); if (wl.length > 180) wl.shift(); wDir = dir;
     if (fresh) { used = false; acc = 0; swallow = false; }
     if (gliding && gliding.soft) gliding = null;
     const inFilm = y < H - 1 || gliding || (dir < 0 && y - m < H - 1);
-    if (!inFilm) { if (swallow && e.cancelable) e.preventDefault(); return; }
+    if (!inFilm) { if ((swallow || now < calm) && e.cancelable) e.preventDefault(); return; }
     if (y < 1 && cur === 0 && dir < 0 && !run) return; // top of the page: nothing above
     if (e.cancelable) e.preventDefault();
     if (used) return;
-    if (locked()) { if (lockLeft() > .25) used = swallow = true; return; }
+    if (locked() || now < calm) { if (Math.max(lockLeft(), (calm - now) / 1000) > .25) used = swallow = true; return; }
     acc += dy; if (Math.abs(acc) < 10) return;
     used = true; swallow = true;
     if (y >= H - 1) glide(0); else next(dir);
@@ -1270,6 +1264,6 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   window.__go = n => go(n);                                   // start the flight to a step
   window.__tick = dtMs => { clock += dtMs / 1000; frame(dtMs / 1000); return pS; }; // advance everything by dtMs
   window.__settle = n => { settle(n); frame(0); };            // jump to a step at rest
-  window.__state = () => ({ cur, p: pS, y: Math.round(scrollY), flying: !!run, gliding: !!gliding });
+  window.__state = () => ({ cur, p: pS, y: Math.round(scrollY), flying: !!run, aim: lastCam && [proj(lastCam, 0, 0), proj(lastCam, TOLL[0], TOLL[1])], z: lastCam && lastCam.Z, tilt: lastCam && lastCam.pitch, bearing: lastCam && lastCam.bearing, gliding: !!gliding });
   window.__lang = l => applyLang(l);
 })();
