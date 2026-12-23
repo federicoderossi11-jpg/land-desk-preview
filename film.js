@@ -1327,7 +1327,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     clearTimeout(idleT);
     idleT = setTimeout(() => { const y = scrollY, H = filmH(); if (!gliding && !t0 && y > 1 && y < H - 1) glide(down ? H : 0, 500); }, 140);
   }
-  const navState = () => nav.classList.toggle('solid', film.getBoundingClientRect().bottom < 76); // clear over the film, paper after it
+  const navState = () => nav.classList.toggle('solid', film.getBoundingClientRect().top < -56); // clear over the film, paper as soon as the page moves
   function onScroll() {
     const y = scrollY; if (Math.abs(y - lastY) > .5) down = y > lastY; lastY = y;
     navState();
