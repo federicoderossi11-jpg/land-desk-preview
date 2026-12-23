@@ -317,6 +317,57 @@
     const href = `mailto:info@trustbuild.it?subject=${encodeURIComponent(T2[0])}&body=${encodeURIComponent(rows)}`; $('#fm-ok').hidden = false; if (!CAP) location.href = href; else window.__mail = href;
   });
 
+  /* ---------------- guides ---------------- */
+  // a drawn scene: [data-s="2-3"] is on the page from step 2 to step 3
+  const scene = n => {
+    const ps = $$('[data-s]', n).map(e => { const [a, b] = e.dataset.s.split('-').map(Number); if (e.hasAttribute('opacity')) e.style.setProperty('--o', e.getAttribute('opacity')); return { e, a, b: b || 99 }; });
+    let cur = -1; seen(n, () => n.classList.add('live'), { keep: true, m: '0px', out: () => n.classList.remove('live') });
+    return s => { if (s === cur) return; cur = s; n.dataset.step = s; ps.forEach(p => p.e.classList.toggle('on', s >= p.a && s <= p.b)); };
+  };
+  // at the top of a guide the steps play once by themselves; a click on a step stops there
+  $$('.gs').forEach(n => {
+    const set = scene($('.gs-v', n)), li = $$('.gs-l li', n), N = li.length; let stop = () => {};
+    const to = (i, k) => { set(i + 1); li.forEach((l, j) => { const on = j === i; l.classList.toggle('on', on); l.style.setProperty('--k', j < i ? 1 : on ? k : 0); const b = $('button', l); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
+    const run = i => { to(i, 0); stop = play(i < N - 1 ? 3100 : 1200, k => li[i].style.setProperty('--k', k), () => { if (i < N - 1) run(i + 1); }); };
+    li.forEach((l, i) => $('button', l).addEventListener('click', () => { stop(); to(i, 1); }));
+    set(0); seen($('.gs-v', n), () => RM ? to(N - 1, 1) : run(0), { m: '0px 0px -34% 0px' });
+  });
+  // on a card the scene plays when it comes into view and again under the pointer
+  $$('.gc').forEach(n => {
+    const v = $('.gv', n), set = scene(v), N = +v.dataset.st; let stop = () => {}, busy = false;
+    const run = () => { if (RM) { set(N); return; } if (busy) return; busy = true; stop = play(N * 1500, k => set(Math.min(N, 1 + Math.floor(k * N))), () => { busy = false; }); };
+    set(0); seen(v, run, { m: '0px 0px -30% 0px' });
+    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { const g = n.closest('.gr-i'); if (g) $$('.gc', g).forEach(x => x.classList.toggle('on', x === n)); run(); } });
+    n.addEventListener('focus', () => { const g = n.closest('.gr-i'); if (g && n.matches(':focus-visible')) $$('.gc', g).forEach(x => x.classList.toggle('on', x === n)); });
+  });
+  // contents: the marker follows the section being read
+  $$('.toc').forEach(n => {
+    const a = $$('a', n), ol = $('ol', n), se = a.map(x => $(x.getAttribute('href'))); let cur = 0;
+    const put = () => { const l = a[cur]; a.forEach((x, i) => i === cur ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); ol.style.setProperty('--y', l.offsetTop + 'px'); ol.style.setProperty('--h', l.offsetHeight + 'px'); };
+    const f = () => { let i = 0; se.forEach((s, j) => { if (s.getBoundingClientRect().top < Math.min(innerHeight * .42, 250)) i = j; }); if (i !== cur) { cur = i; put(); } };
+    addEventListener('scroll', f, { passive: true }); addEventListener('resize', put); onLang.push(() => requestAnimationFrame(put)); f(); put();
+  });
+  // odds of at least one flood in the years the building stands: 1 - (1 - 1/T)^years
+  $$('.odds').forEach(n => {
+    const r = $('input', n), o = $('output', n), tk = $$('.tk', n); let used = false, y = +r.value;
+    const put = v => { y = v; r.style.setProperty('--v', (v - r.min) / (r.max - r.min) * 100 + '%'); o.textContent = Math.round(v); tk.forEach(t => { const p = 1 - Math.pow(1 - 1 / +t.dataset.t, v); t.firstElementChild.style.setProperty('--h', p.toFixed(4)); $('b', t).textContent = Math.round(p * 100) + '%'; }); };
+    r.addEventListener('input', () => { used = true; put(+r.value); });
+    const end = +r.value; put(+r.min); r.value = end; seen(n, () => play(2200, k => { if (!used) { const v = lerp(+r.min, end, out(k)); put(k < 1 ? v : end); r.value = Math.round(v); } }), { m: '0px 0px -30% 0px' });
+    seen(n, () => n.classList.add('live'), { keep: true, m: '0px', out: () => n.classList.remove('live') });
+  });
+  // certificate: 30 days to issue it, one year of validity
+  $$('.cdc').forEach(n => {
+    const i = $('input', n), b = $$('li b', n), iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), f = d => d.toLocaleDateString(it() ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const put = () => { const [y, m, d] = i.value.split('-').map(Number); if (!y || y < 1900 || !m || !d) return; b[0].textContent = f(new Date(y, m - 1, d)); const e = new Date(y, m - 1, d + 30); b[1].textContent = f(e); b[2].textContent = f(new Date(e.getFullYear() + 1, e.getMonth(), e.getDate())); };
+    const run = () => play(1900, k => $('ol', n).style.setProperty('--p', out(k).toFixed(4)));
+    i.value = iso(new Date()); i.addEventListener('input', () => { put(); run(); }); onLang.push(put); seen($('ol', n), run, { m: '0px 0px -24% 0px' });
+  });
+  // pre-emption: three questions, one answer
+  $$('.chk').forEach(n => {
+    const v = k => $(`input[name="${k}"]:checked`, n).value === 'y', put = () => { const r = v('q1') ? 'plan' : v('q2') ? 'tenant' : v('q3') ? 'next' : 'none'; $$('.chk-r>div', n).forEach(d => { const on = d.dataset.r === r; d.classList.toggle('on', on); d.setAttribute('aria-hidden', String(!on)); }); };
+    n.addEventListener('change', put); put();
+  });
+
   /* ---------------- menu ---------------- */
   const nav = $('#nav'), dds = $$('.dd'); let tm = 0;
   const shut = x => dds.forEach(d => { if (d !== x) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } });
