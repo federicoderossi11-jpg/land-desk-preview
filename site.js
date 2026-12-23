@@ -8,7 +8,7 @@
   const ss = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
   const out = t => 1 - Math.pow(1 - clamp(t), 4);
   const it = () => D.lang === 'it';
-  const num = (v, d = 0) => v.toLocaleString(it() ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const num = (v, d = 0) => v.toLocaleString(it() ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
 
   /* ---------------- language ---------------- */
   const onLang = [], ATTR = ['alt', 'aria-label', 'placeholder', 'content', 'title', 'src', 'href', 'download', 'value'];
@@ -55,7 +55,7 @@
         x.data.split(/(\s+)/).forEach(s => { if (!s.trim()) { f.append(s); return; } const k = document.createElement('span'); k.className = o ? 'k o' : 'k'; k.textContent = s; f.append(k); });
         x.replaceWith(f);
       }
-      n.__k = $$('.k,.th', n); n.__p = -1;
+      n.__k = $$('.k', n); n.__p = -1;
     }
   }
   onLang.push(ink);
@@ -176,9 +176,9 @@
     function draw() {
       if (!P) return; const { w, h, d, k, ox, oy } = P, R = C.s / Math.sqrt(3) * k; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
       const B = Array.from({ length: 9 }, () => []); for (const c of all) B[Math.round(c.a * 8)].push(c);
-      for (let b = 0; b < 9; b++) { if (!B[b].length) continue; const a = b / 8, r = lerp(R * .36, R * .95, a); g.beginPath(); for (const c of B[b]) hex(g, c.x * k + ox, c.y * k + oy, r); g.fillStyle = `rgba(${Math.round(lerp(58, 234, a))},${Math.round(lerp(56, 88, a))},${Math.round(lerp(50, 12, a))},${lerp(.27, 1, a)})`; g.fill(); }
-      if (hov) { g.beginPath(); hex(g, hov.x * k + ox, hov.y * k + oy, R * 1.7); g.fillStyle = '#0A0A0A'; g.fill(); g.beginPath(); hex(g, hov.x * k + ox, hov.y * k + oy, R * 1.1); g.fillStyle = hov.to ? '#EA580C' : '#EFEBE3'; g.fill(); }
-      const N = +cv.dataset.names || 0; if (N && C.city) { g.font = `600 ${w < 480 ? 12 : 14}px "Space Grotesk",system-ui,sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const [n, x, y] of C.city.slice(0, N)) { const X = x * k + ox, Y = y * k + oy; g.beginPath(); g.arc(X, Y, 4, 0, 7); g.fillStyle = '#0A0A0A'; g.fill(); g.strokeStyle = 'rgba(244,240,233,.95)'; g.lineWidth = 5; g.strokeText(n, X + 10, Y); g.fillStyle = '#0A0A0A'; g.fillText(n, X + 10, Y); } }
+      for (let b = 0; b < 9; b++) { if (!B[b].length) continue; const a = b / 8, r = lerp(R * .36, R * .95, a); g.beginPath(); for (const c of B[b]) hex(g, c.x * k + ox, c.y * k + oy, r); g.fillStyle = `rgba(${Math.round(lerp(28, 234, a))},${Math.round(lerp(82, 88, a))},${Math.round(lerp(104, 12, a))},${lerp(.2, 1, a)})`; g.fill(); }
+      if (hov) { g.beginPath(); hex(g, hov.x * k + ox, hov.y * k + oy, R * 1.7); g.fillStyle = '#0A0A0A'; g.fill(); g.beginPath(); hex(g, hov.x * k + ox, hov.y * k + oy, R * 1.1); g.fillStyle = hov.to ? '#EA580C' : '#E6EEF2'; g.fill(); }
+      const N = +cv.dataset.names || 0; if (N && C.city) { g.font = `600 ${w < 480 ? 12 : 14}px "Space Grotesk",system-ui,sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const [n, x, y] of C.city.slice(0, N)) { const X = x * k + ox, Y = y * k + oy; g.beginPath(); g.arc(X, Y, 4, 0, 7); g.fillStyle = '#0A0A0A'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 5; g.strokeText(n, X + 10, Y); g.fillStyle = '#0A0A0A'; g.fillText(n, X + 10, Y); } }
     }
     let lt = 0;
     const run = () => {
@@ -203,28 +203,10 @@
     cv.addEventListener('pointerleave', () => { hov = null; draw(); tipAt(); });
   });
 
-  /* the high-voltage network, growing out from the example plot */
-  $$('canvas[data-grid]').forEach(cv => {
-    const G = window.GEO && window.GEO.it; if (!G) return; const g = cv.getContext('2d'), seg = [];
-    for (const o of G.hv) { let x = 0, y = 0, a = null; for (let i = 0; i < o.length; i += 2) { x += o[i]; y += o[i + 1]; const b = [x / 2, y / 2]; if (a) seg.push([a[0], a[1], b[0], b[1], Math.hypot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)]); a = b; } }
-    seg.sort((a, b) => a[4] - b[4]); const far = seg[seg.length - 1][4] + 1; let P, k = 0, base;
-    const under = () => { base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(P.d, 0, 0, P.d, 0, 0); b.beginPath(); for (const c of readCells()) { const X = c.x * P.k + P.ox, Y = c.y * P.k + P.oy; b.moveTo(X + 1, Y); b.arc(X, Y, Math.max(.8, C.s * P.k * .17), 0, 7); } b.fillStyle = 'rgba(58,56,50,.34)'; b.fill(); };
-    const draw = () => {
-      if (!P) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0); g.setTransform(P.d, 0, 0, P.d, 0, 0);
-      const R = k * far, f = far * .16; g.lineCap = 'round'; g.lineWidth = P.w < 480 ? 1.3 : 1.9; g.strokeStyle = '#EA580C';
-      const px = s => { g.moveTo(s[0] * P.k + P.ox, s[1] * P.k + P.oy); g.lineTo(s[2] * P.k + P.ox, s[3] * P.k + P.oy); };
-      g.beginPath(); let i = 0; for (; i < seg.length && seg[i][4] < R - f; i++) px(seg[i]); g.stroke();
-      if (k < 1) for (let q = 0; q < 6; q++) { g.globalAlpha = 1 - (q + .5) / 6; g.beginPath(); for (; i < seg.length && seg[i][4] < R - f + f * (q + 1) / 6; i++) px(seg[i]); g.stroke(); } g.globalAlpha = 1;
-      g.beginPath(); g.arc(P.ox, P.oy, 6, 0, 7); g.fillStyle = '#0A0A0A'; g.fill();
-    };
-    new ResizeObserver(() => { P = place(cv, +(cv.dataset.pad || 20)); under(); draw(); }).observe(cv);
-    seen(cv, () => play(3400, x => { k = lerp(0, 1.18, x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2); draw(); }), { m: '0px 0px -20% 0px' });
-  });
-
   /* the properties of one company, on a quiet map of the country */
   $$('canvas[data-props]').forEach(cv => {
     const g = cv.getContext('2d'), pt = cv.dataset.props.split(';').map(s => s.split(',').map(Number)); let P, k = 0, base;
-    const under = () => { base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(P.d, 0, 0, P.d, 0, 0); b.beginPath(); for (const c of readCells()) hex(b, c.x * P.k + P.ox, c.y * P.k + P.oy, C.s / Math.sqrt(3) * P.k * .8); b.fillStyle = 'rgba(58,56,50,.2)'; b.fill(); };
+    const under = () => { base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(P.d, 0, 0, P.d, 0, 0); b.beginPath(); for (const c of readCells()) hex(b, c.x * P.k + P.ox, c.y * P.k + P.oy, C.s / Math.sqrt(3) * P.k * .8); b.fillStyle = 'rgba(28,82,104,.17)'; b.fill(); };
     const draw = () => {
       if (!P) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0); g.setTransform(P.d, 0, 0, P.d, 0, 0);
       const X = p => [p[0] * P.k + P.ox, p[1] * P.k + P.oy], a = X(pt[0]);
@@ -235,38 +217,103 @@
     seen(cv, () => play(2600, x => { k = x; draw(); }), { m: '0px 0px -25% 0px' });
   });
 
-  /* ---------------- nine portals, one map ---------------- */
-  const sc = $('#scene'); if (sc && L) {
-    const iso = $('.iso', sc), S = $$('.sh', iso), li = $$('.por li', sc), card = $('.iso-c', sc);
-    const plot = pth('plot', L.plot, 1).replace('class="plot"', 'style="fill:rgba(234,88,12,.42);stroke:#EA580C;stroke-width:2.6"');
-    const V = s => `<svg viewBox="0 0 ${L.W} ${L.H}">${s}${plot}</svg>`;
-    const IN = [
-      '<img src="assets/f-sat.webp" alt="">' + V(''), V(`<path class="l-par" d="${L.par.map(p => dec(p[1], 1)).join('')}"/>`),
-      '<img src="assets/f-prg.webp" alt="" class="z">' + V(''), '<img src="assets/f-flood.webp" alt="">' + V(''),
-      V(L.hv.map(a => `<path d="${dec(a)}" style="stroke:rgba(10,10,10,.75);stroke-width:4.6"/>`).join('') + L.hv.map(a => `<path d="${dec(a)}" style="stroke:#FFD60A;stroke-width:2.2"/>`).join('') + pth('x', L.sub, 1).replace('class="x"', 'style="fill:rgba(10,10,10,.14);stroke:#0A0A0A;stroke-width:1.6"')),
-      V([...L.road, ...L.rail].map(a => `<path d="${dec(a)}" style="stroke:rgba(10,10,10,.75);stroke-width:4.4"/>`).join('') + [...L.road, ...L.rail].map(a => `<path d="${dec(a)}" style="stroke:#fff;stroke-width:2.2"/>`).join('')),
-    ];
-    S.forEach((s, i) => { $('.in', s).innerHTML = IN[i]; });
-    const N = S.length; let cardOn = null;
-    const draw = p => {
-      const W = iso.offsetWidth, phone = innerWidth < 981, c = ss(.74, .9, p), gap = lerp(W * (phone ? .118 : .098), .6, c), sc0 = phone ? .8 : .8;
-      const rx = lerp(59, 0, c), rz = lerp(-41 + p * 9, 0, c), up = (1 - c) * gap * (N - 1) * .43;
-      iso.style.transform = `translate(-50%,-50%) translateY(${up}px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${lerp(sc0, 1, c)})`;
-      let now = 0;
-      S.forEach((s, i) => {
-        const a = .03 + (i - 1) * .118, k = i ? out((p - a) / .15) : 1, e = i ? clamp((p - a) / .035) : 1;
-        s.style.opacity = e; s.style.transform = `translateZ(${i * gap + (1 - k) * W * .62}px)`;
-        if (i && p > a + .05) now = i;
-        const pp = $('.pp', s); if (pp) pp.style.opacity = 1 - ss(.7, .79, p); const tg = $('.tg', s); if (tg) tg.style.opacity = 1 - ss(.72, .78, p);
-        const sh = $('.shade', s); if (sh) sh.style.opacity = i ? k * (1 - c) * .8 : lerp(.7, .35, c);
-      });
-      iso.style.setProperty('--ln', `rgba(${Math.round(255 * c)},${Math.round(255 * c)},${Math.round(255 * c)},${lerp(.5, .8, c)})`);
-      const z = $('.z', S[2]); if (z) z.style.opacity = lerp(.95, .5, c);
-      if (p > .8) now = 6; if (p > .85) now = 7; if (p > .9) now = 8;
-      li.forEach((l, i) => { l.classList.toggle('on', i <= now); l.classList.toggle('now', i <= now); });
-      const e = ss(.88, .96, p); card.style.opacity = e; card.style.transform = `translate3d(0,${(1 - e) * 40}px,0)`; if ((e > .5) !== cardOn) { cardOn = e > .5; card.setAttribute('aria-hidden', String(!cardOn)); }
+  /* ---------------- the whole country, one national dataset at a time ---------------- */
+  const NA = window.NATION;
+  if (NA) {
+    const abs = a => { const o = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) o.push([x += a[i], y += a[i + 1]]); return o; };
+    const shape = (l, close) => { const p = new Path2D(); for (const a of l) { abs(a).forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (close) p.closePath(); } return p; };
+    const memo = {}, get = k => memo[k] || (memo[k] = k === 'land' || k === 'n2k' ? shape(NA[k], true) : k === 'hv' ? shape(NA.hv) : k === 'sev' ? (() => { const o = []; let x = 0, y = 0; for (let i = 0; i < NA.sev.length; i += 3) o.push([x += NA.sev[i], y += NA.sev[i + 1], NA.sev[i + 2]]); return o; })() : abs(NA[k]));
+    const OR = '#EA580C', RAD = { exit: 2.5, rail: 1.95, sub: 1.6 };
+    const world = (g, P) => g.setTransform(P.d * P.k, 0, 0, P.d * P.k, P.d * P.ox, P.d * P.oy);
+    const land = (g, P, a = 1) => { world(g, P); g.globalAlpha = a; g.fillStyle = '#E6EEF2'; g.strokeStyle = '#fff'; g.lineWidth = 1.3 / P.k; g.lineJoin = 'round'; g.fill(get('land')); g.stroke(get('land')); g.globalAlpha = 1; };
+    const layer = (key, P, W, H) => {
+      const c = document.createElement('canvas'); c.width = W; c.height = H; if (!key) return c;
+      const g = c.getContext('2d'), u = 1 / P.k, z = clamp(P.k / .15, .6, 1.5), q = get(key === 'line' ? 'land' : key); world(g, P); g.fillStyle = g.strokeStyle = OR; g.lineJoin = g.lineCap = 'round';
+      if (key === 'land') { g.fill(q); g.strokeStyle = '#fff'; g.lineWidth = 1.3 * u; g.stroke(q); }
+      else if (key === 'line') { g.lineWidth = 1.7 * u; g.stroke(q); }
+      else if (key === 'hv') { g.lineWidth = 1.2 * z * u; g.stroke(q); }
+      else if (key === 'n2k') { g.fill(q); g.lineWidth = .5 * u; g.stroke(q); }
+      else if (key === 'sev') { g.globalAlpha = .62; for (const [x, y, n] of q) { g.beginPath(); g.arc(x, y, (1.2 + 1.9 * Math.sqrt(n)) * z * u, 0, 7); g.fill(); } }
+      else { g.beginPath(); const e = RAD[key] * z * u; for (const [x, y] of q) { g.moveTo(x + e, y); g.arc(x, y, e, 0, 7); } g.fill(); }
+      return c;
     };
-    if (RM) draw(1); else { const o = prog(sc, draw, through); draw(0); addEventListener('resize', () => { o.p = -1; measure(o); draw(o.q); }); }
+    // the new layer comes down over the old one, with a soft edge
+    const wiper = () => {
+      const m = document.createElement('canvas'), t = m.getContext('2d');
+      return (g, a, b, k, y0, y1) => {
+        g.setTransform(1, 0, 0, 1, 0, 0); if (k >= 1) { g.drawImage(b, 0, 0); return; }
+        if (m.width !== b.width || m.height !== b.height) { m.width = b.width; m.height = b.height; }
+        const f = (y1 - y0) * .16, y = lerp(y0 - f, y1 + f, k);
+        [[b, 1], [a, 0]].forEach(([l, nw]) => { if (!l) return; t.globalCompositeOperation = 'copy'; t.drawImage(l, 0, 0); t.globalCompositeOperation = 'destination-in'; const h = t.createLinearGradient(0, y - f, 0, y + f); h.addColorStop(0, nw ? '#000' : 'transparent'); h.addColorStop(1, nw ? 'transparent' : '#000'); t.fillStyle = h; t.fillRect(0, 0, m.width, m.height); g.drawImage(m, 0, 0); });
+      };
+    };
+    const io = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+
+    // a map with one dataset: <canvas data-nation="exit">
+    $$('canvas[data-nation]').forEach(cv => {
+      const g = cv.getContext('2d'), w = wiper(); let P, top, k = 0;
+      const draw = () => { if (!P) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); land(g, P); if (k > 0) w(g, null, top, k, 0, cv.height); };
+      new ResizeObserver(() => { P = place(cv, +(cv.dataset.pad || 6)); top = layer(cv.dataset.nation, P, cv.width, cv.height); draw(); }).observe(cv);
+      seen(cv, () => play(1500, x => { k = io(x); draw(); }), { m: '0px 0px -28% 0px' });
+    });
+
+    // the data page: the country stays, each topic brings its own dataset
+    const tp = $('[data-topics]'); if (tp) {
+      const cv = $('canvas', tp), g = cv.getContext('2d'), w = wiper(), bl = $$('.tp', tp); let P, a = '', b = '', k = 1, stop = () => {}, C = {};
+      const lay = q => C[q] || (C[q] = layer(q, P, cv.width, cv.height));
+      const draw = () => { if (!P) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); land(g, P); w(g, lay(a), lay(b), k, 0, cv.height); };
+      new ResizeObserver(() => { P = place(cv, 6); C = {}; draw(); }).observe(cv);
+      seen(bl, n => { const q = n.dataset.t; if (q === b) return; stop(); a = b; b = q; k = 0; stop = play(1000, x => { k = io(x); draw(); }); }, { m: innerWidth < 981 ? '-76% 0px -23% 0px' : '-54% 0px -45% 0px', keep: true });
+    }
+
+    // the pinned scene: the websites, scattered, become the country; then the data, one theme per scroll
+    const sc = $('#scene'); if (sc) {
+      const cv = $('canvas', sc), g = cv.getContext('2d'), wipe = wiper(), tx = $$('.nat-n>*', sc), bar = $('.nat-b', sc), bt = $$('button', bar), keys = tx.slice(1).map(n => n.dataset.t), N = keys.length, A = .36;
+      const SRC = [['Terna', .07, .1], ['Agenzia delle Entrate', .42, .045], ['Comune di Milano', .74, .15], ['ISPRA IdroGEO', .27, .235], ['Regione Lombardia', .6, .325], ['SITAP', .05, .4], ['e-distribuzione', .34, .47], ['Comune di Bari', .77, .52], ['ISTAT', .12, .63], ['Geoportale Nazionale', .45, .685], ['OMI', .85, .75], ['Comune di Torino', .1, .85], ['Comune di Palermo', .55, .9]];
+      const grid = get('grid'); let P, B, D, W, H, cur = -1, was = -1, t0 = -1e9, p = 0, vis = false, dirty = true, cache = {}, stopN = () => {};
+      const lay = i => i < 0 ? null : cache[i] || (cache[i] = layer(keys[i], P, W, H));
+      const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      function size() {
+        const { w, h, d } = fitCv(cv), ph = w < 981; W = cv.width; H = cv.height; cache = {};
+        const hd = $('.h-l', sc), hb = hd.offsetTop + hd.offsetHeight, foot = $('.nat-d', sc).offsetHeight + 34;
+        B = ph ? [14, hb + 14, w - 14, h - foot] : [w * .4, 70 + h * .035, w * .975, h * .965];
+        const cw = EXT[1] - EXT[0], ch = EXT[3] - EXT[2], k = Math.min((B[2] - B[0]) / cw, (B[3] - B[1]) / ch);
+        P = { d, k, ox: B[0] + (B[2] - B[0] - cw * k) * (ph ? .5 : .72) - EXT[0] * k, oy: B[1] + (B[3] - B[1] - ch * k) * .5 - EXT[2] * k };
+        // where each website starts from: loose rows with a lot of play, and a clear space around the names
+        const S = ph ? [16, hb + 20, w - 16, h - foot + 10] : [w * .47, h * .14, w * .985, h * .95], sw = S[2] - S[0], sh = S[3] - S[1];
+        g.font = `500 ${ph ? 12.5 : 14}px "Space Grotesk",system-ui,sans-serif`;
+        const nm = SRC.filter((s, i) => !ph || i % 2 === 0 || i === 1).map(([t, x, y]) => ({ t, x: Math.min(S[0] + x * sw, S[2] - g.measureText(t).width - 14), y: S[1] + y * sh, w: g.measureText(t).width }));
+        const clear = (x, y) => nm.every(n => x < n.x - 12 || x > n.x + n.w + 24 || Math.abs(y - n.y) > 15), sp = [];
+        const cell = Math.sqrt(sw * sh / (grid.length * 1.16)), co = Math.ceil(sw / cell), ro = Math.ceil(sh / cell); let i = 0;
+        for (let r = 0; r < ro; r++) for (let c = 0; c < co; c++) { i++; const x = S[0] + (c + .5 + (rnd(i) - .5) * 1.5) * cell, y = S[1] + (r + .5 + (rnd(i + 5000) - .5) * 1.5) * cell; if (x < S[2] && y < S[3] && clear(x, y)) sp.push([x, y]); }
+        const to = grid.map(q => [q[0] * P.k + P.ox, q[1] * P.k + P.oy]);
+        // websites travel to a point of the country without crossing it all: both lists run in the same order
+        const key = q => Math.round(q[1] / 60) * 1e4 + q[0]; while (sp.length < to.length - nm.length) sp.push([S[0] + rnd(sp.length) * sw, S[1] + rnd(sp.length + 900) * sh]);
+        const from = [...nm.map(n => [n.x, n.y, n]), ...sp.slice(0, to.length - nm.length)].sort((a, b) => key(a) - key(b)); to.sort((a, b) => key(a) - key(b));
+        D = from.map((f, j) => ({ a: f, b: to[j], n: f[2], q: rnd(j + 77), v: rnd(j + 990) * 6.28 })); dirty = true;
+      }
+      function draw() {
+        dirty = false; if (!P) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+        const la = ss(.15, .3, p); if (la > 0) land(g, P, la);
+        const wk = RM ? 1 : clamp((T - t0) / 900); if (cur >= 0 || (was >= 0 && wk < 1)) wipe(g, lay(was), lay(cur) || layer(null, P, W, H), io(wk), P.oy * P.d + EXT[2] * P.k * P.d, P.oy * P.d + EXT[3] * P.k * P.d);
+        const big = 1 - ss(.31, .375, p); if (big > 0) {
+          g.setTransform(P.d, 0, 0, P.d, 0, 0); g.beginPath(); const nm = 1 - ss(.045, .11, p), s = B[0] < 20 ? 1.75 : 2.2;
+          for (const o of D) { const k = io(clamp((p - .07 - o.q * .07) / .15)), dr = (1 - k) * 5, bow = Math.sin(k * Math.PI) * (o.q - .5) * 90; o.x = lerp(o.a[0], o.b[0], k) + Math.cos(T / 1900 + o.v) * dr + bow; o.y = lerp(o.a[1], o.b[1], k) + Math.sin(T / 2300 + o.v) * dr - bow * .4; const r = (o.n ? lerp(4, s, k) : s) * big; g.moveTo(o.x + r, o.y); g.arc(o.x, o.y, r, 0, 7); }
+          g.fillStyle = OR; g.fill();
+          if (nm > 0) { g.globalAlpha = nm; g.fillStyle = '#0A0A0A'; g.textBaseline = 'middle'; g.font = `500 ${B[0] < 20 ? 12.5 : 14}px "Space Grotesk",system-ui,sans-serif`; for (const o of D) if (o.n) g.fillText(o.n.t, o.x + 11, o.y + 1); g.globalAlpha = 1; }
+        }
+      }
+      const count = i => { stopN(); const b = tx[i + 1] && $('[data-c]', tx[i + 1]); if (b) stopN = play(850, k => { b.textContent = num(Math.round(+b.dataset.c * out(k))); }); };
+      const show = i => { if (i === cur) return; was = cur; cur = i; t0 = T; tx.forEach((n, j) => { n.classList.toggle('on', j === i + 1); n.classList.toggle('up', j < i + 1); }); bar.classList.toggle('on', i >= 0); bt.forEach((b, j) => { b.tabIndex = i >= 0 ? 0 : -1; if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); count(i); };
+      const at = v => { p = v; dirty = true; const x = (v - A) / (1 - A) * N, i = v < A ? -1 : Math.min(N - 1, Math.floor(x)); show(i); bt.forEach((b, j) => b.style.setProperty('--k', RM ? +(j <= i) : clamp(x - j).toFixed(3))); };
+      onLang.push(() => $$('[data-c]', sc).forEach(b => { b.textContent = num(+b.dataset.c); }));
+      new ResizeObserver(() => { size(); draw(); }).observe(cv); document.fonts && document.fonts.ready.then(() => { size(); draw(); });
+      new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sc);
+      ticks.add(() => { if (vis && !RM && (dirty || p < .3 || T - t0 < 960)) draw(); });
+      const mid = i => A + (i + .5) / N * (1 - A);
+      if (RM) { let l = -1; prog(sc, v => { const i = v < A ? 0 : Math.min(N - 1, Math.floor((v - A) / (1 - A) * N)); if (i !== l) { l = i; at(mid(i)); draw(); } }, through); } else { at(0); prog(sc, at, through); }
+      bt.forEach((b, i) => b.addEventListener('click', () => { const r = sc.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + mid(i) * (r.height - innerHeight), behavior: RM ? 'auto' : 'smooth' }); }));
+    }
   }
 
   /* ---------------- things that build when they come into view ---------------- */
@@ -281,9 +328,7 @@
   $$('[data-p]').forEach(n => { const [a, b] = (n.dataset.p || '.9,.25').split(',').map(Number); prog(n, p => n.style.setProperty('--p', p.toFixed(4)), n.dataset.p === 'out' ? (r, vh) => -r.top / r.height : enter(a, b)); });
   inks.forEach(n => prog(n, p => { const k = n.__k, m = k.length; for (let i = 0; i < m; i++) k[i].style.setProperty('--a', clamp((p * (m + 7) - i) / 7).toFixed(3)); }, (r, vh) => (vh * .86 - r.top) / (r.height + vh * .34)));
   onLang.push(() => progs.forEach(o => { o.p = -1; if (o.on) measure(o); }));
-  // each product panel eases back a little as the next one covers it
-  const pn = $$('.pn'); pn.forEach((n, i) => { const nx = pn[i + 1]; if (nx && !RM) prog(nx, p => { if (innerWidth > 980 && innerHeight >= 640) { n.style.transform = `scale(${1 - .045 * p})`; n.style.filter = p > .01 ? `brightness(${1 - .1 * p})` : ''; } else { n.style.transform = ''; n.style.filter = ''; } }, (r, vh) => (vh - r.top) / (vh - 84)); });
-  $$('[data-n]').forEach(n => { const to = +n.dataset.n, from = +(n.dataset.from || 0); let v = from; const put = () => { n.textContent = num(v); }; onLang.push(put); put(); seen(n, () => play(1700, k => { v = Math.round(lerp(from, to, out(k))); put(); }), { m: '0px 0px -22% 0px' }); });
+  $$('[data-n]').forEach(n => { const to = +n.dataset.n, from = +(n.dataset.from || 0); const dc = +(n.dataset.dec || 0), un = 10 ** dc; let v = from; const put = () => { n.textContent = num(v, dc); }; onLang.push(put); put(); seen(n, () => play(1700, k => { v = Math.round(lerp(from, to, out(k)) * un) / un; put(); }), { m: '0px 0px -22% 0px' }); });
 
   /* ---------------- controls ---------------- */
   $$('.tabs').forEach(t => {
@@ -295,17 +340,12 @@
   });
   $$('.ac button').forEach(b => b.addEventListener('click', () => { const d = b.closest('.ac>div'), on = !d.classList.contains('open'); $$('.open', d.parentElement).forEach(o => { if (o !== d) { o.classList.remove('open'); $('button', o).setAttribute('aria-expanded', 'false'); } }); d.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); }));
   $$('.cp').forEach(n => { const i = $('input', n), put = () => n.style.setProperty('--x', i.value + '%'); let used = false; i.addEventListener('input', () => { used = true; put(); }); put(); seen(n, () => play(2100, k => { if (used) return; i.value = 100 - 100 * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2) * .56; put(); }), { m: '0px 0px -35% 0px' }); });
-  // the list of sources: pointing at a row puts its layer on the map
-  $$('[data-src-list]').forEach(n => {
-    const m = $('.pm', n), cap = $('.cap', n), b = $$('.sr button', n); if (!m || !m.set) return; let cur = null;
-    const put = () => { if (!cur) return; cap.innerHTML = `<b>${$('span', cur).textContent}</b>${it() ? cur.dataset.capIt : cur.dataset.cap}`; };
-    const pick = x => { if (x === cur) return; cur = x; b.forEach(o => o.setAttribute('aria-pressed', String(o === x))); m.set((x.dataset.show || 'plot').split(',')); put(); };
-    b.forEach(x => { x.addEventListener('pointerenter', e => e.pointerType !== 'touch' && pick(x)); x.addEventListener('focus', () => pick(x)); x.addEventListener('click', () => pick(x)); });
-    onLang.push(put); seen(m, () => pick(b[0]), { m: '0px 0px -20% 0px' });
-    // on the long list the map follows the scroll, unless the pointer is choosing
-    if ($('.sr.big', n)) seen(b, x => { if (cur && !$('.sr:hover', n)) pick(x); }, { m: '-46% 0px -53% 0px', keep: true });
-    const ch = $$('.chips button', n); ch.forEach(c => c.addEventListener('click', () => { ch.forEach(o => o.setAttribute('aria-pressed', String(o === c))); let first = null; $$('.sr li', n).forEach(l => { l.hidden = c.dataset.g !== 'all' && l.dataset.g !== c.dataset.g; if (!l.hidden && !first) first = $('button', l); }); if (first) pick(first); }));
-  });
+  // the pages of the example report, side by side: the arrows move whichever list is on show
+  const sb = $$('[data-strip-go]'); if (sb.length) {
+    const list = () => $$('[data-strip]').find(n => n.offsetWidth), put = () => { const l = list(); if (!l) return; sb[0].disabled = l.scrollLeft < 8; sb[1].disabled = l.scrollLeft > l.scrollWidth - l.clientWidth - 8; };
+    sb.forEach(b => b.addEventListener('click', () => { const l = list(), w = $('li', l).offsetWidth + parseFloat(getComputedStyle(l).columnGap); l.scrollBy({ left: +b.dataset.stripGo * w * Math.max(1, Math.floor(l.clientWidth / w) - 1), behavior: RM ? 'auto' : 'smooth' }); }));
+    $$('[data-strip]').forEach(l => { l.tabIndex = 0; l.addEventListener('scroll', put, { passive: true }); new ResizeObserver(put).observe(l); });
+  }
   const gs = $('#gl-q'); if (gs) { const rows = $$('.gl div'), none = $('#gl-n'), go = () => { const q = gs.value.trim().toLowerCase(); let k = 0; rows.forEach(r => { r.hidden = !!q && !r.textContent.toLowerCase().includes(q); if (!r.hidden) k++; }); none.hidden = k > 0; }; gs.addEventListener('input', go); onLang.push(go); }
   // the demo form writes the email, it does not send anything by itself
   const fm = $('#fm'); if (fm) fm.addEventListener('submit', e => {
@@ -337,8 +377,7 @@
     const v = $('.gv', n), set = scene(v), N = +v.dataset.st; let stop = () => {}, busy = false;
     const run = () => { if (RM) { set(N); return; } if (busy) return; busy = true; stop = play(N * 1500, k => set(Math.min(N, 1 + Math.floor(k * N))), () => { busy = false; }); };
     set(0); seen(v, run, { m: '0px 0px -30% 0px' });
-    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { const g = n.closest('.gr-i'); if (g) $$('.gc', g).forEach(x => x.classList.toggle('on', x === n)); run(); } });
-    n.addEventListener('focus', () => { const g = n.closest('.gr-i'); if (g && n.matches(':focus-visible')) $$('.gc', g).forEach(x => x.classList.toggle('on', x === n)); });
+    n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { run(); } });
   });
   // contents: the marker follows the section being read
   $$('.toc').forEach(n => {

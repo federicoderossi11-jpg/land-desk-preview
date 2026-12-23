@@ -22,18 +22,18 @@
       hero: { h: ['Find the right land,', 'check every detail'],
         p: 'Motorway exits, power grid, zoning and constraints: everything you need to choose where to build a logistics park or a data center.', cue: 'Scroll to fly in' },
       italy: { eb: 'Step 1', h: 'Stop waiting for the broker’s list, find the best plot yourself',
-        p: 'Search every parcel in Italy for the area that suits what you need to build.', ch: 'Example for a logistics park',
+        p: 'Search every parcel in Italy for the area that suits what you need to build.', n1: '34.8 million', n2: 'plots above 1,000 m², from the Alps to Sicily', lg: ['of Italy is flat, within 10 km of a motorway exit and 2 km of a high-voltage line', ''],
         r: [['all', 'All of Italy'], ['flat', 'Flat land'], ['mw', 'Motorway exit within 10 km'], ['hv', 'High-voltage grid within 2 km']],
         n: 'Share of the country that is left. Worked out on cells of about 8 km; flat means a slope below 5%.' },
       find: { eb: 'Step 2', h: 'Filter by everything that matters, from zoning to the power grid',
-        p: 'Set the criteria for what you need to build. Only the areas that meet them stay on the map.', ch: 'Your criteria',
+        p: 'Choose from 112 search criteria and add your own layers. Only the areas that meet them stay on the map.', ch: 'Area around Piacenza',
         r: [['mw', 'A1 motorway exit', 'within 5 km'], ['hv', 'High-voltage grid', 'within 2 km'], ['flood', 'Flood risk', 'outside P2 and P3'], ['cad', 'Area', '10 ha or more']],
-        res: `parcels meet the criteria`, res2: `They form ${C.sites10} areas of 10 ha or more`,
+        ex: 'Example', res: `parcels meet all four,`, res2: `in ${C.sites10} areas of 10 ha or more`,
         mh: 'More filters', more: ['Zoning plan (PRG)', 'Natura 2000', 'Landslide risk', 'Slope', 'Railway', 'Fibre', 'Substations', 'Your own layer'] },
       plot: { eb: 'Step 3', h: 'Open a plot and analyze every aspect of it',
-        p: 'Zoning, constraints, risks, power, access and owners on a single page.', t: 'Plot near Piacenza Sud', st: 'Montale, Piacenza (PC), 3 parcels', ha: '12.9 ha',
-        rows: [['Zoning', 'Farmland, industrial next door', 2], ['Constraints', 'Natura 2000 site 4.8 km away'], ['Flood risk', 'Low, outside P2 and P3'],
-          ['Power', '132 kV substation next door'], ['Access', 'A1 Piacenza Sud exit, 2.8 km'], ['Owners', '2, one of them a company', 1]],
+        p: 'Zoning, constraints, risks, power, access and owners on a single page.', t: 'Plot in Piacenza', st: 'Montale, Piacenza (PC), 3 parcels', ha: '12.9 ha',
+        rows: [['Zoning', 'Farmland, industrial next door'], ['Constraints', 'Natura 2000, 4.8 km away'], ['Flood risk', 'Outside P2 and P3'],
+          ['Power', '132 kV substation next door'], ['Owners', '2, one of them a company']],
         smp: 'sample', more: 'Slope, heritage, fibre, landslides, value and more',
         n: 'Data: Comune di Piacenza, Regione Emilia-Romagna, ISPRA, OpenStreetMap.' },
       after: {
@@ -48,7 +48,7 @@
         cH: 'Your next site is already on the map', cP: 'Bring your brief and see it live in 30 minutes.',
         fTag: 'Find the right land, check every detail', fProd: 'Products', fPlans: 'Plans', fGare: 'Tenders', fLogin: 'Log in', fCont: 'Contacts', fPriv: 'Privacy', fTerms: 'Terms',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Rome, Italy. VAT no. 18815491008',
-        foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles (Mapzen), from SRTM, GMTED2010 and EU-DEM. Sky photo: Unsplash.',
+        foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. Share of Italy: own calculation on a grid of about 8 km, flat means a slope under 5%. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles (Mapzen), from SRTM, GMTED2010 and EU-DEM. Sky photo: Unsplash.',
       },
       map: { ring: '5 km from the A1 exit', sub: 'Substation', ha: '12.9 ha', exit: 'Piacenza Sud', next: 'next door', prod: 'Productive, art. 77', farm: 'Farmland, art. 85', old: 'Old town' },
     },
@@ -57,18 +57,18 @@
       hero: { h: ['Trova il terreno giusto,', 'verifica ogni dettaglio'],
         p: 'Caselli, rete elettrica, PRG e vincoli: tutto quello che ti serve per scegliere dove costruire un polo logistico o un data center.', cue: 'Scorri per entrare' },
       italy: { eb: 'Passo 1', h: 'Basta aspettare la lista del broker, trova tu il lotto migliore',
-        p: 'Cerca l’area più adatta tra tutte le particelle d’Italia per quello che devi costruire.', ch: 'Esempio per un polo logistico',
+        p: 'Cerca l’area più adatta tra tutte le particelle d’Italia per quello che devi costruire.', n1: '34,8 milioni', n2: 'di terreni sopra i 1.000 m², dalle Alpi alla Sicilia', lg: ['d’Italia è in pianura, entro 10 km da un casello ed entro 2 km dall’alta tensione', ''],
         r: [['all', 'Tutta Italia'], ['flat', 'Terreno pianeggiante'], ['mw', 'Casello entro 10 km'], ['hv', 'Alta tensione entro 2 km']],
         n: 'Quota del territorio che resta. Calcolo su celle di circa 8 km; pianeggiante vuol dire pendenza sotto il 5%.' },
       find: { eb: 'Passo 2', h: 'Filtra per tutto quello che conta, dal PRG alla rete elettrica',
-        p: 'Imposta i criteri per quello che devi costruire. Sulla mappa restano solo le aree che li rispettano.', ch: 'I tuoi criteri',
+        p: 'Scegli tra 112 criteri di ricerca e aggiungi i tuoi livelli. Sulla mappa restano solo le aree che li rispettano.', ch: 'Zona di Piacenza',
         r: [['mw', 'Casello A1', 'entro 5 km'], ['hv', 'Rete ad alta tensione', 'entro 2 km'], ['flood', 'Rischio alluvione', 'fuori da P2 e P3'], ['cad', 'Superficie', 'almeno 10 ha']],
-        res: `particelle rispettano i criteri`, res2: `Formano ${C.sites10} aree da almeno 10 ha`,
+        ex: 'Esempio', res: `particelle li rispettano tutti,`, res2: `in ${C.sites10} aree da almeno 10 ha`,
         mh: 'Altri filtri', more: ['PRG', 'Natura 2000', 'Rischio frane', 'Pendenza', 'Ferrovia', 'Fibra ottica', 'Cabine primarie', 'Un tuo livello'] },
       plot: { eb: 'Passo 3', h: 'Apri un terreno e analizzalo in tutti i suoi aspetti',
-        p: 'Destinazione urbanistica, vincoli, rischi, rete elettrica, accessi e proprietari in un’unica scheda.', t: 'Terreno vicino a Piacenza Sud', st: 'Montale, Piacenza (PC), 3 particelle', ha: '12,9 ha',
-        rows: [['Urbanistica', 'Agricolo, zona produttiva accanto', 2], ['Vincoli', 'Natura 2000 più vicino a 4,8 km'], ['Alluvione', 'Rischio basso, fuori da P2 e P3'],
-          ['Rete', 'Cabina primaria 132 kV accanto'], ['Accessi', 'Casello A1 Piacenza Sud a 2,8 km'], ['Proprietari', '2, di cui una società', 1]],
+        p: 'Destinazione urbanistica, vincoli, rischi, rete elettrica, accessi e proprietari in un’unica scheda.', t: 'Terreno a Piacenza', st: 'Montale, Piacenza (PC), 3 particelle', ha: '12,9 ha',
+        rows: [['Urbanistica', 'Agricolo, produttivo accanto'], ['Vincoli', 'Natura 2000 a 4,8 km'], ['Alluvioni', 'Fuori da P2 e P3'],
+          ['Rete', 'Cabina primaria 132 kV accanto'], ['Proprietari', '2, di cui una società']],
         smp: 'esempio', more: 'Pendenza, beni culturali, fibra, frane e altro',
         n: 'Dati: Comune di Piacenza, Regione Emilia-Romagna, ISPRA, OpenStreetMap.' },
       after: {
@@ -83,7 +83,7 @@
         cH: 'Il tuo prossimo terreno è già sulla mappa', cP: 'Porta il tuo brief e guardalo dal vivo in 30 minuti.',
         fTag: 'Trova il terreno giusto, verifica ogni dettaglio', fProd: 'Prodotti', fPlans: 'Piani', fGare: 'Gare', fLogin: 'Accedi', fCont: 'Contatti', fPriv: 'Privacy', fTerms: 'Termini',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Roma. P. IVA 18815491008',
-        foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. La riga proprietari è un dato d’esempio. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Altimetria: Terrain Tiles (Mapzen), da SRTM, GMTED2010 ed EU-DEM. Foto del cielo: Unsplash.',
+        foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. Quota d’Italia: elaborazione propria su una griglia di circa 8 km, pianura significa pendenza sotto il 5%. La riga proprietari è un dato d’esempio. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Altimetria: Terrain Tiles (Mapzen), da SRTM, GMTED2010 ed EU-DEM. Foto del cielo: Unsplash.',
       },
       map: { ring: '5 km dal casello A1', sub: 'Cabina primaria', ha: '12,9 ha', exit: 'Piacenza Sud', next: 'accanto', prod: 'Produttivo, art. 77', farm: 'Agricolo, art. 85', old: 'Centro storico' },
     },
@@ -111,20 +111,16 @@
       case 'hero': return `<h1 class="t" id="film-title">${lines(t.hero.h, 60, 110)}</h1>
         <p class="lede a" data-d="420">${t.hero.p}</p>
         <div class="ctas a hit" data-d="560"><a class="btn" href="demo.html">${t.demo}${ARR}</a></div>`;
-      case 'italy': { let from = 100; return `${eb(t.italy.eb)}<h2 class="t a" data-d="60">${t.italy.h}</h2><p class="lede a" data-d="180">${t.italy.p}</p>
-        <div class="card a" data-d="320"><p class="card-h">${t.italy.ch}</p>
-        <ul class="fun">${t.italy.r.map((r, i) => { const to = i ? G.it.share[i - 1] : 100, li = `<li data-from="${from}" data-to="${to}"><i class="swc ${r[0]}" aria-hidden="true"></i><span>${r[1]}</span><b>${to}%</b></li>`; from = to; return li; }).join('')}</ul>
-        <p class="note">${t.italy.n}</p></div>`; }
+      case 'italy': return `${eb(t.italy.eb)}<h2 class="t a" data-d="60">${t.italy.h}</h2><p class="lede a" data-d="180">${t.italy.p}</p>
+        <p class="big a" data-d="360"><b>${t.italy.n1}</b><span>${t.italy.n2}</span></p>
+        <p class="leg a" data-d="620"><i aria-hidden="true"></i><span><b class="shr">${G.it.share[2]}%</b> ${t.italy.lg[0]}</span></p>`;
       case 'find': return `${eb(t.find.eb)}<h2 class="t a" data-d="60">${t.find.h}</h2><p class="lede a" data-d="180">${t.find.p}</p>
-        <div class="card a" data-d="320"><p class="card-h">${t.find.ch}</p>
-        <ul class="crit">${t.find.r.map((r, i) => `<li class="a" data-d="${420 + i * 170}"><i class="swc ${r[0]}" aria-hidden="true"></i><span>${r[1]}</span><b>${r[2]}</b></li>`).join('')}
-        </ul><div class="more a" data-d="1100"><p>${t.find.mh}</p><ul>${t.find.more.map(x => `<li${/PRG|Natura/.test(x) ? '' : ' class="lc"'}>${x}</li>`).join('')}</ul></div>
-        <div class="res a" data-d="1240"><b data-count="${C.parcels10}" data-from="${C.inRing}" data-d="1300">${C.parcels10}</b><p>${t.find.res}<strong>${t.find.res2}</strong></p></div></div>`;
+        <div class="card a" data-d="320"><p class="card-h"><i class="ex">${t.find.ex}</i>${t.find.ch}</p>
+        <ul class="crit">${t.find.r.map((r, i) => `<li class="a" data-d="${420 + i * 170}"><span>${r[1]}</span><b>${r[2]}</b></li>`).join('')}</ul>
+        <div class="res a" data-d="1140"><b data-count="${C.parcels10}" data-from="${C.inRing}" data-d="1200">${C.parcels10}</b><p>${t.find.res}<strong>${t.find.res2}</strong></p></div></div>`;
       case 'plot': return `${eb(t.plot.eb)}<h2 class="t a" data-d="60">${t.plot.h}</h2><p class="lede a" data-d="180">${t.plot.p}</p>
-        <div class="card a" data-d="320"><div class="plot-h"><div><h3>${t.plot.t}</h3><p>${t.plot.st}</p></div><b class="ha">${t.plot.ha}</b></div>
-        <ul class="rows">${t.plot.rows.map((r, i) => `<li class="a${r[2] === 2 ? ' flag' : ''}" data-d="${460 + i * 120}"><span class="k">${r[0]}</span><span class="v">${r[1]}${r[2] === 1 ? ` <em>(${t.plot.smp})</em>` : ''}</span></li>`).join('')}
-        <li class="add a" data-d="1240"><i class="swc" aria-hidden="true">${PLS}</i><span>${t.plot.more}</span></li></ul>
-        <p class="note">${t.plot.n}</p></div>`;
+        <div class="card a" data-d="320"><div class="plot-h"><i class="ex">${t.find.ex}</i><h3>${t.plot.t}<b class="ha">${t.plot.ha}</b></h3></div>
+        <ul class="rows">${t.plot.rows.map((r, i) => `<li class="a" data-d="${460 + i * 120}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></li>`).join('')}</ul></div>`;
     }
   }
   const beatsEl = document.getElementById('beats'), cueEl = document.getElementById('cue'), stepsEl = document.getElementById('steps');
@@ -698,12 +694,9 @@
   let itLast = -1;
   function syncItaly() {
     if (itLast === tI) return; itLast = tI;
-    BS[1].el.querySelectorAll('.fun li').forEach((li, i) => {
-      const from = +li.dataset.from, to = +li.dataset.to, e = i ? ss(0, 1, tI - TI[i - 1] - .1) : 1, v = lerp(from, to, e), n = li.querySelector('b'), txt = Math.round(v) + '%';
-      li.style.opacity = i ? .38 + .62 * ss(-.1, .3, tI - TI[i - 1]) : 1;
-      li.style.setProperty('--v', (i && e === 0 ? 0 : v) / 100);
-      if (i && e === 0) { if (n.textContent) n.textContent = ''; } else if (n.textContent !== txt) n.textContent = txt;
-    });
+    const n = BS[1].el.querySelector('.shr'); if (!n) return;
+    let v = 100; TI.forEach((s, i) => { if (i < G.it.share.length) v = lerp(v, G.it.share[i], ss(0, 1, tI - s - .1)); });
+    const txt = Math.round(v) + '%'; if (n.textContent !== txt) n.textContent = txt;
   }
 
   /* ---------------- 2D overlay ---------------- */
@@ -875,7 +868,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
         ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#EA580C'; ctx.beginPath(); ctx.moveTo(q[0] + 1, q[1] - 5); ctx.lineTo(q[0] - 3, q[1] + 1); ctx.lineTo(q[0], q[1] + 1); ctx.lineTo(q[0] - 1, q[1] + 5); ctx.lineTo(q[0] + 3, q[1] - 1); ctx.lineTo(q[0], q[1] - 1); ctx.closePath(); ctx.fill();
         ctx.globalAlpha = 1;
-        if ((!PORTRAIT || m) && cam.Z > 11.4 && L.subCall < .01 && L.hvRings > .05 && q[1] > NAVY && !used.some(u => Math.abs(u[0] - q[0]) < 70 && Math.abs(u[1] - q[1]) < 20)) { used.push(q); label(q[0] + 4, q[1], `${s.kv} kV`, { alpha: ga * L.hvRings, size: 10 }); }
+        if (0 && cam.Z > 11.4 && L.subCall < .01 && L.hvRings > .05 && q[1] > NAVY && !used.some(u => Math.abs(u[0] - q[0]) < 70 && Math.abs(u[1] - q[1]) < 20)) { used.push(q); label(q[0] + 4, q[1], `${s.kv} kV`, { alpha: ga * L.hvRings, size: 10 }); }
       }
     }
     // zoning labels
