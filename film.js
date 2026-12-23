@@ -110,7 +110,7 @@
     switch (id) {
       case 'hero': return `<h1 class="t" id="film-title">${lines(t.hero.h, 60, 110)}</h1>
         <p class="lede a" data-d="420">${t.hero.p}</p>
-        <div class="ctas a hit" data-d="560"><a class="btn" href="#demo">${t.demo}${ARR}</a></div>`;
+        <div class="ctas a hit" data-d="560"><a class="btn" href="demo.html">${t.demo}${ARR}</a></div>`;
       case 'italy': { let from = 100; return `${eb(t.italy.eb)}<h2 class="t a" data-d="60">${t.italy.h}</h2><p class="lede a" data-d="180">${t.italy.p}</p>
         <div class="card a" data-d="320"><p class="card-h">${t.italy.ch}</p>
         <ul class="fun">${t.italy.r.map((r, i) => { const to = i ? G.it.share[i - 1] : 100, li = `<li data-from="${from}" data-to="${to}"><i class="swc ${r[0]}" aria-hidden="true"></i><span>${r[1]}</span><b>${to}%</b></li>`; from = to; return li; }).join('')}</ul>
@@ -194,7 +194,7 @@
     document.querySelectorAll('[data-i18n]').forEach(n => { const k = n.dataset.i18n; const v = t[k] ?? t.after[k]; if (v != null) n.textContent = v; });
     document.querySelectorAll('[data-src-lang]').forEach(n => { n.src = n.dataset.srcLang.replace('{l}', l); });
     document.querySelectorAll('[data-alt]').forEach(n => { n.alt = t.after[n.dataset.alt]; });
-    const rb = document.getElementById('repBtn'); rb.href = `assets/land-desk-report-${l}.pdf`; rb.download = l === 'it' ? 'Land Desk, report di esempio.pdf' : 'Land Desk, example report.pdf';
+    const rb = document.getElementById('repBtn'); if (rb) rb.href = `assets/land-desk-report-${l}.pdf`; if (rb) rb.download = l === 'it' ? 'Land Desk, report di esempio.pdf' : 'Land Desk, example report.pdf';
     stepsEl.setAttribute('aria-label', t.nSteps);
     cueEl.firstElementChild.textContent = t.hero.cue;
     buildBeats(); framePortrait();
@@ -820,7 +820,7 @@
       for (const r of RAIL) {
         ctx.globalAlpha = L.rail; ctx.lineCap = 'butt';
         pathWorld(cam, r.a, 0, R, r.d); ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 4.2; ctx.stroke();
-        ctx.setLineDash([9, 9]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = 'round';
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.lineCap = 'round';
       }
       ctx.globalAlpha = 1;
     }
@@ -862,9 +862,8 @@
       ctx.globalAlpha = ga * L.power;
 for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.strokeStyle = 'rgba(10,10,10,.6)'; ctx.lineWidth = 4.2; ctx.stroke(); ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = l.kv >= 380 ? 2.8 : 2.3; ctx.stroke(); }
       if (L.hvRings > 0.01) {
-        ctx.globalAlpha = L.hvRings * .8; ctx.setLineDash([3, 5]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6;
+        ctx.globalAlpha = L.hvRings * .8; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2;
         for (const r of HVRINGS) { pathWorld(cam, r); ctx.stroke(); }
-        ctx.setLineDash([]);
       }
       ctx.globalAlpha = 1;
       const used = [];
@@ -898,8 +897,8 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       }
     }
     if (L.ring > 0.01) {
-      ctx.globalAlpha = L.ring; ctx.setLineDash([8, 7]); ctx.lineDashOffset = -time * 14;
-      pathWorld(cam, RING); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4.5; ctx.stroke(); ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = L.ring;
+      pathWorld(cam, RING); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4.5; ctx.stroke(); ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 2.4; ctx.stroke();
       // The label rides one fixed point of the ring (its far side), so it moves only with the map.
       if (ringAt < 0) { const c = camera(.56, 1440, 900); let by = 1e9; for (let i = 0; i < RING.length; i += 2) { const q = proj(c, RING[i], RING[i + 1]); if (q && q[1] < by) { by = q[1]; ringAt = i; } } }
       const rq = proj(cam, RING[ringAt], RING[ringAt + 1]);
@@ -935,12 +934,6 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
           if (a0 && a1) { ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); }
         }
       }
-      // parcels inside (top face)
-      if (L.extrude > .3) {
-        ctx.globalAlpha = ss(.3, .9, L.extrude) * .8; ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1;
-        for (const pc of PARCELS) { pathWorld(cam, pc, hgt); ctx.stroke(); }
-        ctx.setLineDash([]);
-      }
       ctx.globalAlpha = 1;
       ctx.save(); ctx.shadowColor = 'rgba(234,88,12,.55)'; ctx.shadowBlur = 12;
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 4; ctx.stroke();
@@ -956,26 +949,19 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       if (PORTRAIT) pin(cam, SUBC[0], SUBC[1], 0, '132 kV', { up: 26, left: 1, alpha: L.subCall });
       else pin(cam, SUBC[0], SUBC[1], 0, vw < 1400 ? '132 kV' : `${t.sub}, 132 kV`, { up: 74, left: 1, alpha: L.subCall });
     }
-    // line to the A1 exit: low arc from the plot to the toll, labels kept on screen
+    // the A1 exit, once it has left the screen: a sign on the side of the map it lies on
     if (L.tollArc > 0.01) {
-      const hgt = easeOut(L.extrude) * 34, dist = Math.hypot(TOLL[0] - PLOT_TOP[0], TOLL[1] - PLOT_TOP[1]);
-      const N = 80, pts = [];
-      for (let i = 0; i <= N; i++) { const s = i / N; pts.push([lerp(PLOT_TOP[0], TOLL[0], s), lerp(PLOT_TOP[1], TOLL[1], s), lerp(hgt, 0, s) + 4 * s * (1 - s) * dist * .045]); }
-      const k = easeIO(L.tollArc);
-      ctx.beginPath(); let pen = false, lastOn = null;
-      for (let i = 0; i <= N * k; i++) {
-        const q = proj(cam, ...pts[i]); if (!q || q[1] < NAVY - 14) { pen = false; continue; } // never behind the menu
-        if (pen) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); pen = true; }
-        if (q[1] > (PORTRAIT ? NAVY + 34 : vh * .2) && q[0] > 0 && q[0] < vw) lastOn = q;
+      const top = PORTRAIT ? NAVY + 34 : vh * .2, q = proj(cam, TOLL[0], TOLL[1]), hgt = easeOut(L.extrude) * 34;
+      const dist = Math.hypot(TOLL[0] - PLOT_TOP[0], TOLL[1] - PLOT_TOP[1]); let at = null;
+      for (let i = 0; i <= 80; i++) {
+        const s = i / 80, o = proj(cam, lerp(PLOT_TOP[0], TOLL[0], s), lerp(PLOT_TOP[1], TOLL[1], s), lerp(hgt, 0, s) + 4 * s * (1 - s) * dist * .045);
+        if (o && o[1] > top && o[0] > 0 && o[0] < vw) at = o; else if (at) break;
       }
-      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6;
-      ctx.setLineDash([2, 7]); ctx.lineDashOffset = -time * 22; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.setLineDash([]);
-      ctx.restore();
-      if (lastOn && k > .35) {
-        const txt = `A1 ${t.exit}, ${LANG === 'it' ? '2,8 km' : '2.8 km'}`;
+      if (at) {
+        const txt = `\u2191 A1 ${t.exit}, ${LANG === 'it' ? '2,8 km' : '2.8 km'}`;
         ctx.save(); ctx.font = '600 13px "Space Grotesk", system-ui, sans-serif'; const tw = ctx.measureText(txt).width + 18; ctx.restore();
-        const right = lastOn[0] + 14 + tw < vw - 16;
-        label(right ? lastOn[0] + 14 : lastOn[0] - 14, lastOn[1], txt, { bg: '#EA580C', color: '#fff', alpha: ss(.35, .7, k), size: 11, align: right ? 'left' : 'right' });
+        if (CAPTURE) window.__tl = [at[0], at[1], q && q[1]];
+        label(clamp(at[0], tw / 2 + 12, vw - tw / 2 - 12), at[1], txt, { bg: '#EA580C', color: '#fff', alpha: ss(.35, .7, easeIO(L.tollArc)), size: 11, align: 'center' });
       }
     }
   }

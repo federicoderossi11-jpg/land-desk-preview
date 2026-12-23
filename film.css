@@ -112,7 +112,7 @@ h2.t{font-size:clamp(30px,2.95vw,44px);line-height:1.04;letter-spacing:-.03em}
 .fun b{font-size:19px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
 .fun li::before,.fun li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:rgba(10,10,10,.08)}
 .fun li::after{background:var(--or);transform-origin:0 50%;transform:scaleX(var(--v,1))}
-.swc.rail{background:repeating-linear-gradient(90deg,#0A0A0A 0 5px,#fff 5px 10px) 0 50%/100% 5px no-repeat,#fff}
+.swc.rail{background:linear-gradient(#fff 0 34%,#0A0A0A 34% 44%,#fff 44% 56%,#0A0A0A 56% 66%,#fff 66%)}
 .swc.hv{background:linear-gradient(#5a5a55 0 32%,#FFD60A 32% 68%,#5a5a55 68%)}
 .swc.n2k{background:#4ADE80}
 .swc.flood{background:repeating-linear-gradient(135deg,#2F7BFF 0 3px,#A9CBFF 3px 6px)}
