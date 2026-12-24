@@ -12,7 +12,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure,table{margin:0}
 .h-l{font-size:clamp(34px,4vw,64px);line-height:1.04;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
 .h-m{font-size:clamp(27px,2.55vw,41px);line-height:1.1;letter-spacing:-.032em;font-weight:500;text-wrap:balance}
 .h-s{font-size:clamp(19px,1.45vw,23px);line-height:1.25;letter-spacing:-.02em;font-weight:500}
-.lead{font-size:clamp(17px,1.32vw,20.5px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.lead{font-size:clamp(17px,1.32vw,20.5px);line-height:1.5;color:var(--ink-2);text-wrap:balance}
 .small{font-size:13.5px;line-height:1.5;color:var(--mut)}
 .head{display:grid;grid-template-columns:7fr 4fr;gap:24px clamp(28px,8vw,150px);align-items:end}
 .head .lead{max-width:470px;padding-bottom:.4em}
