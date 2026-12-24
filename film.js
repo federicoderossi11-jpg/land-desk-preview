@@ -21,19 +21,17 @@
       skip: 'Skip to the page', nFind: 'Search', nFilter: 'Filter', nCheck: 'Analyze', nRep: 'Report', nData: 'Data', demo: 'Book a demo', loading: 'Loading Italy', nSteps: 'Steps',
       hero: { h: ['Find the right land,', 'check every detail'],
         p: 'For your next logistics park or data center', cue: 'Scroll to fly in' },
-      italy: { eb: 'Step 1', h: 'Find the best plot yourself',
-        n1: '88 million', n2: 'plots across Italy', lg: 'Flat, close to motorways and power lines',
+      italy: { eb: 'Step 1', h: 'Find the best plot among over 88 million across Italy', lg: 'Flat, close to motorways and power lines',
         r: [['all', 'All of Italy'], ['flat', 'Flat land'], ['mw', 'Motorway exit within 10 km'], ['hv', 'High-voltage grid within 2 km']],
         n: 'Share of the country that is left. Worked out on cells of about 8 km; flat means a slope below 5%.' },
-      find: { eb: 'Step 2', h: 'Filter with 112 criteria',
-        p: 'From zoning to the power grid', ch: 'Piacenza',
-        r: [['mw', 'A1 motorway exit', 'within 5 km'], ['hv', 'High-voltage grid', 'within 2 km'], ['flood', 'Flood risk', 'outside P2 and P3']],
-        ex: 'Example', res: `plots`, res2: `in ${C.sites10} areas of 10 ha or more`,
-        mh: 'More filters', more: ['Zoning plan (PRG)', 'Natura 2000', 'Landslide risk', 'Slope', 'Railway', 'Fibre', 'Substations', 'Your own layer'] },
+      find: { eb: 'Step 2', h: 'Apply over 100 filters to your areas of interest', ex: 'Example', ch: 'Piacenza, 5 km from the A1 exit',
+        res: 'Plots', res1: 'in the area of interest', res2: `in ${C.sites.length} areas of 10 ha or more`,
+        f: [['Zoning (PRG)', 'farmland or industrial'], ['Natura 2000', 'outside'], ['Flood risk', 'outside P2 and P3'], ['High voltage', 'within 2 km'], ['Open land', '10 ha or more']],
+        more: ['Your own layer', 'Building index', 'Landslide risk'] },
       plot: { eb: 'Step 3', h: 'Analyze any plot in depth',
         t: 'Plot in Piacenza', st: 'Montale, Piacenza (PC), 3 parcels', ha: '12.9 ha',
-        rows: [['Zoning', 'Farmland next to industry'], ['Constraints', 'Natura 2000, 4.8 km away'],
-          ['Power', '132 kV next door'], ['Owners', '2']],
+        pro: ['In favour', [['prod', 'Industrial zone', '20 m away'], ['hv', '132 kV substation', '10 m away'], ['mw', 'A1 motorway exit', '2.8 km away']]],
+        con: ['To solve', [['farm', 'Zoning', 'farmland'], ['line', '132 kV line', 'crosses one corner'], ['flood', 'P2 flood zone', '30 m away']]],
         smp: 'sample', more: 'Slope, heritage, fibre, landslides, value and more',
         n: 'Data: Comune di Piacenza, Regione Emilia-Romagna, ISPRA, OpenStreetMap.' },
       after: {
@@ -48,27 +46,25 @@
         cH: 'Your next site is already on the map', cP: 'Bring your brief and see it live in 30 minutes.',
         fTag: 'Find the right land, check every detail', fProd: 'Products', fPlans: 'Plans', fGare: 'Tenders', fLogin: 'Log in', fCont: 'Contacts', fPriv: 'Privacy', fTerms: 'Terms',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Rome, Italy. VAT no. 18815491008',
-        foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. Orange areas on the map of Italy: own calculation on a grid of about 8 km, with a slope under 5%, within 10 km of a motorway exit and 2 km of a high-voltage line. The owners row is sample data. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles (Mapzen), from SRTM, GMTED2010 and EU-DEM. Sky photo: Unsplash.',
+        foot: 'Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. Orange areas on the map of Italy: own calculation on a grid of about 8 km, with a slope under 5%, within 10 km of a motorway exit and 2 km of a high-voltage line. Example filters: own calculation on the plots of the Comune di Piacenza within 5 km of the A1 exit; open land estimated from satellite imagery. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles (Mapzen), from SRTM, GMTED2010 and EU-DEM. Sky photo: Unsplash.',
       },
-      map: { ring: '5 km from the A1 exit', sub: 'Substation', ha: '12.9 ha', exit: 'Piacenza Sud', next: 'next door', prod: 'Productive, art. 77', farm: 'Farmland, art. 85', old: 'Old town' },
+      map: { ring: 'Area of interest', sub: 'Substation', n2k: 'Natura 2000', fl: 'Flood zone', hv: '2 km from the grid', line: '132 kV line', p2: 'P2 flood zone', ha: '12.9 ha', exit: 'Piacenza Sud', next: 'next door', prod: 'Industrial', farm: 'Farmland' },
     },
     it: {
       skip: 'Vai alla pagina', nFind: 'Cerca', nFilter: 'Filtra', nCheck: 'Analizza', nRep: 'Report', nData: 'Dati', demo: 'Prenota una demo', loading: 'Carico l’Italia', nSteps: 'Passi',
       hero: { h: ['Trova il terreno giusto,', 'verifica ogni dettaglio'],
         p: 'Per il tuo prossimo polo logistico o data center', cue: 'Scorri per entrare' },
-      italy: { eb: 'Passo 1', h: 'Trova tu il lotto migliore',
-        n1: '88 milioni', n2: 'di particelle in tutta Italia', lg: 'Pianura, vicino a caselli e alta tensione',
+      italy: { eb: 'Passo 1', h: 'Trova il lotto migliore fra oltre 88 milioni di particelle in tutta Italia', lg: 'Pianura, vicino a caselli e alta tensione',
         r: [['all', 'Tutta Italia'], ['flat', 'Terreno pianeggiante'], ['mw', 'Casello entro 10 km'], ['hv', 'Alta tensione entro 2 km']],
         n: 'Quota del territorio che resta. Calcolo su celle di circa 8 km; pianeggiante vuol dire pendenza sotto il 5%.' },
-      find: { eb: 'Passo 2', h: 'Filtra con 112 criteri',
-        p: 'Dal PRG alla rete elettrica', ch: 'Piacenza',
-        r: [['mw', 'Casello A1', 'entro 5 km'], ['hv', 'Alta tensione', 'entro 2 km'], ['flood', 'Rischio alluvione', 'fuori da P2 e P3']],
-        ex: 'Esempio', res: `particelle`, res2: `in ${C.sites10} aree da almeno 10 ha`,
-        mh: 'Altri filtri', more: ['PRG', 'Natura 2000', 'Rischio frane', 'Pendenza', 'Ferrovia', 'Fibra ottica', 'Cabine primarie', 'Un tuo livello'] },
+      find: { eb: 'Passo 2', h: 'Applica più di 100 filtri alle tue aree di interesse', ex: 'Esempio', ch: 'Piacenza, 5 km dal casello A1',
+        res: 'Particelle', res1: 'nell’area di interesse', res2: `in ${C.sites.length} aree da almeno 10 ha`,
+        f: [['PRG', 'agricolo o produttivo'], ['Natura 2000', 'fuori'], ['Rischio alluvione', 'fuori da P2 e P3'], ['Alta tensione', 'entro 2 km'], ['Superficie libera', 'almeno 10 ha']],
+        more: ['Un tuo livello', 'Indice di edificabilità', 'Rischio frane'] },
       plot: { eb: 'Passo 3', h: 'Analizza ogni terreno a fondo',
         t: 'Terreno a Piacenza', st: 'Montale, Piacenza (PC), 3 particelle', ha: '12,9 ha',
-        rows: [['Urbanistica', 'Agricolo, produttivo accanto'], ['Vincoli', 'Natura 2000 a 4,8 km'],
-          ['Rete', '132 kV accanto'], ['Proprietari', '2']],
+        pro: ['A favore', [['prod', 'Zona produttiva', 'a 20 m'], ['hv', 'Cabina 132 kV', 'a 10 m'], ['mw', 'Casello A1', 'a 2,8 km']]],
+        con: ['Da risolvere', [['farm', 'Destinazione', 'agricola'], ['line', 'Linea 132 kV', 'attraversa un angolo'], ['flood', 'Area alluvionale P2', 'a 30 m']]],
         smp: 'esempio', more: 'Pendenza, beni culturali, fibra, frane e altro',
         n: 'Dati: Comune di Piacenza, Regione Emilia-Romagna, ISPRA, OpenStreetMap.' },
       after: {
@@ -83,14 +79,14 @@
         cH: 'Il tuo prossimo terreno è già sulla mappa', cP: 'Porta il tuo brief e guardalo dal vivo in 30 minuti.',
         fTag: 'Trova il terreno giusto, verifica ogni dettaglio', fProd: 'Prodotti', fPlans: 'Piani', fGare: 'Gare', fLogin: 'Accedi', fCont: 'Contatti', fPriv: 'Privacy', fTerms: 'Termini',
         fCo: '© 2026 TrustBuild S.r.l., Via Monte delle Gioie 13, 00199 Roma. P. IVA 18815491008',
-        foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. Aree arancioni sulla mappa d’Italia: elaborazione propria su una griglia di circa 8 km, con pendenza sotto il 5%, entro 10 km da un casello e 2 km dall’alta tensione. La riga proprietari è un dato d’esempio. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Altimetria: Terrain Tiles (Mapzen), da SRTM, GMTED2010 ed EU-DEM. Foto del cielo: Unsplash.',
+        foot: 'Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. Aree arancioni sulla mappa d’Italia: elaborazione propria su una griglia di circa 8 km, con pendenza sotto il 5%, entro 10 km da un casello e 2 km dall’alta tensione. Filtri d’esempio: elaborazione propria sulle particelle del Comune di Piacenza entro 5 km dal casello A1; superficie libera stimata da immagini satellitari. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Altimetria: Terrain Tiles (Mapzen), da SRTM, GMTED2010 ed EU-DEM. Foto del cielo: Unsplash.',
       },
-      map: { ring: '5 km dal casello A1', sub: 'Cabina primaria', ha: '12,9 ha', exit: 'Piacenza Sud', next: 'accanto', prod: 'Produttivo, art. 77', farm: 'Agricolo, art. 85', old: 'Centro storico' },
+      map: { ring: 'Area di interesse', sub: 'Cabina primaria', n2k: 'Natura 2000', fl: 'Area alluvionale', hv: '2 km dalla rete', line: 'Linea 132 kV', p2: 'Area alluvionale P2', ha: '12,9 ha', exit: 'Piacenza Sud', next: 'accanto', prod: 'Produttivo', farm: 'Agricolo' },
     },
   };
   let LANG = (Q.get('lang') || localStorage.getItem('ld-lang') || (navigator.language || 'en')).slice(0, 2) === 'it' ? 'it' : 'en';
   const T = () => COPY[LANG];
-  const nf = () => new Intl.NumberFormat(LANG === 'it' ? 'it-IT' : 'en-US');
+  const nf = () => new Intl.NumberFormat(LANG === 'it' ? 'it-IT' : 'en-US', { useGrouping: 'always' });
 
   /* ---------------- beats ---------------- */
   // a/b: the stretch of the flight each step covers; at: where in the flight its copy comes in
@@ -105,6 +101,8 @@
   const lines = (arr, d0 = 80, gap = 90) => arr.map((t, i) => `<span class="ln"><span class="a" data-k="ln" data-d="${d0 + i * gap}">${t}</span></span>`).join('');
   const eb = (t) => `<p class="eyebrow a" data-d="0">${t}</p>`;
 
+  // the colour of each filter and finding is the colour of its layer on the map
+  const FCOL = ['#C500FF', '#22C55E', '#2673FF', '#FFD60A', '#EA580C'], PCOL = { prod: '#C500FF', hv: '#FFD60A', mw: '#EA580C', farm: '#FFFFCF', line: '#FFD60A', flood: '#2673FF' };
   function beatHTML(id) {
     const t = T();
     switch (id) {
@@ -112,15 +110,14 @@
         <p class="lede a" data-d="420">${t.hero.p}</p>
         <div class="ctas a hit" data-d="560"><a class="btn" href="demo.html">${t.demo}${ARR}</a></div>`;
       case 'italy': return `<h2 class="t a" data-d="60">${t.italy.h}</h2>
-        <p class="big a" data-d="360"><b>${t.italy.n1}</b><span>${t.italy.n2}</span></p>
-        <p class="leg a" data-d="560"><i aria-hidden="true"></i><span>${t.italy.lg}</span></p>`;
-      case 'find': return `<h2 class="t a" data-d="60">${t.find.h}</h2><p class="lede a" data-d="180">${t.find.p}</p>
-        <div class="card a" data-d="320"><p class="card-h"><i class="ex">${t.find.ex}</i>${t.find.ch}</p>
-        <ul class="crit">${t.find.r.map((r, i) => `<li class="a" data-d="${420 + i * 170}"><span>${r[1]}</span><b>${r[2]}</b></li>`).join('')}</ul>
-        <div class="res a" data-d="960"><b data-count="${C.parcels10}" data-from="${C.inRing}" data-d="1200">${C.parcels10}</b><p>${t.find.res}<strong>${t.find.res2}</strong></p></div></div>`;
-      case 'plot': return `<h2 class="t a" data-d="60">${t.plot.h}</h2>
-        <div class="card a" data-d="320"><div class="plot-h"><i class="ex">${t.find.ex}</i><h3>${t.plot.t}<b class="ha">${t.plot.ha}</b></h3></div>
-        <ul class="rows">${t.plot.rows.map((r, i) => `<li class="a" data-d="${460 + i * 120}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></li>`).join('')}</ul></div>`;
+        <p class="leg a" data-d="360"><i aria-hidden="true"></i><span>${t.italy.lg}</span></p>`;
+      case 'find': return `<h2 class="t a" data-d="60">${t.find.h}</h2>
+        <div class="card a" data-d="260"><p class="card-h"><i class="ex">${t.find.ex}</i>${t.find.ch}</p>
+        <div class="left"><p>${t.find.res}<span id="areas">${t.find.res2}</span></p><b id="count">${nf().format(C.steps[4])}</b></div>
+        <ul class="fl hit">${t.find.f.map((r, i) => `<li data-f="${i}"><i style="--c:${FCOL[i]}"></i><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}${t.find.more.map(m => `<li class="off" aria-hidden="true"><i></i><span>${m}</span></li>`).join('')}</ul></div>`;
+      case 'plot': { let k = 0; const grp = ([h, rows]) => `<h4>${h}</h4><ul class="fl">${rows.map(r => `<li data-find="${k++}"><i style="--c:${PCOL[r[0]]}"></i><span>${r[1]}</span><b>${r[2]}</b></li>`).join('')}</ul>`;
+        return `<h2 class="t a" data-d="60">${t.plot.h}</h2>
+        <div class="card a" data-d="260"><div class="plot-h"><i class="ex">${t.find.ex}</i><h3>${t.plot.t}<b class="ha">${t.plot.ha}</b></h3></div>${grp(t.plot.pro)}${grp(t.plot.con)}</div>`; }
     }
   }
   const beatsEl = document.getElementById('beats'), cueEl = document.getElementById('cue'), stepsEl = document.getElementById('steps');
@@ -135,9 +132,36 @@
       beatsEl.appendChild(el);
       b.el = el;
       b.items = [...el.querySelectorAll('.a')].map(n => ({ n, d: +n.dataset.d || 0, k: n.dataset.k || 'fade' }));
-      b.counts = [...el.querySelectorAll('[data-count]')];
       b.last = -1;
     }
+    fRows = [...beatsEl.querySelectorAll('[data-f]')]; pRows = [...beatsEl.querySelectorAll('[data-find]')]; countEl = document.getElementById('count'); areasEl = document.getElementById('areas'); lastN = '';
+    fRows.forEach((li, i) => { // point at a filter and the map shows its layer
+      li.addEventListener('pointerenter', () => { hot = i; dirty = true; }); li.addEventListener('pointerleave', () => { if (hot === i) hot = -1; dirty = true; });
+    });
+  }
+  let fRows = [], pRows = [], countEl = null, areasEl = null, lastN = '', hot = -1;
+  /* ---------------- the two clocks ----------------
+     tF: step 2, five filters switched on one after the other. tP: step 3, six findings on the plot. Both start as the camera
+     lands, run once, hurry if the visitor moves on and stay done on the way back. */
+  const TF = [.3, 2.5, 3.5, 4.7, 5.9], TF_END = 7.4, TP = [.1, 1.1, 1.9, 2.8, 3.5, 4.4], TP_END = 5.6; let tF = 0, tP = 0;
+  const HOT = [0, 0, 0, 0, 0]; let hotM = 0;
+  const drop = i => TF[i] + (i ? .35 : 1.0); // when the plots a filter rejects leave the map
+  const act = i => ss(TF[i], TF[i] + .5, tF), over_ = i => ss(TF[i + 1] - .1, TF[i + 1] + .6, tF); // on, and handed over to the next one
+  const flt = (i, rest) => lerp(act(i) * lerp(1, rest, over_(i)) * (1 - .75 * hotM), 1, HOT[i]);
+  const tagOf = i => Math.max(act(i) * (1 - ss(TF[i + 1] - .35, TF[i + 1] - .05, tF)) * (1 - hotM), HOT[i]);
+  function clocks(p, dt) {
+    if (RM) { tF = cur >= 2 ? TF_END : 0; tP = cur >= 3 ? TP_END : 0; } else {
+      if (p >= .5 && cur >= 2) tF = Math.min(TF_END, tF + dt * (cur === 2 ? 1 : 8)); else if (p < .42) tF = 0;
+      if (p >= .8 && cur === 3) tP = Math.min(TP_END, tP + dt); else if (p < .64) tP = 0;
+    }
+    const h = cur === 2 && !run && tF >= TF_END ? hot : -1; hotM = 0;
+    for (let i = 0; i < 5; i++) { HOT[i] = RM ? +(h === i) : clamp(HOT[i] + (h === i ? 1 : -1) * dt * 5); hotM = Math.max(hotM, ss(0, 1, HOT[i])); }
+    fRows.forEach((li, i) => li.classList.toggle('on', tF > TF[i]));
+    pRows.forEach((li, i) => li.classList.toggle('on', tP > TP[i]));
+    let n = C.start; for (let i = 0; i < 5; i++) n = lerp(n, C.steps[i], easeIO((tF - drop(i) + .1) / .8));
+    const txt = nf().format(Math.round(n));
+    if (txt !== lastN && countEl) { lastN = txt; countEl.textContent = txt; }
+    const f = T().find, a = tF >= drop(4) + .5 ? f.res2 : f.res1; if (areasEl && areasEl.textContent !== a) areasEl.textContent = a;
   }
   // The step decides which copy is on, not the camera, so nothing flashes by on the way. Entrance plays forward once (act 0→1);
   // leaving fades the whole block (vis 1→0), and the next one waits for the old one to be gone.
@@ -170,12 +194,6 @@
         if (it.k === 'ln') it.n.style.transform = `translate3d(0,${(1 - e) * 108}%,0)`;
         else if (it.k === 'pop') { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 8}px,0) scale(${.92 + .08 * e})`; }
         else { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 16}px,0)`; }
-      }
-      for (const c of b.counts) {
-        const v = +c.dataset.count, w = +c.dataset.from, e = easeIO((tt - +c.dataset.d) / 1300);
-        const n = lerp(w, v, e), txt = nf().format(e < 1 && n > 1000 ? Math.round(n / 100) * 100 : Math.round(n));
-        if (c.textContent !== txt) c.textContent = txt;
-        c.nextElementSibling.style.opacity = clamp((1000 - n) / 500, 0, 1);
       }
     }
     const h = BS[0]; cueEl.style.opacity = RM ? h.vis : h.vis * easeOut((h.act * h.len - 760) / 650);
@@ -225,7 +243,10 @@
   const HVL = G.hv.map(l => ({ ...withD(flat(l.p)), kv: l.kv }));
   const RAIL = G.rail.map(l => withD(flat(l.p)));
   const N2K = G.n2k.map(f => ({ id: f.id, r: f.r.map(flat) }));
-  const PRG = { c: W([9.745, 45.047]), at: { prod: W([9.7555, 45.0375]), farm: W([9.79, 45.079]), old: W([9.692, 45.052]) } };
+  const TAG = { prod: W([9.7565, 45.0385]), farm: W([9.7440, 45.0140]), n2k: W([9.7405, 45.0655]), fl: W([9.7690, 45.0640]), hv: W([9.7560, 45.0050]) };
+  const SITES = C.sites.map(s => ({ ha: s.ha, w: W(s.c) }));
+  const LINE = flat([[9.751893, 45.015117], [9.751349, 45.015536], [9.750602, 45.016107]]); // the stretch of the 132 kV line over the plot
+  const NEAR = { prod: W([9.74820, 45.02020]), p2: W([9.7600, 45.0205]) };
   const RING = circle(TOLL, 5 * KM, 120);
   const CITIES = G.cities.map(c => ({ n: c.n, w: W(c.c) }));
   const PLOT_TOP = (() => { let x = 0, y = 0, n = PLOT.length / 2 - 1; for (let i = 0; i < n; i++) { x += PLOT[2 * i]; y += PLOT[2 * i + 1]; } return [x / n, y / n]; })();
@@ -377,28 +398,33 @@
 
   /* ---------------- layer schedule (scroll-linked) ---------------- */
   function layers(p) {
+    const at2 = ss(.45, .49, p) * (1 - ss(.615, .69, p)), at3 = ss(.72, .80, p), end3 = ss(TP[5] + .5, TP_END, tP);
+    const open3 = ss(TP[0], TP[0] + 1.3, tP), fl3 = ss(TP[5], TP[5] + .6, tP);
     return {
+      at2, at3,
       mw: ss(1.5, 1.7, tI) * (1 - .85 * ss(.64, .72, p)),
       mwR: ss(1.5, 3.1, tI) * 1350,
       cells: 1 - ss(.19, .29, p),
       hvIt: ss(2.9, 3.1, tI) * (1 - ss(.32, .36, p)),
-      rail: ss(.318, .345, p) * (1 - .55 * ss(.40, .42, p)) * (1 - ss(.49, .54, p)),
-      hvl: ss(.34, .372, p) * (1 - .4 * ss(.40, .42, p)) * (1 - ss(.66, .72, p)),
-      n2k: ss(.362, .39, p) * (1 - .55 * ss(.405, .43, p)) * (1 - ss(.50, .54, p)),
-      flood: ss(.384, .405, p) * (1 - .8 * ss(.41, .44, p)) * (1 + .8 * ss(.50, .54, p)) * (1 - .55 * ss(.72, .80, p)),
-      prg: (1 - .68 * ss(.458, .488, p)) * (1 - ss(.505, .54, p)),
-      prgR: ss(.406, .448, p),
-      grid: ss(.345, .37, p),
-      hvRings: ss(.468, .50, p) * (1 - ss(.60, .66, p)),
+      n2k: at2 * flt(1, .6),
+      flood: p < .72 ? at2 * flt(2, .5) : at3 * fl3 * lerp(1, .55, end3),
+      hv: at2 * flt(3, .5), hvOn: Math.max(ss(TF[3], TF[3] + .9, tF), HOT[3]),
+      prg: p < .72 ? at2 * flt(0, .12) : at3 * lerp(1, .5, ss(TP[1] - .1, TP[1] + .7, tP)) * lerp(1, .8, end3),
+      prgR: p < .72 ? Math.max(ss(TF[0], TF[0] + 1.3, tF), ss(0, 1, HOT[0])) * 11 : open3 * 4.6,
+      clip: p < .72 ? 5 : 1e4,
+      grid: ss(.63, .70, p),
       lines: ss(.435, .458, p) * (1 - .45 * ss(.50, .56, p)) * (1 - .7 * ss(.72, .80, p)),
-      scan: ss(.46, .497, p),
-      ring: ss(.466, .50, p) * (1 - ss(.65, .71, p)),
-      match: ss(.464, .49, p) * (1 - .82 * ss(.645, .71, p)),
+      scan: ss(drop(0) - .1, drop(0) + 1.1, tF),
+      stage: 1 + [1, 2, 3, 4].reduce((s, i) => s + ss(drop(i), drop(i) + .5, tF), 0),
+      ring: ss(.45, .49, p) * (1 - ss(.65, .71, p)),
+      match: (p < .5 ? 0 : 1) * (1 - .9 * ss(.645, .71, p)) * (1 - .7 * (hotM - ss(0, 1, HOT[4]))),
+      ha: at2 * ss(drop(4) + .6, drop(4) + 1, tF) * (1 - hotM + ss(0, 1, HOT[4])),
       outline: ss(.645, .705, p),
       extrude: ss(.70, .785, p),
       power: ss(.71, .785, p),
-      subCall: ss(.785, .82, p) * (1 - ss(.868, .885, p)),
-      tollArc: ss(.81, .86, p) * (1 - ss(.868, .885, p)),
+      subCall: at3 * ss(TP[1], TP[1] + .5, tP),
+      tollArc: at3 * ss(TP[2], TP[2] + .7, tP),
+      line: at3 * ss(TP[4], TP[4] + .7, tP),
       cities: ss(.085, .12, p) * (1 - ss(.2, .27, p)),
       day: ss(.02, .09, p),
     };
@@ -440,8 +466,8 @@
   const FS_OVER = `#version 300 es
   precision highp float;
   in vec2 vUV; in vec2 vW; out vec4 o;
-  uniform sampler2D uF9, uF12, uA, uP; uniform vec4 uR9, uR12, uRA, uRP; uniform vec2 uS9, uS12, uSA, uSP, uPrgC;
-  uniform float uFlood, uLines, uMatch, uPrg, uPrgR, uLineR, uScanR, uScanGlow, uPxU, uHasA, uHas12; uniform vec2 uToll;
+  uniform sampler2D uF9, uF12, uA, uP, uQ; uniform vec4 uR9, uR12, uRA, uRP, uRQ; uniform vec2 uS9, uS12, uSA, uSP, uSQ, uPrgC;
+  uniform float uClip, uDim, uStage, uHasQ, uFlood, uLines, uMatch, uPrg, uPrgR, uLineR, uScanR, uScanGlow, uPxU, uHasA, uHas12; uniform vec2 uToll;
   vec2 uvOf(vec4 r){ return vec2((vW.x-r.x)/(r.z-r.x), (vW.y-r.y)/(r.w-r.y)); }
   float inb(vec2 uv, vec2 sz, float f){ vec2 e = min(uv,1.-uv)*sz; return (uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) ? 0. : smoothstep(0.,f,min(e.x,e.y)); }
   float lodOf(vec2 uv, vec2 sz){ vec2 t = uv*sz; return log2(sqrt(max(length(dFdx(t))*length(dFdy(t)),1e-10))); }
@@ -457,24 +483,25 @@
     float waF = wa*(1.-smoothstep(2.4,3.8,lodA));
     f = mix(f, A.b, waF);
     vec3 col = vec3(0.); float al = 0.;
+    float dT = distance(vW, uToll), inA = 1. - smoothstep(uClip, uClip + uPxU, dT);
+    over(col, al, vec3(.02,.09,.12), uDim*(1.-inA));
     float hz = smoothstep(.55,.8,f), p1 = smoothstep(.12,.3,f)*(1.-hz);
     float hs = (vW.x + vW.y)/(uPxU*10.);
     float hatch = smoothstep(.72,.9,abs(fract(hs)-.5)*2.);
-    over(col, al, vec3(.15,.45,1.), uFlood*(hz*(.34+.32*hatch) + p1*.10));
+    over(col, al, vec3(.15,.45,1.), uFlood*inA*(hz*(.34+.32*hatch) + p1*.10));
     // zoning plan: opens from the centre of the comune
-    vec2 up = uvOf(uRP); vec4 Pz = texture(uP, up);
+    vec2 up = uvOf(uRP); vec4 Pz = texture(uP, up); Pz.a *= inb(up,uSP,4.);
+    vec2 uq = uvOf(uRQ); vec4 Pq = texture(uQ, uq); Pz = mix(Pz, Pq, uHasQ*inb(uq,uSQ,40.));
     float dP = distance(vW, uPrgC), pin = 1. - smoothstep(uPrgR*.93, uPrgR, dP);
     float chroma = max(max(Pz.r,Pz.g),Pz.b) - min(min(Pz.r,Pz.g),Pz.b);
-    float pa = Pz.a*inb(up,uSP,4.)*uPrg*pin;
+    float pa = Pz.a*uPrg*pin*inA;
     over(col, al, Pz.rgb, pa*mix(.62,.80,smoothstep(.2,.6,chroma)));
-    over(col, al, vec3(1.), exp(-pow((dP-uPrgR)/(uPxU*9.), 2.))*uPrg*Pz.a*.8);
-    float dT = distance(vW, uToll);
+    over(col, al, vec3(1.), exp(-pow((dP-uPrgR)/(uPxU*9.), 2.))*uPrg*Pz.a*.8*inA);
     float inside = 1. - smoothstep(uScanR-260., uScanR, dT);
     float boost = mix(1.,4.,clamp(lodA/2.5,0.,1.));
     float la = clamp(A.r*boost,0.,1.)*wa*(1.-smoothstep(uLineR-260.,uLineR,dT))*uLines*(1.-smoothstep(3.2,4.6,lodA));
-    float m = A.g;
-    float strong = smoothstep(.6,.9,m), weak = smoothstep(.2,.45,m)*(1.-strong);
-    over(col, al, vec3(.918,.345,.047), uMatch*wa*inside*(weak*.42 + strong*.74));
+    float strong = clamp(A.g*5. + 1. - uStage, 0., 1.)*step(.02, A.g);
+    over(col, al, vec3(.918,.345,.047), uMatch*wa*inside*strong*.74);
     over(col, al, mix(mix(vec3(1.), vec3(.05,.05,.06), pa), vec3(1.,.86,.72), strong*uMatch*inside), la*(.36 + .42*strong*uMatch));
     float front = exp(-pow((dT-uScanR)/(uPxU*7.), 2.))*uScanGlow*inb(ua,uSA,40.);
     over(col, al, vec3(1.,.52,.2), front*.8);
@@ -506,7 +533,7 @@
   }
   if (gl) {
     progG = prog(VS, FS_GROUND, 'uRect uVP uDay uBase uFeather uSize uEye uFog uFogD');
-    progO = prog(VS, FS_OVER, 'uRect uVP uF9 uF12 uA uR9 uR12 uRA uS9 uS12 uSA uFlood uLines uMatch uScanR uScanGlow uPxU uHasA uHas12 uToll uP uRP uSP uPrg uPrgR uPrgC uLineR');
+    progO = prog(VS, FS_OVER, 'uClip uDim uStage uHasQ uQ uRQ uSQ uRect uVP uF9 uF12 uA uR9 uR12 uRA uS9 uS12 uSA uFlood uLines uMatch uScanR uScanGlow uPxU uHasA uHas12 uToll uP uRP uSP uPrg uPrgR uPrgC uLineR');
     progP = prog(VS_POST, FS_POST, 'uScene uRes uTime uGrain uGam uExpo uCon uSat uVig');
     quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -518,6 +545,7 @@
   const LV = G.levels.filter(l => l.kind === 'day').map(l => ({ ...l, rect: rectOf(l.k, l.x0, l.y0, l.w, l.h), tex: null }));
   const FL = {}; G.flood.forEach(l => FL[l.k] = { ...l, rect: rectOf(l.k, l.x0, l.y0, l.w, l.h), tex: null });
   const AR = { ...G.area, rect: rectOf(G.area.z, G.area.x0, G.area.y0, G.area.w, G.area.h), tex: null };
+  const ZQ = { ...G.prg2, rect: rectOf(G.prg2.z, G.prg2.x0, G.prg2.y0, G.prg2.w, G.prg2.h), tex: null };
   const ZN = { ...G.prg, rect: rectOf(G.prg.z, G.prg.x0, G.prg.y0, G.prg.w, G.prg.h), tex: null };
   const queue = [];
   const push = (obj, src) => queue.push({ obj, src });
@@ -528,6 +556,7 @@
   push(ZN, ZN.src);
   push(LV.find(l => l.k === 13), 'd13.webp');
   push(AR, AR.src);
+  push(ZQ, ZQ.src);
   [14, 15, 16, 17].forEach(k => push(LV.find(l => l.k === k), `d${k}.webp`));
   let loaded = 0; const total = queue.length;
   let readyRes; const ready = new Promise(r => readyRes = r);
@@ -615,14 +644,16 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     // overlays (flood, cadastre, matches)
-    if ((L.flood > 0.002 || L.prg * L.prgR > 0.002 || L.lines > 0.002 || L.match > 0.002) && FL[9].tex) {
+    if ((L.at2 > 0.002 || L.flood > 0.002 || L.prg * L.prgR > 0.002 || L.lines > 0.002 || L.match > 0.002) && FL[9].tex) {
       gl.useProgram(progO.p); const o = progO.u;
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniformMatrix4fv(o.uVP, false, cam.VP);
-      bindTex(0, FL[9].tex); bindTex(1, FL[12].tex); bindTex(2, AR.tex); bindTex(3, ZN.tex);
+      bindTex(0, FL[9].tex); bindTex(1, FL[12].tex); bindTex(2, AR.tex); bindTex(3, ZN.tex); bindTex(4, ZQ.tex);
+      gl.uniform1i(o.uQ, 4); gl.uniform4f(o.uRQ, ...ZQ.rect); gl.uniform2f(o.uSQ, ZQ.w, ZQ.h); gl.uniform1f(o.uHasQ, ZQ.tex ? 1 : 0);
+      gl.uniform1f(o.uClip, L.clip * KM); gl.uniform1f(o.uDim, .26 * L.at2); gl.uniform1f(o.uStage, L.stage);
       gl.uniform1i(o.uF9, 0); gl.uniform1i(o.uF12, 1); gl.uniform1i(o.uA, 2); gl.uniform1i(o.uP, 3);
-      gl.uniform4f(o.uRP, ...ZN.rect); gl.uniform2f(o.uSP, ZN.w, ZN.h); gl.uniform2f(o.uPrgC, PRG.c[0], PRG.c[1]);
-      gl.uniform1f(o.uPrg, ZN.tex && L.prgR > .001 ? L.prg : 0); gl.uniform1f(o.uPrgR, L.prgR * 14.5 * KM); gl.uniform1f(o.uLineR, ss(.434, .47, p) * 5.25 * KM);
+      gl.uniform4f(o.uRP, ...ZN.rect); gl.uniform2f(o.uSP, ZN.w, ZN.h); gl.uniform2f(o.uPrgC, p < .72 ? TOLL[0] : PLOT_TOP[0], p < .72 ? TOLL[1] : PLOT_TOP[1]);
+      gl.uniform1f(o.uPrg, ZN.tex && L.prgR > .001 ? L.prg : 0); gl.uniform1f(o.uPrgR, L.prgR * KM); gl.uniform1f(o.uLineR, ss(.434, .47, p) * 5.25 * KM);
       gl.uniform1f(o.uHasA, AR.tex ? 1 : 0); gl.uniform1f(o.uHas12, FL[12].tex ? 1 : 0);
       const r9 = FL[9].rect, r12 = FL[12].rect, ra = AR.rect;
       gl.uniform4f(o.uR9, ...r9); gl.uniform4f(o.uR12, ...r12); gl.uniform4f(o.uRA, ...ra);
@@ -742,6 +773,12 @@
     ctx.fillStyle = '#0A0A0A'; ctx.textBaseline = 'middle'; ctx.fillText(text, -pw / 2 + (PORTRAIT ? 21 : 26), .5);
     ctx.restore();
   }
+  function bolt(x, y, al) {
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#EA580C'; ctx.beginPath(); ctx.moveTo(1, -5); ctx.lineTo(-3, 1); ctx.lineTo(0, 1); ctx.lineTo(-1, 5); ctx.lineTo(3, -1); ctx.lineTo(0, -1); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function pin(cam, X, Y, H, text, o = {}) {
     const a = proj(cam, X, Y, H); if (!a) return;
@@ -788,33 +825,29 @@
       }
       ctx.globalAlpha = 1;
     }
-    // Natura 2000
-    if (L.n2k > .01) {
-      ctx.globalAlpha = L.n2k;
-      for (const f of N2K) {
+    // step 2: layers live inside the area of interest
+    if (L.n2k > .01 || L.hv > .01) {
+      ctx.save(); pathWorld(cam, RING); ctx.closePath(); ctx.clip();
+      if (L.n2k > .01) {
+        ctx.globalAlpha = L.n2k;
+        for (const f of N2K) {
+          ctx.beginPath();
+          for (const r of f.r) { let pen = false; for (let i = 0; i < r.length; i += 2) { const q = proj(cam, r[i], r[i + 1]); if (!q) { pen = false; continue; } if (pen) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); pen = true; } } ctx.closePath(); }
+          ctx.fillStyle = 'rgba(34,197,94,.55)'; ctx.fill('evenodd'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke();
+        }
+      }
+      if (L.hv > .01) {
+        const R = 11 * L.hvOn;
+        ctx.globalAlpha = L.hv;
+        for (const l of HVL) { pathWorld(cam, l.a, 0, R, l.d); ctx.strokeStyle = 'rgba(10,10,10,.62)'; ctx.lineWidth = 3.9; ctx.stroke(); }
+        for (const l of HVL) { pathWorld(cam, l.a, 0, R, l.d); ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = 2.1; ctx.stroke(); }
         ctx.beginPath();
-        for (const r of f.r) { let pen = false; for (let i = 0; i < r.length; i += 2) { const q = proj(cam, r[i], r[i + 1]); if (!q) { pen = false; continue; } if (pen) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); pen = true; } } ctx.closePath(); }
-        ctx.fillStyle = 'rgba(34,197,94,.42)'; ctx.fill('evenodd'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = '#15803D'; ctx.lineWidth = 1.5; ctx.stroke();
+        for (const s of HV) { const c = circle(s.c, 2 * KM * easeOut(L.hvOn), 64); for (let i = 0; i < c.length; i += 2) { const q = proj(cam, c[i], c[i + 1]); if (!q) continue; if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.closePath(); }
+        ctx.fillStyle = 'rgba(255,214,10,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.globalAlpha = 1;
+        for (const s of HV) { const q = proj(cam, s.c[0], s.c[1]); if (q) bolt(q[0], q[1], L.hv); }
       }
-      ctx.globalAlpha = 1;
-    }
-    // railways
-    if (L.rail > .01) {
-      const R = lerp(2, 60, L.rail > .99 ? 1 : ss(.318, .35, p));
-      for (const r of RAIL) {
-        ctx.globalAlpha = L.rail; ctx.lineCap = 'butt';
-        pathWorld(cam, r.a, 0, R, r.d); ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 4.2; ctx.stroke();
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.lineCap = 'round';
-      }
-      ctx.globalAlpha = 1;
-    }
-    // regional HV lines
-    if (L.hvl > .01) {
-      const R = 60 * ss(.338, .378, p);
-      ctx.globalAlpha = L.hvl;
-      for (const l of HVL) { pathWorld(cam, l.a, 0, R, l.d); ctx.strokeStyle = 'rgba(10,10,10,.62)'; ctx.lineWidth = l.kv >= 380 ? 5 : 3.9; ctx.stroke(); }
-      for (const l of HVL) { pathWorld(cam, l.a, 0, R, l.d); ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = l.kv >= 380 ? 3 : 2.1; ctx.stroke(); }
-      ctx.globalAlpha = 1;
+      ctx.restore(); ctx.globalAlpha = 1;
     }
     // motorways: region-wide, revealed outward from the plot; near detail when close
     const nearT = ss(11.8, 12.8, cam.Z);
@@ -840,44 +873,30 @@
       }
       ctx.globalAlpha = 1;
     }
-    // HV grid: lines + substations + 2 km rings
-    if (L.grid > 0.01 && cam.Z > 9.3) {
-      const ga = L.grid * ss(9.3, 10.2, cam.Z);
-      ctx.globalAlpha = ga * L.power;
-for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.strokeStyle = 'rgba(10,10,10,.6)'; ctx.lineWidth = 4.2; ctx.stroke(); ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = l.kv >= 380 ? 2.8 : 2.3; ctx.stroke(); }
-      if (L.hvRings > 0.01) {
-        ctx.globalAlpha = L.hvRings * .8; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2;
-        for (const r of HVRINGS) { pathWorld(cam, r); ctx.stroke(); }
-      }
+    // step 3: the grid next to the plot
+    if (L.power > .01) {
+      ctx.globalAlpha = L.power;
+      for (const l of POWER) { pathWorld(cam, l.a); ctx.strokeStyle = 'rgba(10,10,10,.6)'; ctx.lineWidth = 4.2; ctx.stroke(); ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = l.kv >= 380 ? 2.8 : 2.3; ctx.stroke(); }
+      const q = proj(cam, SUBC[0], SUBC[1]); if (q) bolt(q[0], q[1], L.power);
       ctx.globalAlpha = 1;
-      const used = [];
-      for (const s of HV) {
-        const q = proj(cam, s.c[0], s.c[1]); if (!q) continue;
-        const m = s.n === 'Montale';
-        ctx.globalAlpha = ga * (m ? 1 : (1 - .75 * ss(.64, .72, p)));
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#EA580C'; ctx.beginPath(); ctx.moveTo(q[0] + 1, q[1] - 5); ctx.lineTo(q[0] - 3, q[1] + 1); ctx.lineTo(q[0], q[1] + 1); ctx.lineTo(q[0] - 1, q[1] + 5); ctx.lineTo(q[0] + 3, q[1] - 1); ctx.lineTo(q[0], q[1] - 1); ctx.closePath(); ctx.fill();
-        ctx.globalAlpha = 1;
-        if (0 && cam.Z > 11.4 && L.subCall < .01 && L.hvRings > .05 && q[1] > NAVY && !used.some(u => Math.abs(u[0] - q[0]) < 70 && Math.abs(u[1] - q[1]) < 20)) { used.push(q); label(q[0] + 4, q[1], `${s.kv} kV`, { alpha: ga * L.hvRings, size: 10 }); }
-      }
     }
-    // zoning labels
-    const zl = L.prgR * (1 - ss(.455, .47, p));
-    if (zl > .4) for (const [k, col] of [['prod', '#C500FF'], ['farm', '#FFFFCF'], ['old', '#CD8966']]) {
-      const q = proj(cam, PRG.at[k][0], PRG.at[k][1]);
-      if (q && q[1] > NAVY && q[1] < vh - 40) label(q[0], q[1], t[k], { align: 'center', bg: '#F6F3ED', sw: col, size: PORTRAIT ? 9 : 10.5, alpha: ss(.4, .95, zl) });
+    // the filter being applied names its layer
+    if (L.at2 > .01) {
+      const chip = (at, txt, col, al) => { const q = proj(cam, at[0], at[1]); if (al > .01 && q) label(q[0], q[1], txt, { align: 'center', bg: '#fff', sw: col, size: PORTRAIT ? 10 : 11, alpha: al * L.at2 }); };
+      chip(TAG.prod, t.prod, '#C500FF', ss(.5, 1, tagOf(0))); chip(TAG.farm, t.farm, '#FFFFCF', ss(.5, 1, tagOf(0)));
+      chip(TAG.n2k, t.n2k, '#22C55E', tagOf(1)); chip(TAG.fl, t.fl, '#2673FF', tagOf(2)); if (!PORTRAIT) chip(TAG.hv, t.hv, '#FFD60A', tagOf(3));
+      if (!PORTRAIT) SITES.forEach((s, i) => { const q = proj(cam, s.w[0], s.w[1]); if (q) label(q[0], q[1], `${s.ha} ha`, { align: 'center', bg: '#fff', size: 11, alpha: L.ha }); });
     }
     // toll + 5 km ring
     if (L.mw > 0.01 && cam.Z > 9.4) {
       const q = proj(cam, TOLL[0], TOLL[1]);
       if (q) {
         const a = ss(9.4, 10.2, cam.Z);
-        ctx.globalAlpha = a * ss(NAVY - 34, NAVY - 6, q[1]); // never behind the menu
+        ctx.globalAlpha = a * ss(NAVY - 34, NAVY - 6, q[1]) * (PORTRAIT ? 1 - L.at2 * tagOf(0) : 1); // never behind the menu, nor on a phone under the first filter's name
         ctx.fillStyle = '#EA580C'; rr(q[0] - 13, q[1] - 10, 26, 20, 5); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = '700 11px "Space Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('A1', q[0], q[1] + .5); ctx.textAlign = 'left';
         ctx.globalAlpha = 1;
-        if (L.tollArc < .3 && q[1] > NAVY && p < .8) label(q[0] + 8, q[1], t.exit, { alpha: a * (1 - L.tollArc / .3) * (1 - ss(.40, .415, p) * (1 - ss(.46, .475, p))), size: 10.5 });
+        if (q[1] > NAVY && p < .8) label(q[0] + 8, q[1], t.exit, { alpha: a * (1 - L.at2) * (1 - ss(.7, .78, p)), size: 10.5 });
       }
     }
     if (L.ring > 0.01) {
@@ -925,17 +944,27 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
       partial(cam, PLOT, easeIO(L.outline), hgt); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
       if (L.extrude > .55 && !PORTRAIT) pin(cam, PLOT_HA[0], PLOT_HA[1], hgt, t.ha, { up: PORTRAIT ? 20 : 54, bg: '#EA580C', color: '#fff', dot: '#fff', alpha: ss(.55, 1, L.extrude) });
     }
-    // substation callout
-    if (L.subCall > 0.01) {
-      ctx.globalAlpha = L.subCall;
-      pathWorld(cam, SUBPOLY); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.globalAlpha = 1;
-      if (PORTRAIT) pin(cam, SUBC[0], SUBC[1], 0, '132 kV', { up: 26, left: 1, alpha: L.subCall });
-      else pin(cam, SUBC[0], SUBC[1], 0, vw < 1400 ? '132 kV' : `${t.sub}, 132 kV`, { up: 74, left: 1, alpha: L.subCall });
+    // the findings, in the order of the list
+    if (L.at3 > .01) {
+      const zp = L.at3 * ss(TP[0] + .5, TP[0] + 1, tP), zf = L.flood > 0 ? L.at3 * ss(TP[5] + .2, TP[5] + .7, tP) : 0, hgt = easeOut(L.extrude) * 34;
+      if (L.line > .01) {
+        const gl_ = ss(0, .3, L.line);
+        ctx.save(); ctx.globalAlpha = gl_; ctx.shadowColor = 'rgba(255,214,10,.9)'; ctx.shadowBlur = 16;
+        partial(cam, LINE, easeIO(L.line), hgt); ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 9; ctx.stroke(); ctx.shadowBlur = 0; ctx.strokeStyle = '#FFD60A'; ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
+      }
+      if (L.subCall > .01) {
+        ctx.globalAlpha = L.subCall;
+        pathWorld(cam, SUBPOLY); ctx.closePath(); ctx.fillStyle = 'rgba(255,214,10,.28)'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.globalAlpha = 1; const q = proj(cam, SUBC[0], SUBC[1]); if (q) bolt(q[0], q[1], L.subCall);
+        pin(cam, SUBC[0], SUBC[1], 0, PORTRAIT || vw < 1180 ? '132 kV' : `${t.sub}, 132 kV`, { up: PORTRAIT ? 26 : vw < 1180 ? 46 : 74, left: 1, alpha: L.subCall, bg: '#fff' });
+      }
+      const near = (at, txt, col, al, y0 = NAVY) => { const q = proj(cam, at[0], at[1]); if (al > .01 && q && q[1] > y0) label(q[0], q[1], txt, { align: 'center', bg: '#fff', sw: col, size: PORTRAIT ? 10 : 11, alpha: al }); };
+      near(NEAR.prod, t.prod, '#C500FF', zp, PORTRAIT ? NAVY + 38 : NAVY); near(NEAR.p2, PORTRAIT ? 'P2' : t.p2, '#2673FF', zf);
+      if (!PORTRAIT && L.line > .5) { const q = proj(cam, LINE[0], LINE[1], hgt); if (q) label(q[0] + 14, q[1] + 26, t.line, { bg: '#fff', sw: '#FFD60A', size: 11, alpha: ss(.5, .9, L.line) }); }
     }
     // the A1 exit, once it has left the screen: a sign on the side of the map it lies on
     if (L.tollArc > 0.01) {
-      const top = PORTRAIT ? NAVY + 34 : vh * .2, q = proj(cam, TOLL[0], TOLL[1]), hgt = easeOut(L.extrude) * 34;
+      const top = PORTRAIT ? NAVY + 14 : vh * .2, q = proj(cam, TOLL[0], TOLL[1]), hgt = easeOut(L.extrude) * 34;
       const dist = Math.hypot(TOLL[0] - PLOT_TOP[0], TOLL[1] - PLOT_TOP[1]); let at = null;
       for (let i = 0; i <= 80; i++) {
         const s = i / 80, o = proj(cam, lerp(PLOT_TOP[0], TOLL[0], s), lerp(PLOT_TOP[1], TOLL[1], s), lerp(hgt, 0, s) + 4 * s * (1 - s) * dist * .045);
@@ -1179,7 +1208,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
   };
   for (const f of Object.values(FLY)) { f.at = mono(f.k.map(x => x[0]), f.k.map(x => x[1])); f.end = f.k[f.k.length - 1][0]; }
   const timeOf = (f, p) => { let a = 0, b = f.end; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (f.at(m) < p) a = m; else b = m; } return (a + b) / 2; };
-  function settle(n) { cur = n; run = null; pS = REST[n]; for (const [i, b] of BS.entries()) { b.act = b.vis = i === n ? 1 : 0; b.last = -1; } BS[0].act = 1; tI = n ? TI_END : 0; hud(); dirty = true; }
+  function settle(n) { cur = n; run = null; pS = REST[n]; for (const [i, b] of BS.entries()) { b.act = b.vis = i === n ? 1 : 0; b.last = -1; } BS[0].act = 1; tI = n ? TI_END : 0; tF = n > 1 ? TF_END : 0; tP = n > 2 ? TP_END : 0; hud(); dirty = true; }
   function go(n) {
     if (n === cur && !run) return;
     if (RM) { settle(n); unlockAt = performance.now() + 900; return; }
@@ -1205,6 +1234,7 @@ for (const l of POWER) { if (L.power < .01) break; pathWorld(cam, l.a); ctx.stro
     }
     // the search starts when the country is in view, ends quickly if the visitor moves on, and stays done until the hero
     if (RM) tI = cur ? TI_END : 0; else if (pS > .108 && tI < TI_END) tI = Math.min(TI_END, tI + dt * (cur === 1 ? 1 : 4)); else if (cur === 0 && pS < .07) tI = 0;
+    clocks(pS, dt);
     updateBeats(pS, dt);
     let cam = camera(pS, vw, vh);
     if (sgl && pS < DIVE) cam = diveCam(pS, cam); lastCam = cam; // through the clouds the map shares the sky camera
