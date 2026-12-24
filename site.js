@@ -266,16 +266,15 @@
       seen(bl, n => { const q = n.dataset.t; if (q === b) return; stop(); a = b; b = q; k = 0; stop = play(1000, x => { k = io(x); draw(); }); }, { m: innerWidth < 981 ? '-76% 0px -23% 0px' : '-54% 0px -45% 0px', keep: true });
     }
 
-    // the pinned scene: the websites, scattered, become the country; then the data, one theme per scroll
+    // the pinned scene: the sources, scattered, come together as the country
     const sc = $('#scene'); if (sc) {
-      const cv = $('canvas', sc), g = cv.getContext('2d'), wipe = wiper(), tx = $$('.nat-n>*', sc), bar = $('.nat-b', sc), bt = $$('button', bar), keys = tx.slice(1).map(n => n.dataset.t), N = keys.length, A = .36;
+      const cv = $('canvas', sc), g = cv.getContext('2d');
       const SRC = [['Terna', .07, .1], ['Agenzia delle Entrate', .42, .045], ['Comune di Milano', .74, .15], ['ISPRA IdroGEO', .27, .235], ['Regione Lombardia', .6, .325], ['SITAP', .05, .4], ['e-distribuzione', .34, .47], ['Comune di Bari', .77, .52], ['ISTAT', .12, .63], ['Geoportale Nazionale', .45, .685], ['OMI', .85, .75], ['Comune di Torino', .1, .85], ['Comune di Palermo', .55, .9]];
-      const grid = get('grid'); let P, B, D, W, H, cur = -1, was = -1, t0 = -1e9, p = 0, vis = false, dirty = true, cache = {}, stopN = () => {};
-      const lay = i => i < 0 ? null : cache[i] || (cache[i] = layer(keys[i], P, W, H));
+      const grid = get('grid'); let P, B, D, W, H, p = 0, vis = false, dirty = true;
       const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
       function size() {
-        const { w, h, d } = fitCv(cv), ph = w < 981; W = cv.width; H = cv.height; cache = {};
-        const hd = $('.h-l', sc), hb = hd.offsetTop + hd.offsetHeight, foot = $('.nat-d', sc).offsetHeight + 34;
+        const { w, h, d } = fitCv(cv), ph = w < 981; W = cv.width; H = cv.height;
+        const hd = $('.nat-c', sc), hb = hd.offsetTop + hd.offsetHeight, foot = 26;
         B = ph ? [14, hb + 14, w - 14, h - foot] : [w * .4, 70 + h * .035, w * .975, h * .965];
         const cw = EXT[1] - EXT[0], ch = EXT[3] - EXT[2], k = Math.min((B[2] - B[0]) / cw, (B[3] - B[1]) / ch);
         P = { d, k, ox: B[0] + (B[2] - B[0] - cw * k) * (ph ? .5 : .72) - EXT[0] * k, oy: B[1] + (B[3] - B[1] - ch * k) * .5 - EXT[2] * k };
@@ -283,36 +282,27 @@
         const S = ph ? [16, hb + 20, w - 16, h - foot + 10] : [w * .47, h * .14, w * .985, h * .95], sw = S[2] - S[0], sh = S[3] - S[1];
         g.font = `500 ${ph ? 12.5 : 14}px "Space Grotesk",system-ui,sans-serif`;
         const nm = SRC.filter((s, i) => !ph || i % 2 === 0 || i === 1).map(([t, x, y]) => ({ t, x: Math.min(S[0] + x * sw, S[2] - g.measureText(t).width - 14), y: S[1] + y * sh, w: g.measureText(t).width }));
-        const clear = (x, y) => nm.every(n => x < n.x - 12 || x > n.x + n.w + 24 || Math.abs(y - n.y) > 15), sp = [];
+        const clear = (x, y) => nm.every(n => x < n.x - 12 || x > n.x + n.w + 24 || Math.abs(y - n.y) > 16), sp = [];
         const cell = Math.sqrt(sw * sh / (grid.length * 1.16)), co = Math.ceil(sw / cell), ro = Math.ceil(sh / cell); let i = 0;
         for (let r = 0; r < ro; r++) for (let c = 0; c < co; c++) { i++; const x = S[0] + (c + .5 + (rnd(i) - .5) * 1.5) * cell, y = S[1] + (r + .5 + (rnd(i + 5000) - .5) * 1.5) * cell; if (x < S[2] && y < S[3] && clear(x, y)) sp.push([x, y]); }
         const to = grid.map(q => [q[0] * P.k + P.ox, q[1] * P.k + P.oy]);
         // websites travel to a point of the country without crossing it all: both lists run in the same order
-        const key = q => Math.round(q[1] / 60) * 1e4 + q[0]; while (sp.length < to.length - nm.length) sp.push([S[0] + rnd(sp.length) * sw, S[1] + rnd(sp.length + 900) * sh]);
+        const key = q => Math.round(q[1] / 60) * 1e4 + q[0]; for (let n = 0; sp.length < to.length - nm.length; n++) { const x = S[0] + rnd(n + 9e3) * sw, y = S[1] + rnd(n + 3e4) * sh; if (n > 9e3 || clear(x, y)) sp.push([x, y]); }
         const from = [...nm.map(n => [n.x, n.y, n]), ...sp.slice(0, to.length - nm.length)].sort((a, b) => key(a) - key(b)); to.sort((a, b) => key(a) - key(b));
         D = from.map((f, j) => ({ a: f, b: to[j], n: f[2], q: rnd(j + 77), v: rnd(j + 990) * 6.28 })); dirty = true;
       }
       function draw() {
         dirty = false; if (!P) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
-        const la = ss(.15, .3, p); if (la > 0) land(g, P, la);
-        const wk = RM ? 1 : clamp((T - t0) / 900); if (cur >= 0 || (was >= 0 && wk < 1)) wipe(g, lay(was), lay(cur) || layer(null, P, W, H), io(wk), P.oy * P.d + EXT[2] * P.k * P.d, P.oy * P.d + EXT[3] * P.k * P.d);
-        const big = 1 - ss(.31, .375, p); if (big > 0) {
-          g.setTransform(P.d, 0, 0, P.d, 0, 0); g.beginPath(); const nm = 1 - ss(.045, .11, p), s = B[0] < 20 ? 1.75 : 2.2;
-          for (const o of D) { const k = io(clamp((p - .07 - o.q * .07) / .15)), dr = (1 - k) * 5, bow = Math.sin(k * Math.PI) * (o.q - .5) * 90; o.x = lerp(o.a[0], o.b[0], k) + Math.cos(T / 1900 + o.v) * dr + bow; o.y = lerp(o.a[1], o.b[1], k) + Math.sin(T / 2300 + o.v) * dr - bow * .4; const r = (o.n ? lerp(4, s, k) : s) * big; g.moveTo(o.x + r, o.y); g.arc(o.x, o.y, r, 0, 7); }
-          g.fillStyle = OR; g.fill();
-          if (nm > 0) { g.globalAlpha = nm; g.fillStyle = '#0A0A0A'; g.textBaseline = 'middle'; g.font = `500 ${B[0] < 20 ? 12.5 : 14}px "Space Grotesk",system-ui,sans-serif`; for (const o of D) if (o.n) g.fillText(o.n.t, o.x + 11, o.y + 1); g.globalAlpha = 1; }
-        }
+        const la = ss(.4, .78, p), nm = 1 - ss(.08, .22, p), s = B[0] < 20 ? 1.75 : 2.3; if (la > 0) land(g, P, la);
+        g.setTransform(P.d, 0, 0, P.d, 0, 0); g.beginPath();
+        for (const o of D) { const k = io(clamp((p - .12 - o.q * .14) / .5)), dr = (1 - k) * 5, bow = Math.sin(k * Math.PI) * (o.q - .5) * 90; o.x = lerp(o.a[0], o.b[0], k) + Math.cos(T / 1900 + o.v) * dr + bow; o.y = lerp(o.a[1], o.b[1], k) + Math.sin(T / 2300 + o.v) * dr - bow * .4; const r = o.n ? lerp(4, s, k) : s; g.moveTo(o.x + r, o.y); g.arc(o.x, o.y, r, 0, 7); }
+        g.fillStyle = OR; g.fill();
+        if (nm > 0) { g.globalAlpha = nm; g.fillStyle = '#0A0A0A'; g.textBaseline = 'middle'; g.font = `500 ${B[0] < 20 ? 12.5 : 14}px "Space Grotesk",system-ui,sans-serif`; for (const o of D) if (o.n) g.fillText(o.n.t, o.x + 11, o.y + 1); g.globalAlpha = 1; }
       }
-      const count = i => { stopN(); const b = tx[i + 1] && $('[data-c]', tx[i + 1]); if (b) stopN = play(850, k => { b.textContent = num(Math.round(+b.dataset.c * out(k))); }); };
-      const show = i => { if (i === cur) return; was = cur; cur = i; t0 = T; tx.forEach((n, j) => { n.classList.toggle('on', j === i + 1); n.classList.toggle('up', j < i + 1); }); bar.classList.toggle('on', i >= 0); bt.forEach((b, j) => { b.tabIndex = i >= 0 ? 0 : -1; if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); count(i); };
-      const at = v => { p = v; dirty = true; const x = (v - A) / (1 - A) * N, i = v < A ? -1 : Math.min(N - 1, Math.floor(x)); show(i); bt.forEach((b, j) => b.style.setProperty('--k', RM ? +(j <= i) : clamp(x - j).toFixed(3))); };
-      onLang.push(() => $$('[data-c]', sc).forEach(b => { b.textContent = num(+b.dataset.c); }));
       new ResizeObserver(() => { size(); draw(); }).observe(cv); document.fonts && document.fonts.ready.then(() => { size(); draw(); });
       new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sc);
-      ticks.add(() => { if (vis && !RM && (dirty || p < .3 || T - t0 < 960)) draw(); });
-      const mid = i => A + (i + .5) / N * (1 - A);
-      if (RM) { let l = -1; prog(sc, v => { const i = v < A ? 0 : Math.min(N - 1, Math.floor((v - A) / (1 - A) * N)); if (i !== l) { l = i; at(mid(i)); draw(); } }, through); } else { at(0); prog(sc, at, through); }
-      bt.forEach((b, i) => b.addEventListener('click', () => { const r = sc.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + mid(i) * (r.height - innerHeight), behavior: RM ? 'auto' : 'smooth' }); }));
+      ticks.add(() => { if (vis && !RM && (dirty || p < .78)) draw(); });
+      prog(sc, RM ? v => { const q = v < .5 ? 0 : 1; if (q !== p) { p = q; draw(); } } : v => { p = v; dirty = true; }, through);
     }
   }
 
