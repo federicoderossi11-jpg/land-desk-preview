@@ -142,18 +142,6 @@ canvas[data-nation]{display:block;width:100%;height:100%}
 .ex-l{display:block;width:fit-content;margin-bottom:18px}
 .ex.on-map{position:absolute;z-index:6;left:18px;top:18px}
 
-/* the two audiences */
-.aud{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.6vw,84px)}
-.aud a{text-decoration:none;color:inherit;display:block}
-.aud figure{border-radius:20px;overflow:hidden;aspect-ratio:1.42}
-.aud img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--out)}
-.aud a:hover img{transform:scale(1.035)}
-.aud h3{margin-top:clamp(24px,2.4vw,40px)}
-.aud p{margin:14px 0 12px;max-width:29em}
-.aud .go{color:var(--ink)}
-.aud a:hover .go{background-size:100% 2px}
-.aud a:hover .go svg{transform:translateX(4px)}
-
 /* the filter card on the map of Italy */
 .flt{position:absolute;z-index:3;left:clamp(12px,2vw,30px);bottom:clamp(14px,2vw,30px);width:min(318px,calc(100% - 28px));padding:18px 20px 16px}
 .flt output{display:flex;align-items:baseline;gap:10px;font-size:14.5px;line-height:1.3;color:var(--ink-2);padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
@@ -429,8 +417,7 @@ html[lang=it] .stp.only-en{display:none}
   .say p br{display:none}
   .h-xl{font-size:clamp(40px,11.4vw,58px)}
   .h-l{font-size:clamp(33px,8.8vw,48px)}
-  .crit-g,.crit-g.pane.on,.gl,.aud{grid-template-columns:1fr}
-  .aud{gap:72px}
+  .crit-g,.crit-g.pane.on,.gl{grid-template-columns:1fr}
   .nat{height:190vh}
   .nat-t{justify-content:flex-start;padding-top:calc(var(--nav-h) + 18px)}
   .nat-c{max-width:none}.nat-c .lead{margin:14px 0 12px}
