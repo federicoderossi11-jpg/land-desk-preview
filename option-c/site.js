@@ -425,6 +425,56 @@
   }
   if (!HOME && nav) { const hero = $('.ph-full'), f = () => { const past = hero ? $('h1', hero).getBoundingClientRect().top < 96 : scrollY > 24; nav.classList.toggle('solid', past); }; addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); }
 
+  /* ---------------- the highlights ---------------- */
+  // the list lies on the glass of the tablet: a plane carried onto the four corners of the picture
+  $$('.tb').forEach(b => {
+    const m = b.parentElement, put = () => {
+      const w = m.clientWidth, h = m.clientHeight, ph = matchMedia('(max-width:900px)').matches, c = (ph ? b.dataset.p : b.dataset.l).split(' ').map((v, i) => v / 100 * (i % 2 ? h : w)), W = b.offsetWidth, Q = b.offsetHeight; if (!w || !W) return;
+      const [x0, y0, x1, y1, x2, y2, x3, y3] = c, dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, k = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / k, q = (dx1 * sy - sx * dy1) / k;
+      b.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / W, (y1 - y0 + g * y1) / W, 0, g / W, (x3 - x0 + q * x3) / Q, (y3 - y0 + q * y3) / Q, 0, q / Q, 0, 0, 1, 0, x0, y0, 0, 1].map(v => +v.toFixed(9)).join(',')})`; b.classList.add('set');
+    }; new ResizeObserver(put).observe(m);
+  });
+  const hl = $('.hls .hl');
+  if (hl) {
+    const v = $('.hl-v', hl), cards = $$('.hc', v), dots = $$('.hl-d button', hl), pp = $('.hl-p', hl), pv = $('.hl-b1', hl), nx = $('.hl-b2', hl), small = matchMedia('(max-width:900px)'), HOLD = 2600;
+    const C = cards.map(n => ({ n, ms: +n.dataset.ms, film: $('video', n), at: $$('[data-at]', n).map(x => ({ x, t: +x.dataset.at })), sw: $$('[data-cls]', n).map(x => ({ x, t: +x.dataset.cls.split('@')[1] })) }));
+    let cur = -1, near = 0, vis = false, auto = !RM, t = 0, moving = null, fin = false, stopMove = null;
+    const left = i => Math.min(cards[i].offsetLeft - cards[0].offsetLeft, v.scrollWidth - v.clientWidth);
+    const load = i => { const c = C[i]; if (!c || !c.film || RM) return; const s = small.matches ? 'p' : 'l'; if (c.s === s) return; c.s = s; c.film.poster = `assets/hl/${c.film.dataset.film}-${s}0.webp`; c.film.src = `assets/hl/${c.film.dataset.film}-${s}.mp4`; c.film.preload = 'auto'; c.film.onerror = () => { c.film.onerror = null; c.bad = true; }; };
+    const ui = () => { dots.forEach((d, i) => { d.classList.toggle('on', i === near); d.setAttribute('aria-current', String(i === near)); }); pv.disabled = near === 0; nx.disabled = near === C.length - 1; pp.classList.toggle('off', !auto); pp.classList.toggle('fin', fin); pp.setAttribute('aria-label', it() ? (fin ? 'Rivedi' : auto ? 'Pausa' : 'Riproduci') : (fin ? 'Replay' : auto ? 'Pause' : 'Play')); };
+    const reset = c => { c.n.classList.remove('run', 'end'); c.at.forEach(o => o.x.classList.remove('in')); c.sw.forEach(o => o.x.classList.remove('ch')); if (c.film && c.film.readyState) { c.film.pause(); c.film.currentTime = 0; } };
+    const start = i => { if (i === cur) return; if (cur >= 0) { C[cur].n.classList.remove('on'); reset(C[cur]); } cur = near = i; t = 0; fin = false; dots.forEach(d => d.style.setProperty('--q', 0)); C[i].n.classList.add('on'); load(i); ui(); };
+    // a long, soft slide of our own: the browser's is too quick for cards this wide
+    const slide = i => { i = clamp(i, 0, C.length - 1); if (stopMove) stopMove(); near = i; ui(); const a = v.scrollLeft, b = left(i); if (RM || Math.abs(a - b) < 2) { v.scrollLeft = b; if (!RM) start(i); else cur = i; return; } moving = i; v.style.scrollSnapType = 'none'; load(i); const end = play(1050, k => { v.scrollLeft = lerp(a, b, k < .5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2); }, () => { stopMove = null; moving = null; v.style.scrollSnapType = ''; start(i); }); stopMove = () => { end(); stopMove = null; moving = null; v.style.scrollSnapType = ''; }; };
+    let rest = 0; const nearest = () => { let k = 0, m = 1e9; C.forEach((_, i) => { const d = Math.abs(left(i) - v.scrollLeft); if (d < m - 1) { m = d; k = i; } }); return k; };
+    v.addEventListener('scroll', () => { if (moving !== null) return; near = nearest(); ui(); clearTimeout(rest); rest = setTimeout(() => { if (RM) cur = near; else start(near); }, 140); }, { passive: true });
+    const mine = () => { if (auto && !RM) { auto = false; ui(); } };
+    v.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (stopMove) stopMove(); mine(); } }, { passive: true });
+    v.addEventListener('touchmove', () => { if (stopMove) stopMove(); mine(); }, { passive: true });
+    v.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); mine(); slide(near + d); } });
+    v.addEventListener('click', e => { const n = e.target.closest('.hc'); const i = cards.indexOf(n); if (i >= 0 && i !== near && e.detail) { e.preventDefault(); mine(); slide(i); } });
+    cards.forEach((n, i) => $('.hc-a', n).addEventListener('focus', e => { if (i !== near && e.target.matches(':focus-visible')) { mine(); slide(i); } }));
+    dots.forEach((d, i) => d.addEventListener('click', () => { mine(); slide(i); }));
+    pv.addEventListener('click', () => { mine(); slide(near - 1); }); nx.addEventListener('click', () => { mine(); slide(near + 1); });
+    pp.addEventListener('click', () => { if (fin) { fin = false; auto = true; if (cur === 0) cur = -1; slide(0); } else auto = !auto; ui(); });
+    onLang.push(ui); addEventListener('resize', () => { if (moving === null && cur >= 0) { v.scrollLeft = left(near); C.forEach((c, i) => { if (c.s) load(i); }); } });
+    if (RM) { cur = 0; ui(); } else {
+      hl.classList.add('live'); near = 0; ui();
+      C.forEach(c => { if (c.film) { const s = small.matches ? 'p' : 'l'; c.film.poster = `assets/hl/${c.film.dataset.film}-${s}0.webp`; } });
+      seen(hl, () => load(0), { m: '100% 0px' });
+      new IntersectionObserver(es => { vis = es[es.length - 1].intersectionRatio >= .5; if (vis && cur < 0) start(0); const c = C[cur]; if (!vis && c && c.film) c.film.pause(); }, { threshold: [0, .5, .8] }).observe(v);
+      let was = T; ticks.add(() => {
+        const dt = T - was; was = T; const c = C[cur]; if (!c || !vis || moving !== null) return;
+        // while a film runs it is the clock: what is written on it never runs ahead
+        if (CAP && c.film && t < c.ms) { t += dt; c.film.currentTime = Math.min(t, c.ms - 1) / 1000; } else if (c.film && !c.bad && !c.n.classList.contains('end')) { if (c.film.paused && !c.film.ended) { const p = c.film.play(); if (p) p.catch(() => { c.bad = true; }); } t = Math.max(t, c.film.ended ? c.ms : Math.min(c.film.currentTime * 1000, c.ms - 1)); } else if (c.bad && t < c.ms) t = c.ms; else t += (auto || t < c.ms) ? dt : 0;
+        c.n.classList.add('run'); for (const o of c.at) if (t >= o.t) o.x.classList.add('in'); for (const o of c.sw) if (t >= o.t + 600) o.x.classList.add('ch');
+        if (t >= c.ms) { c.n.classList.add('end'); load(cur + 1); }
+        dots[cur].style.setProperty('--q', clamp(t / (c.ms + HOLD)).toFixed(4));
+        if (t >= c.ms + HOLD) { if (cur < C.length - 1) { if (auto) slide(cur + 1); } else if (!fin) { fin = true; auto = false; ui(); } }
+      });
+    }
+  }
+
   /* ---------------- start ---------------- */
   new MutationObserver(swap).observe(D, { attributes: true, attributeFilter: ['lang'] });
   swap();
