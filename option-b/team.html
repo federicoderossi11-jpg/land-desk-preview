@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#4C7F93">
 <meta name="robots" content="noindex, nofollow">
 <title data-en-title="Work on land as a team | Land Desk" data-it-title="Lavora sui terreni con il team | Land Desk">Work on land as a team | Land Desk</title>
-<meta name="description" content="Shared lists of plots with a status, someone in charge, notes and email alerts. Import from Google Earth and Excel.">
+<meta name="description" content="Shared lists of plots with a status, someone in charge, notes and email alerts.">
 <script>(function(){var d=document.documentElement,l=(location.search.match(/[?&]lang=(en|it)/)||[])[1];try{l=l||localStorage.getItem('ld-lang')}catch(e){}l=l||(/^it/i.test(navigator.language||'')?'it':'en');d.lang=l;if(l==='it'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},1500)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23fff'/%3E%3Cpath d='M3 4l4 4-4 4M8 4l4 4-4 4' fill='none' stroke='%23EA580C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="film.css?v=780d6e5d">
-<link rel="stylesheet" href="site.css?v=44732ec3">
+<link rel="stylesheet" href="site.css?v=64a34c50">
 </head>
 <body>
 <a class="skip" href="#main"><l-t data-it="Vai alla pagina">Skip to the page</l-t></a>
@@ -32,10 +32,10 @@
   <div class="sheet-f"><div class="lang" role="group" aria-label="Language" data-it-aria-label="Lingua"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div><a class="btn" href="demo.html"><l-t data-it="Prenota una demo">Book a demo</l-t></a></div>
 </div>
 <main class="page" id="main">
-<section class="ph wrap" aria-labelledby="t">
-  <div class="head"><h1 class="h-xl" id="t" data-split><l-t data-it="Tutti i terreni del tuo team in una lista">All your team’s sites in one list</l-t></h1>
-    <div><p class="lead rv"><l-t data-it="Chi segue ogni terreno, a che punto è e perché l’avete scartato.">Who follows each one, how far along it is and why you said no.</l-t></p><div class="ctas rv" style="--i:1"><a class="btn" href="demo.html"><l-t data-it="Prenota una demo">Book a demo</l-t><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
-  <div class="brd-o"><span class="ex ex-l"><l-t data-it="Esempio">Example</l-t></span><div class="brd" data-play="3000" role="img" aria-label="A board with the plots of a team, one column for each status" data-it-aria-label="Una lavagna con i terreni di un team, una colonna per ogni stato">
+<section class="hc hc-b t-list" aria-labelledby="t">
+  <div class="hc-t"><div class="head"><h1 class="h-xl" id="t" data-split><l-t data-it="Tutti i terreni del tuo team in una lista">All your team’s sites in one list</l-t></h1>
+    <div><p class="lead rv"><l-t data-it="Chi segue ogni terreno, a che punto è e perché l’avete scartato.">Who follows each one, how far along it is and why you said no.</l-t></p><div class="ctas rv" style="--i:1"><a class="btn" href="demo.html"><l-t data-it="Prenota una demo">Book a demo</l-t><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div>
+  <div class="hc-v brd-o"><span class="ex ex-l"><l-t data-it="Esempio">Example</l-t></span><div class="brd" data-play="3000" role="img" aria-label="A board with the plots of a team, one column for each status" data-it-aria-label="Una lavagna con i terreni di un team, una colonna per ogni stato">
   <section><h3><i class="dot"></i><l-t data-it="Da analizzare">To analyze</l-t></h3>
     <div class="kc box"><b>Verona Est</b><p><l-t data-it="15,1 ha, due particelle">15.1 ha, two parcels</l-t></p><div><span><l-t data-it="Aggiunto da GM">Added by GM</l-t></span><i class="av">LB</i></div></div></section>
   <section><h3><i class="dot a"></i><l-t data-it="In analisi">In analysis</l-t></h3>
@@ -63,29 +63,15 @@
   </div>
 </section>
 
-<section class="blk wrap" id="import" aria-labelledby="im-h">
-  <div class="split">
-    <div class="ph-b tall" data-play="3200"><div class="pm line" style="position:absolute;inset:0;border-radius:0;--c:var(--mist);--tx:.6;--z:1.05" data-pm="par,road" data-on="par,road">
-  <svg data-in viewBox="0 0 1500 1000" aria-hidden="true"><g data-at=".46" data-len=".12" class="fadein"><path class="mine" d="M1169.0 530.5L1208.5 385.5L1165.0 350.0L1151.0 380.5L1100.0 503.0L1153.0 524.5Z"/><path class="mine" d="M966.0 437.0L960.5 441.0L895.5 582.0L886.5 603.5L884.5 610.5L884.0 666.5L1137.5 652.0L1169.0 530.5L1043.5 480.5L1038.5 491.5L1006.5 475.0L997.5 471.5L995.0 472.0L994.0 470.0L981.5 464.5L989.0 449.0L967.5 439.5Z"/><path class="mine" d="M1005.0 344.0L983.5 390.5L1056.0 423.5L1057.5 425.5L1057.0 427.5L1041.0 466.0L1042.5 467.0L1039.0 476.0L1043.5 480.5L1100.0 503.0L1151.0 380.5L1165.0 350.0L1119.5 313.0L1051.5 277.5L1042.5 278.0L1034.0 281.5L1020.0 312.0Z"/></g><g class="dots" data-cls="on@1900"><circle cx="416" cy="403" r="8" style="--n:0"/><circle cx="1228" cy="908" r="8" style="--n:1"/><circle cx="410" cy="508" r="8" style="--n:2"/><circle cx="1382" cy="287" r="8" style="--n:3"/><circle cx="540" cy="811" r="8" style="--n:4"/><circle cx="806" cy="717" r="8" style="--n:5"/><circle cx="554" cy="545" r="8" style="--n:6"/><circle cx="394" cy="206" r="8" style="--n:7"/><circle cx="823" cy="620" r="8" style="--n:8"/><circle cx="653" cy="828" r="8" style="--n:9"/><circle cx="1352" cy="843" r="8" style="--n:10"/><circle cx="675" cy="569" r="8" style="--n:11"/><circle cx="1414" cy="628" r="8" style="--n:12"/><circle cx="1131" cy="830" r="8" style="--n:13"/><circle cx="695" cy="135" r="8" style="--n:14"/><circle cx="858" cy="529" r="8" style="--n:15"/><circle cx="471" cy="779" r="8" style="--n:16"/><circle cx="1211" cy="487" r="8" style="--n:17"/><circle cx="1289" cy="360" r="8" style="--n:18"/><circle cx="767" cy="864" r="8" style="--n:19"/><circle cx="1116" cy="101" r="8" style="--n:20"/><circle cx="961" cy="770" r="8" style="--n:21"/></g></svg>
-</div>
-<div class="file box dropin" data-at=".06" data-len=".16" style="left:7%;top:9%;--k:#2F5F78"><i aria-hidden="true">KML</i><span><l-t data-it="Le nostre aree.kml">Our areas.kml</l-t><small>Google Earth</small></span></div>
-<div class="file box dropin" data-at=".2" data-len=".16" style="left:12%;top:25%;--k:#2F7D4F"><i aria-hidden="true">XLS</i><span><l-t data-it="Magazzini.xlsx">Warehouses.xlsx</l-t><small><l-t data-it="32 indirizzi">32 addresses</l-t></small></span></div>
-<span class="ex smp"><l-t data-it="Esempio">Example</l-t></span>
-</div>
-    <div><h2 class="h-l" id="im-h" data-split><l-t data-it="Aggiungi le tue mappe">Add your own maps</l-t></h2>
-      <p class="lead rv"><l-t data-it="I file di Google Earth, Excel o CSV diventano il livello della tua azienda.">Files from Google Earth, Excel or CSV become your company’s layer.</l-t></p></div>
-  </div>
-</section>
-
 <section class="blk wrap" aria-labelledby="w-h">
   <h2 class="h-l" id="w-h" data-split><l-t data-it="Fatto per come lavorate">Made for the way you work</l-t></h2>
-  <div class="crit-g">
-    <div><h3 class="h-s"><l-t data-it="Condivisa con tutta l’azienda">Shared by the whole company</l-t></h3><p><l-t data-it="Una lista sola, sempre aggiornata per tutti.">One list, always up to date for everyone.</l-t></p></div>
-    <div><h3 class="h-s"><l-t data-it="Un responsabile">One person in charge</l-t></h3><p><l-t data-it="Ogni terreno ha un nome accanto.">Each plot has a name next to it.</l-t></p></div>
-    <div><h3 class="h-s"><l-t data-it="Note con la data">Dated notes</l-t></h3><p><l-t data-it="Telefonate, dubbi e decisioni restano sul terreno.">Calls, doubts and decisions stay on the plot.</l-t></p></div>
-    <div><h3 class="h-s"><l-t data-it="Le tue colonne">Your own columns</l-t></h3><p><l-t data-it="Prezzo richiesto, broker, priorità: aggiungi quello che serve.">Asking price, broker, priority: add what you need.</l-t></p></div>
-    <div><h3 class="h-s"><l-t data-it="Particelle o lotti">Single parcels or lots</l-t></h3><p><l-t data-it="Più particelle possono seguire lo stesso percorso come un’area sola.">Several parcels can follow the same path as one site.</l-t></p></div>
-    <div><h3 class="h-s"><l-t data-it="Excel quando vuoi">Excel when you want it</l-t></h3><p><l-t data-it="Esporti la lista con fonti e date.">Take the list out with sources and dates.</l-t></p></div>
+  <div class="mcs t-list">
+    <div class="mc rv" style="--i:0"><h3><l-t data-it="Condivisa con tutta l’azienda">Shared by the whole company</l-t></h3><p><l-t data-it="Una lista sola, sempre aggiornata per tutti.">One list, always up to date for everyone.</l-t></p></div>
+    <div class="mc rv" style="--i:1"><h3><l-t data-it="Un responsabile">One person in charge</l-t></h3><p><l-t data-it="Ogni terreno ha un nome accanto.">Each plot has a name next to it.</l-t></p></div>
+    <div class="mc rv" style="--i:2"><h3><l-t data-it="Note con la data">Dated notes</l-t></h3><p><l-t data-it="Telefonate, dubbi e decisioni restano sul terreno.">Calls, doubts and decisions stay on the plot.</l-t></p></div>
+    <div class="mc rv" style="--i:0"><h3><l-t data-it="Le tue colonne">Your own columns</l-t></h3><p><l-t data-it="Prezzo richiesto, broker, priorità: aggiungi quello che serve.">Asking price, broker, priority: add what you need.</l-t></p></div>
+    <div class="mc rv" style="--i:1"><h3><l-t data-it="Particelle o lotti">Single parcels or lots</l-t></h3><p><l-t data-it="Più particelle possono seguire lo stesso percorso come un’area sola.">Several parcels can follow the same path as one site.</l-t></p></div>
+    <div class="mc rv" style="--i:2"><h3><l-t data-it="Excel quando vuoi">Excel when you want it</l-t></h3><p><l-t data-it="Esporti la lista con fonti e date.">Take the list out with sources and dates.</l-t></p></div>
   </div>
 </section>
 
@@ -114,6 +100,6 @@
   <p class='fine'><l-t data-it="Terreno d’esempio: un campo reale vicino a Piacenza, mostrato a scopo illustrativo. Distanze in linea d’aria. Aree arancioni sulla mappa d’Italia: elaborazione propria su una griglia di circa 8 km, con pendenza sotto il 5%, entro 10 km da un casello e 2 km dall’alta tensione. Filtri d’esempio: elaborazione propria sulle particelle del Comune di Piacenza entro 5 km dal casello A1; superficie libera stimata da immagini satellitari. Immagini © Esri, Maxar, Earthstar Geographics. Urbanistica: Comune di Piacenza, RUE P2.00. Aree alluvionali: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Catasto: © Agenzia delle Entrate (CC BY 4.0). Strade, ferrovie e rete: © contributori OpenStreetMap (ODbL). Altimetria: Terrain Tiles (Mapzen), da SRTM, GMTED2010 ed EU-DEM. Foto del cielo: Unsplash.">Example plot: a real field near Piacenza, shown for illustration. Distances in a straight line. Orange areas on the map of Italy: own calculation on a grid of about 8 km, with a slope under 5%, within 10 km of a motorway exit and 2 km of a high-voltage line. Example filters: own calculation on the plots of the Comune di Piacenza within 5 km of the A1 exit; open land estimated from satellite imagery. Imagery © Esri, Maxar, Earthstar Geographics. Zoning: Comune di Piacenza, RUE P2.00. Flood zones: ISPRA IdroGEO. Natura 2000: Regione Emilia-Romagna. Cadastre: © Agenzia delle Entrate (CC BY 4.0). Roads, railways and grid: © OpenStreetMap contributors (ODbL). Elevation: Terrain Tiles (Mapzen), from SRTM, GMTED2010 and EU-DEM. Sky photo: Unsplash.</l-t></p>
 </footer>
 <script src="land.js?v=dab52d6c"></script>
-<script src="site.js?v=18ed7306"></script>
+<script src="site.js?v=6c4e4ecb"></script>
 </body>
 </html>

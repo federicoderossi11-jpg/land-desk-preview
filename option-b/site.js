@@ -180,7 +180,7 @@
     function draw() {
       if (!P) return; const { w, h, d, k, ox, oy } = P, R = C.s / Math.sqrt(3) * k; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
       const B = Array.from({ length: 9 }, () => []); for (const c of all) B[Math.round(c.a * 8)].push(c);
-      for (let b = 0; b < 9; b++) { if (!B[b].length) continue; const a = b / 8, r = lerp(R * .36, R * .95, a); g.beginPath(); for (const c of B[b]) hex(g, c.x * k + ox, c.y * k + oy, r); g.fillStyle = `rgba(${Math.round(lerp(28, 234, a))},${Math.round(lerp(82, 88, a))},${Math.round(lerp(104, 12, a))},${lerp(.2, 1, a)})`; g.fill(); }
+      for (let b = 0; b < 9; b++) { if (!B[b].length) continue; const a = b / 8, r = lerp(R * (cv.dataset.dot ? .5 : .36), R * .95, a); g.beginPath(); for (const c of B[b]) hex(g, c.x * k + ox, c.y * k + oy, r); g.fillStyle = `rgba(${Math.round(lerp(28, 234, a))},${Math.round(lerp(82, 88, a))},${Math.round(lerp(104, 12, a))},${lerp(+(cv.dataset.dot || .2), 1, a)})`; g.fill(); }
       if (hov) { g.beginPath(); hex(g, hov.x * k + ox, hov.y * k + oy, R * 1.7); g.fillStyle = '#0A0A0A'; g.fill(); g.beginPath(); hex(g, hov.x * k + ox, hov.y * k + oy, R * 1.1); g.fillStyle = hov.to ? '#EA580C' : '#E6EEF2'; g.fill(); }
       const N = +cv.dataset.names || 0; if (N && C.city) { g.font = `600 ${w < 480 ? 12 : 14}px "Space Grotesk",system-ui,sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const [n, x, y] of C.city.slice(0, N)) { const X = x * k + ox, Y = y * k + oy; g.beginPath(); g.arc(X, Y, 4, 0, 7); g.fillStyle = '#0A0A0A'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 5; g.strokeText(n, X + 10, Y); g.fillStyle = '#0A0A0A'; g.fillText(n, X + 10, Y); } }
     }
@@ -370,10 +370,19 @@
   });
   // on a card the scene plays when it comes into view and again under the pointer
   $$('.gc').forEach(n => {
-    const v = $('.gv', n), set = scene(v), N = +v.dataset.st; let stop = () => {}, busy = false;
+    const v = $('.gv', n), N = v && +v.dataset.st; if (!N) return;
+    const set = scene(v); let stop = () => {}, busy = false;
     const run = () => { if (RM) { set(N); return; } if (busy) return; busy = true; stop = play(N * 1500, k => set(Math.min(N, 1 + Math.floor(k * N))), () => { busy = false; }); };
     set(0); seen(v, run, { m: '0px 0px -30% 0px' });
     n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { run(); } });
+  });
+  // the drawing at the top of a product page plays once; with a brief next to it, the switches drive it and the drawing answers
+  $$('.hc').forEach(n => {
+    const v = $('.gv[data-st]', n); if (!v) return;
+    const set = scene(v), N = +v.dataset.st, bf = $('[data-brief]', n), sw = bf ? $$('.sw', bf) : [], cn = bf && bf.dataset.brief.split(',').map(Number); let stop = () => {}, used = false;
+    const to = s => { set(s); if (!bf) return; const k = Math.max(0, s - 1); sw.forEach((b, i) => b.setAttribute('aria-checked', String(i < k))); $$('[data-bf-a]', bf).forEach(e => { e.hidden = k > 0; }); $$('[data-bf-n]', bf).forEach((e, i) => { e.hidden = !k; if (!i && k) e.textContent = cn[k]; }); };
+    sw.forEach((b, i) => b.addEventListener('click', () => { used = true; stop(); to(b.getAttribute('aria-checked') === 'true' ? i + 1 : i + 2); }));
+    to(0); seen(v, () => { if (used) return; if (RM) { to(N); return; } stop = play(N * 1700, k => { if (!used) to(Math.min(N, 1 + Math.floor(k * N))); }); }, { m: '0px' });
   });
   // contents: the marker follows the section being read
   $$('.toc').forEach(n => {
@@ -434,7 +443,7 @@
   /* ---------------- start ---------------- */
   new MutationObserver(swap).observe(D, { attributes: true, attributeFilter: ['lang'] });
   swap();
-  const go = () => { const top = $$('.ph,.ph-full,.ph-split,.dm').flatMap(h => $$('.rv,.mask,[data-split]', h).filter(n => n.getBoundingClientRect().top + scrollY < innerHeight)); top.forEach(n => n.classList.add('in')); seen($$('.rv,.mask,[data-split]').filter(n => !top.includes(n)), n => n.classList.add('in')); };
+  const go = () => { const top = $$('.ph,.ph-full,.ph-split,.dm,.hc').flatMap(h => $$('.rv,.mask,[data-split]', h).filter(n => n.getBoundingClientRect().top + scrollY < innerHeight)); top.forEach(n => n.classList.add('in')); seen($$('.rv,.mask,[data-split]').filter(n => !top.includes(n)), n => n.classList.add('in')); };
   (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve()).then(go);
   if (CAP) window.__site = dt => step(dt); else { last = performance.now(); const loop = n => { const dt = Math.min(64, n - last); last = n; if (dt > 0) step(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 })();
