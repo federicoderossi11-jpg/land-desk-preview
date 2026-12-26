@@ -187,13 +187,13 @@
       b.el.classList.toggle('live', v > 0.001);
       b.el.setAttribute('aria-hidden', v * a > 0.5 ? 'false' : 'true');
       b.el.style.opacity = v;
-      b.el.style.translate = on || b.id === 'hero' ? '0 0' : `0 ${-(1 - easeOut(v)) * 22}px`;
+      b.el.style.translate = on || b.id === 'hero' ? '0 0' : `0 ${-(1 - easeOut(v)) * 22 * KU}px`;
       const tt = a * b.len;
       for (const it of b.items) {
         const e = easeOut((tt - it.d) / (it.k === 'ln' ? 900 : 650));
         if (it.k === 'ln') it.n.style.transform = `translate3d(0,${(1 - e) * 108}%,0)`;
-        else if (it.k === 'pop') { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 8}px,0) scale(${.92 + .08 * e})`; }
-        else { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 16}px,0)`; }
+        else if (it.k === 'pop') { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 8 * KU}px,0) scale(${.92 + .08 * e})`; }
+        else { it.n.style.opacity = e; it.n.style.transform = `translate3d(0,${(1 - e) * 16 * KU}px,0)`; }
       }
     }
     const h = BS[0]; cueEl.style.opacity = RM ? h.vis : h.vis * easeOut((h.act * h.len - 760) / 650);
@@ -338,7 +338,7 @@
   function frameItaly() {
     IF = null; if (!BS[1].el) return;
     const ph = vw / vh < .85, fx = aimX(vw, vh), fy = aimY(0, vw, vh), th = KF[1](0) * DEG, el = BS[1].el, sub = ph ? TOLL : [0, 0];
-    const x0 = ph ? 16 : el.offsetLeft + el.offsetWidth + 24, x1 = vw - (ph ? 16 : 30), y0 = NAVY + (ph ? 0 : 6), y1 = ph ? el.offsetTop - 16 : vh - 34;
+    const x0 = ph ? 16 : (el.offsetLeft + el.offsetWidth) / KU + 24, x1 = vw - (ph ? 16 : 30), y0 = NAVY + (ph ? 0 : 6), y1 = ph ? el.offsetTop / KU - 16 : vh - 34;
     let Z = 6, tg = W([12.4, 42]);
     for (let i = 0; i < 12; i++) {
       const cam = mk(tg, (vh / 2) * 2 ** (17 - Z) * FOC, th, vw, vh, fx, fy); let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
@@ -358,7 +358,7 @@
     const xs = [0, .075], ys = [.39, .39], cs = [.5, .5]; let free = vh * .4, fy = .37;
     for (const b of BS) {
       if (b.id === 'hero') continue;
-      const top = b.el.offsetTop, f = clamp((NAVY + top) / 2 / vh, .19, .46);
+      const top = b.el.offsetTop / KU, f = clamp((NAVY + top) / 2 / vh, .19, .46);
       if (b.id === 'find') { free = top - NAVY; fy = f; }
       xs.push(b.a + .012, Math.min(b.b, 1) - .008); ys.push(f, f); cs.push(top / vh, top / vh);
     }
@@ -608,10 +608,11 @@
   }
 
   /* ---------------- render ---------------- */
-  let vw = 0, vh = 0, dpr = 1, PORTRAIT = false;
+  let vw = 0, vh = 0, dpr = 1, KU = 1, PORTRAIT = false;
   function resize() {
-    vw = stage.clientWidth; vh = stage.clientHeight; PORTRAIT = vw / vh < 0.85; NAVY = vw < 820 ? 82 : 96;
-    dpr = Math.min(window.devicePixelRatio || 1, vw < 820 ? 1.75 : 2);
+    KU = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1; vw = stage.clientWidth / KU; vh = stage.clientHeight / KU; // the film is laid out for a laptop; KU makes it larger on a large display
+    PORTRAIT = vw / vh < 0.85; NAVY = vw < 820 ? 82 : 96;
+    dpr = Math.min(Math.min(window.devicePixelRatio || 1, vw < 820 ? 1.75 : 2) * KU, Math.max(2, Math.sqrt(9e6 / (vw * vh))));
     for (const c of [cv, fxc]) { c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr); }
     framePortrait();
     dirty = true;
@@ -1176,8 +1177,8 @@
       // no WebGL, or reduced motion: the still photo of the cloud sea, enlarged a little and faded with the scroll
       const SR = 2800 / 1866, k = Math.max(vw / SR, vh), ox = vw / 2 + (.452 - .5) * k * SR, oy = vh - (1 - .868) * k;
       const t = clamp(p / SKY_END), s = Math.exp(Math.log(18) * (.55 * t + .45 * t * t)) * 1.03, m = ss(0, 1, clamp((s - 1.03) / 3.2));
-      skyBg.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
-      skyBg.style.transform = `translate3d(${((vw * .5 - ox) * m).toFixed(1)}px,${((vh * .5 - oy) * m).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+      skyBg.style.transformOrigin = `${(ox * KU).toFixed(1)}px ${(oy * KU).toFixed(1)}px`;
+      skyBg.style.transform = `translate3d(${((vw * .5 - ox) * m * KU).toFixed(1)}px,${((vh * .5 - oy) * m * KU).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
       sky.style.opacity = 1 - ss(.6, 1, t);
     }
   }
@@ -1341,7 +1342,7 @@
     clearTimeout(idleT);
     idleT = setTimeout(() => { const y = scrollY, H = filmH(); if (!gliding && !t0 && y > 1 && y < H - 1) glide(down ? H : 0, 500); }, 140);
   }
-  const navState = () => nav.classList.toggle('solid', film.getBoundingClientRect().top < -56); // clear over the film, paper as soon as the page moves
+  const navState = () => nav.classList.toggle('solid', film.getBoundingClientRect().top < -56 * KU); // clear over the film, paper as soon as the page moves
   function onScroll() {
     const y = scrollY; if (Math.abs(y - lastY) > .5) down = y > lastY; lastY = y;
     navState();
@@ -1359,7 +1360,7 @@
     const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); goStep(+g.dataset.go); return; }
     const a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
     e.preventDefault();
-    const top = to.getBoundingClientRect().top + scrollY - (to.id === 'after' ? 0 : to.id === 'demo' ? 90 : 40);
+    const top = to.getBoundingClientRect().top + scrollY - (to.id === 'after' ? 0 : (to.id === 'demo' ? 90 : 40) * KU);
     glide(clamp(top, filmH(), document.documentElement.scrollHeight - innerHeight), 1000, true);
     to.setAttribute('tabindex', '-1'); to.focus({ preventScroll: true });
   });

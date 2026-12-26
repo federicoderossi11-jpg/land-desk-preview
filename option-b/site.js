@@ -60,6 +60,9 @@
   }
   onLang.push(ink);
 
+  /* how much larger than on a laptop the page is drawn: 1 on a laptop, 1.6 on a 27-inch display (see html{font-size} in film.css) */
+  const U = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+
   /* ---------------- clock, scroll progress ---------------- */
   let T = 0, last = 0; const ticks = new Set(), live = new Set();
   const seen = (n, fn, o = {}) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); if (!o.keep) io.unobserve(e.target); } else if (o.out) o.out(e.target); }), { rootMargin: o.m || '0px 0px -12% 0px', threshold: o.th || 0 }); (Array.isArray(n) ? n : [n]).forEach(x => x && io.observe(x)); return io; };
@@ -118,7 +121,7 @@
   $$('[data-for]').forEach(b => { const m = $('#' + b.dataset.for); b.addEventListener('click', () => { const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); m.show(b.dataset.ly, on); b.dispatchEvent(new CustomEvent('ly', { bubbles: true, detail: on })); }); });
 
   const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
-  const tipAt = (e, html) => { if (!html) { tip.classList.remove('on'); return; } tip.innerHTML = html; tip.classList.add('on'); const w = tip.offsetWidth; tip.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - w - 10)}px,${Math.max(8, e.clientY - 46)}px)`; };
+  const tipAt = (e, html) => { if (!html) { tip.classList.remove('on'); return; } tip.innerHTML = html; tip.classList.add('on'); const w = tip.offsetWidth, u = U(); tip.style.transform = `translate(${Math.min(e.clientX + 16 * u, innerWidth - w - 10 * u)}px,${Math.max(8 * u, e.clientY - 46 * u)}px)`; };
   $$('.pm').forEach(n => { const h = $('.hit', n); if (!h) return; h.addEventListener('pointermove', e => { const a = e.target.dataset && e.target.dataset.ha; tipAt(e, a && (it() ? `Particella, <b>${num(+a, 2)} ha</b>` : `Parcel, <b>${num(+a, 2)} ha</b>`)); }); h.addEventListener('pointerleave', () => tipAt()); });
 
   /* pick a parcel, then the ones next to it */
@@ -150,7 +153,8 @@
     for (const [r, a, s, w] of C.rows) for (let i = 0; i < s.length / 3; i++) { const t = s.slice(i * 3, i * 3 + 3); if (t[0] === '.') continue; cells.push({ x: (a + i + (r & 1 ? .5 : 0)) * C.s, y: r * C.rh, r, f: +t[0], e: AB.indexOf(t[1]), h: AB.indexOf(t[2]) / 2, w, a: 0, to: 0, t0: 0, q: (cells.length * 7919 % 997) / 997 }); }
     return cells;
   }
-  function fitCv(cv) { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth), h = Math.round(cv.clientHeight); if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } return { w, h, d, r }; }
+  // canvases are drawn at laptop size and enlarged by U, like everything else on the page
+  function fitCv(cv) { const r = cv.getBoundingClientRect(), u = U(), d = Math.min(devicePixelRatio || 1, 2) * u, w = cv.clientWidth / u, h = cv.clientHeight / u; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } return { w, h, d, r }; }
   const EXT = [-1130, 3190, -1090, 4050]; // x0,x1,y0,y1 of the country, north up
   function place(cv, pad) {
     const { w, h, d } = fitCv(cv), al = (cv.dataset.align || '.5,.5').split(',').map(Number), z = +(cv.dataset.zoom || 1);
@@ -198,7 +202,7 @@
     [fe, fh].forEach(x => x && x.addEventListener('input', () => { ready = true; read(0); }));
     ff && ff.addEventListener('click', () => { ff.setAttribute('aria-checked', String(ff.getAttribute('aria-checked') !== 'true')); read(0); });
     onLang.push(label); label();
-    cv.addEventListener('pointermove', e => { if (e.pointerType === 'touch' || !P) return; const b = cv.getBoundingClientRect(), x = (e.clientX - b.left - P.ox) / P.k, y = (e.clientY - b.top - P.oy) / P.k; let m = null, md = 34 * 34; for (const c of all) { const q = (c.x - x) ** 2 + (c.y - y) ** 2; if (q < md) { md = q; m = c; } } if (m !== hov) { hov = m; draw(); }
+    cv.addEventListener('pointermove', e => { if (e.pointerType === 'touch' || !P) return; const b = cv.getBoundingClientRect(), u = U(), x = ((e.clientX - b.left) / u - P.ox) / P.k, y = ((e.clientY - b.top) / u - P.oy) / P.k; let m = null, md = 34 * 34; for (const c of all) { const q = (c.x - x) ** 2 + (c.y - y) ** 2; if (q < md) { md = q; m = c; } } if (m !== hov) { hov = m; draw(); }
       const km = v => v >= 40 ? '40+' : num(v), kh = v => v >= 20 ? '20+' : num(v, v % 1 ? 1 : 0); tipAt(e, m && (it() ? `Casello entro <b>${km(m.e)} km</b><br>Alta tensione entro <b>${kh(m.h)} km</b><br>${m.f ? 'Pianeggiante' : 'In pendenza'}` : `Motorway exit within <b>${km(m.e)} km</b><br>High voltage within <b>${kh(m.h)} km</b><br>${m.f ? 'Flat' : 'Sloping'}`)); });
     cv.addEventListener('pointerleave', () => { hov = null; draw(); tipAt(); });
   });
@@ -274,7 +278,7 @@
       const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
       function size() {
         const { w, h, d } = fitCv(cv), ph = w < 981; W = cv.width; H = cv.height;
-        const hd = $('.nat-c', sc), hb = hd.offsetTop + hd.offsetHeight, foot = 26;
+        const hd = $('.nat-c', sc), hb = (hd.offsetTop + hd.offsetHeight) / U(), foot = 26;
         B = ph ? [14, hb + 14, w - 14, h - foot] : [w * .4, 70 + h * .035, w * .975, h * .965];
         const cw = EXT[1] - EXT[0], ch = EXT[3] - EXT[2], k = Math.min((B[2] - B[0]) / cw, (B[3] - B[1]) / ch);
         P = { d, k, ox: B[0] + (B[2] - B[0] - cw * k) * (ph ? .5 : .72) - EXT[0] * k, oy: B[1] + (B[3] - B[1] - ch * k) * .5 - EXT[2] * k };
@@ -373,7 +377,7 @@
   $$('.toc').forEach(n => {
     const a = $$('a', n), ol = $('ol', n), se = a.map(x => $(x.getAttribute('href'))); let cur = 0;
     const put = () => { const l = a[cur]; a.forEach((x, i) => i === cur ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); ol.style.setProperty('--y', l.offsetTop + 'px'); ol.style.setProperty('--h', l.offsetHeight + 'px'); };
-    const f = () => { let i = 0; se.forEach((s, j) => { if (s.getBoundingClientRect().top < Math.min(innerHeight * .42, 250)) i = j; }); if (i !== cur) { cur = i; put(); } };
+    const f = () => { let i = 0; se.forEach((s, j) => { if (s.getBoundingClientRect().top < Math.min(innerHeight * .42, 250 * U())) i = j; }); if (i !== cur) { cur = i; put(); } };
     addEventListener('scroll', f, { passive: true }); addEventListener('resize', put); onLang.push(() => requestAnimationFrame(put)); f(); put();
   });
   // odds of at least one flood in the years the building stands: 1 - (1 - 1/T)^years
@@ -402,7 +406,7 @@
   const shut = x => dds.forEach(d => { if (d !== x) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } });
   const pics = p => $$('img[data-src]', p).forEach(i => { const u = i.dataset.src.replace('@', it() ? 'it' : 'en'); if (i.getAttribute('src') !== u) i.src = u; });
   onLang.push(() => dds.forEach(d => d.dataset.o && pics(d)));
-  const openD = d => { clearTimeout(tm); shut(d); d.classList.add('open'); $('button', d).setAttribute('aria-expanded', 'true'); const p = $('.dd-p', d), r = p.getBoundingClientRect(), o = innerWidth - 12 - (d.getBoundingClientRect().left - 14 + p.offsetWidth); p.style.left = (o < 0 ? -14 + o : -14) + 'px'; pics(p); d.dataset.o = 1; void r; };
+  const openD = d => { clearTimeout(tm); shut(d); d.classList.add('open'); $('button', d).setAttribute('aria-expanded', 'true'); const p = $('.dd-p', d), r = p.getBoundingClientRect(), u = U(), o = innerWidth - 12 * u - (d.getBoundingClientRect().left - 14 * u + p.offsetWidth); p.style.left = (o < 0 ? -14 * u + o : -14 * u) + 'px'; pics(p); d.dataset.o = 1; void r; };
   dds.forEach(d => {
     const b = $('button', d), im = $$('.dd-v img', d);
     d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(tm); const go = () => openD(d); if (dds.some(x => x.classList.contains('open'))) go(); else tm = setTimeout(go, 90); } });
@@ -423,7 +427,7 @@
     sh.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a) D.classList.remove('menu-open'); });
     addEventListener('resize', () => { if (innerWidth > 1120 && D.classList.contains('menu-open')) menu(false); });
   }
-  if (!HOME && nav) { const hero = $('.ph-full'), f = () => { const past = hero ? $('h1', hero).getBoundingClientRect().top < 96 : scrollY > 24; nav.classList.toggle('solid', past); }; addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); }
+  if (!HOME && nav) { const hero = $('.ph-full'), f = () => { const past = hero ? $('h1', hero).getBoundingClientRect().top < 96 * U() : scrollY > 24 * U(); nav.classList.toggle('solid', past); }; addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); }
 
   /* ---------------- start ---------------- */
   new MutationObserver(swap).observe(D, { attributes: true, attributeFilter: ['lang'] });
