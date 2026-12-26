@@ -818,8 +818,8 @@ footer{max-width:90rem}
 .d-list .gv{display:grid;align-items:end;padding:clamp(.375rem,1vw,1rem) clamp(1.25rem,1.9vw,2rem) 0;overflow:visible}
 .d-list .lst .win{border-radius:1.125rem 1.125rem 0 0;margin-bottom:-.125rem}
 .d-list .ex-l{margin-bottom:.75rem}
-.d-fan.gc:not(.nxt){display:grid;grid-template-columns:4.7fr 7.3fr;align-items:stretch;min-height:clamp(26.25rem,37vw,35rem)}
-.d-fan.gc:not(.nxt) .gc-t{grid-template-columns:1fr;align-content:start;gap:.75rem;padding-bottom:clamp(1.25rem,1.9vw,2rem);grid-template-rows:auto auto 1fr}
+.d-fan.gc{display:grid;grid-template-columns:4.7fr 7.3fr;align-items:stretch;min-height:clamp(26.25rem,37vw,35rem)}
+.d-fan.gc .gc-t{grid-template-columns:1fr;align-content:start;gap:.75rem;padding-bottom:clamp(1.25rem,1.9vw,2rem);grid-template-rows:auto auto 1fr}
 .d-fan .gc-t p{max-width:24em}
 .d-fan .rp-b{align-self:end;gap:.5rem}
 .d-fan .rp-b p{margin-bottom:.25rem;color:var(--ink-2)}
@@ -827,20 +827,6 @@ footer{max-width:90rem}
 .d-fan .fan{position:absolute;left:4%;right:4%;top:12%;aspect-ratio:8/6.1}
 .d-fan .btn.dl{background:#fff;color:var(--ink)}
 .gc.gbig .smp{font-size:.8125rem;color:var(--ink)}
-/* the next page */
-.nxw{margin-top:clamp(7rem,13vw,13.75rem)}
-.gc.nxt{display:grid;grid-template-columns:5fr 7fr;min-height:0;height:clamp(18.75rem,27vw,26.25rem)}
-.nxt .gc-t{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:clamp(1.375rem,2.4vw,2.5rem);gap:.625rem}
-.nxt .gc-t p{font-weight:500}
-.nxt .gc-t h2{font-size:clamp(2rem,3.7vw,3.75rem);line-height:1;letter-spacing:-.042em;font-weight:500;max-width:9em}
-.nxt .gc-t>svg{grid-area:3/1;width:clamp(2.125rem,3.2vw,3.125rem);height:auto}
-.nxt .gv{margin:0}
-.nxt .gv .smp{left:auto;right:clamp(1.25rem,1.9vw,2rem)}
-.nxt.d-grid .gv,.nxt.d-zoning .gv,.nxt.d-cdu .gv{-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
-.nxt.d-land9 .gv{margin:clamp(.625rem,1vw,1rem);margin-left:0;border-radius:calc(var(--r) - .625rem)}
-.nxt.d-list .gv{align-items:center;overflow:hidden}
-.nxt.d-list .lst{align-self:start;padding-top:clamp(1rem,2.4vw,2.5rem)}
-.nxt.d-fan .fan{left:8%;right:8%;top:10%}
 /* nine things, one landscape */
 .nine .gs-v{background:#C3CF9E;min-height:clamp(26.25rem,45vw,43.125rem)}
 .nine .gs-l{justify-content:space-between}
@@ -850,25 +836,16 @@ footer{max-width:90rem}
 .nine .gs-l span{display:block;height:0;overflow:hidden;opacity:0;transition:height .6s var(--out),opacity .4s}
 .nine .gs-l .on span{height:3.2em;padding-top:.3em;opacity:1}
 @media (max-width:980px){
-  .d-fan.gc:not(.nxt){grid-template-columns:1fr 1fr}
-  .gc.nxt{grid-template-columns:1fr 1fr}
+  .d-fan.gc{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){.nine .gs-v{min-height:0}.gc.d-find.gbig,.gc.d-list.w7,.gc.w12{grid-column:span 12}}
 @media (min-width:561px) and (max-width:980px){.gc.d-find.gbig{min-height:0;aspect-ratio:1.5}}
 @media (max-width:560px){
-  .nxt.d-grid .gv,.nxt.d-zoning .gv,.nxt.d-cdu .gv{-webkit-mask:none;mask:none}
-  .d-list.gc:not(.nxt){aspect-ratio:auto}
+  .d-list.gc{aspect-ratio:auto}
   .d-list.gc .gv{padding-top:1.125rem}
-  .d-fan.gc:not(.nxt){display:flex;aspect-ratio:auto}
+  .d-fan.gc{display:flex;aspect-ratio:auto}
   .d-fan .gv{flex:none;height:78vw}
   .d-fan .fan{left:2%;right:2%;top:6%;aspect-ratio:1/1}
-  .gc.nxt{display:flex;height:auto;aspect-ratio:1/1.1}
-  .nxt .gv .smp{left:1.25rem;right:auto}
-  .nxt .gc-t{padding-bottom:.875rem;grid-template-rows:auto auto}
-  .nxt .gc-t>svg{grid-area:1/1;justify-self:end;width:1.75rem}
-  .nxt.d-land9 .gv{margin:0 .625rem .625rem}
-  .nxt.d-fan .gv{height:auto;flex:1}
-  .nxt .gc-t h2{font-size:clamp(1.875rem,8.6vw,2.5rem)}
 }
 @media (prefers-reduced-motion:reduce){.nine .gs-l span{transition:none}}
 
@@ -885,7 +862,6 @@ footer{max-width:90rem}
 .gc.gbig .f-land{left:22%;top:auto;bottom:-22%;width:105%;margin:0}
 .gc.gbig .smp,.d-whose .gv .smp{left:auto;right:clamp(1.25rem,1.9vw,2rem)}
 #product .gc.gbig .gc-t p{max-width:19em}
-.nxt .f-stack,.nxt .f-whose{inset:1.75rem 0;width:100%;height:calc(100% - 3.5rem)}
 .e-p{opacity:0;transform:translate(-90px,118px);transition:opacity .16s,transform 0s .16s}
 .e-p.on{opacity:1;transform:none;transition:opacity .35s var(--out) .17s,transform 1.3s var(--out) .17s}
 @media (max-width:560px){
