@@ -323,7 +323,7 @@
   $$('[data-p]').forEach(n => { const [a, b] = (n.dataset.p || '.9,.25').split(',').map(Number); prog(n, p => n.style.setProperty('--p', p.toFixed(4)), n.dataset.p === 'out' ? (r, vh) => -r.top / r.height : enter(a, b)); });
   inks.forEach(n => prog(n, p => { const k = n.__k, m = k.length; for (let i = 0; i < m; i++) k[i].style.setProperty('--a', clamp((p * (m + 7) - i) / 7).toFixed(3)); }, (r, vh) => (vh * .86 - r.top) / (r.height + vh * .34)));
   onLang.push(() => progs.forEach(o => { o.p = -1; if (o.on) measure(o); }));
-  $$('[data-n]').forEach(n => { const to = +n.dataset.n, from = +(n.dataset.from || 0); const dc = +(n.dataset.dec || 0), un = 10 ** dc; let v = from; const put = () => { n.textContent = num(v, dc); }; onLang.push(put); put(); seen(n, () => play(1700, k => { v = Math.round(lerp(from, to, out(k)) * un) / un; put(); }), { m: '0px 0px -22% 0px' }); });
+  $$('[data-n]').forEach(n => { const to = +n.dataset.n, from = +(n.dataset.from || 0); const dc = +(n.dataset.dec || 0), un = 10 ** dc; let v = from; const put = () => { n.textContent = num(v, dc); }; const hold = () => { const t = n.textContent; n.textContent = num(to, dc); n.style.minWidth = (n.offsetWidth / parseFloat(getComputedStyle(n).fontSize)).toFixed(3) + 'em'; n.textContent = t; }; onLang.push(put); put(); if (n.closest('.nums')) document.fonts.ready.then(hold); seen(n, () => play(1700, k => { v = Math.round(lerp(from, to, out(k)) * un) / un; put(); }), { m: '0px 0px -22% 0px' }); });
 
   /* ---------------- controls ---------------- */
   $$('.tabs').forEach(t => {
@@ -356,6 +356,7 @@
   // a drawn scene: [data-s="2-3"] is on the page from step 2 to step 3
   const scene = n => {
     const ps = $$('[data-s]', n).map(e => { const [a, b] = e.dataset.s.split('-').map(Number); if (e.hasAttribute('opacity')) e.style.setProperty('--o', e.getAttribute('opacity')); return { e, a, b: b || 99 }; });
+    const im = $$('image[data-h]', n); if (im.length) seen(n, () => im.forEach(i => i.setAttribute('href', i.dataset.h)), { m: '1400px 0px' });
     let cur = -1; seen(n, () => n.classList.add('live'), { keep: true, m: '0px', out: () => n.classList.remove('live') });
     return s => { if (s === cur) return; cur = s; n.dataset.step = s; ps.forEach(p => p.e.classList.toggle('on', s >= p.a && s <= p.b)); };
   };

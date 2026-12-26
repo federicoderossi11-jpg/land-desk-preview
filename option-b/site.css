@@ -128,7 +128,8 @@ canvas[data-nation]{display:block;width:100%;height:100%}
 
 /* big numbers, nothing around them */
 .nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2.75rem clamp(1.75rem,4vw,4.5rem)}
-.nums b{display:block;font-size:clamp(3.625rem,7.4vw,7.75rem);line-height:.94;letter-spacing:-.058em;font-weight:500;font-variant-numeric:tabular-nums}
+.nums b{display:block;white-space:nowrap;font-size:clamp(3.625rem,8vw,7.75rem);line-height:.94;letter-spacing:-.058em;font-weight:500;font-variant-numeric:tabular-nums}
+.nums b span{display:inline-block}
 .nums p{margin-top:1.125rem;font-size:clamp(1.03125rem,1.25vw,1.1875rem);line-height:1.4;color:var(--ink-2);max-width:15.5em;text-wrap:balance}
 .go2{display:flex;flex-wrap:wrap;gap:.375rem 2.5rem;margin-top:clamp(2.75rem,5vw,5.25rem)}
 
@@ -836,11 +837,10 @@ footer{max-width:90rem}
 .nxt .gv{margin:0}
 .nxt .gv .smp{left:auto;right:clamp(1.25rem,1.9vw,2rem)}
 .nxt.d-grid .gv,.nxt.d-zoning .gv,.nxt.d-cdu .gv{-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
-.nxt.d-find .gv,.nxt.d-land9 .gv{margin:clamp(.625rem,1vw,1rem);margin-left:0;border-radius:calc(var(--r) - .625rem)}
+.nxt.d-land9 .gv{margin:clamp(.625rem,1vw,1rem);margin-left:0;border-radius:calc(var(--r) - .625rem)}
 .nxt.d-list .gv{align-items:center;overflow:hidden}
 .nxt.d-list .lst{align-self:start;padding-top:clamp(1rem,2.4vw,2.5rem)}
 .nxt.d-fan .fan{left:8%;right:8%;top:10%}
-.nxt.d-stack .gsv{width:86%;left:7%}
 /* nine things, one landscape */
 .nine .gs-v{background:#C3CF9E;min-height:clamp(26.25rem,45vw,43.125rem)}
 .nine .gs-l{justify-content:space-between}
@@ -866,9 +866,33 @@ footer{max-width:90rem}
   .nxt .gv .smp{left:1.25rem;right:auto}
   .nxt .gc-t{padding-bottom:.875rem;grid-template-rows:auto auto}
   .nxt .gc-t>svg{grid-area:1/1;justify-self:end;width:1.75rem}
-  .nxt.d-find .gv,.nxt.d-land9 .gv{margin:0 .625rem .625rem}
+  .nxt.d-land9 .gv{margin:0 .625rem .625rem}
   .nxt.d-fan .gv{height:auto;flex:1}
   .nxt .gc-t h2{font-size:clamp(1.875rem,8.6vw,2.5rem)}
-  .nxt.d-stack .gsv{width:100%;left:0}
 }
 @media (prefers-reduced-motion:reduce){.nine .gs-l span{transition:none}}
+
+/* isometric cards: each drawing keeps its own frame, the card decides where it sits */
+.gsv.f-land,.gsv.f-brief,.gsv.f-stack,.gsv.f-whose{overflow:visible}
+.gsv image{pointer-events:none}
+.d-stack .gv,.d-whose .gv{overflow:visible}
+.f-stack{inset:-.75rem 0 .5rem 1rem;width:calc(100% - 2.25rem);height:calc(100% + .25rem)}
+.f-whose{inset:-2.25rem 0 1rem;height:calc(100% + 1.25rem)}
+.gsv.f-land{inset:auto;left:-3%;top:50%;width:106%;height:auto;aspect-ratio:1800/1127;margin-top:-33%}
+.gsv.f-brief{inset:auto;left:clamp(1.25rem,1.9vw,2rem);bottom:clamp(1.25rem,1.9vw,2rem);width:clamp(12.5rem,15.6vw,14.75rem);height:auto;aspect-ratio:350/266}
+.gc:hover .f-brief{transform:none}
+.lb{transform:scale(var(--lk,1))}
+.gc.gbig .f-land{left:22%;top:auto;bottom:-22%;width:105%;margin:0}
+.gc.gbig .smp,.d-whose .gv .smp{left:auto;right:clamp(1.25rem,1.9vw,2rem)}
+#product .gc.gbig .gc-t p{max-width:19em}
+.nxt .f-stack,.nxt .f-whose{inset:1.75rem 0;width:100%;height:calc(100% - 3.5rem)}
+.e-p{opacity:0;transform:translate(-90px,118px);transition:opacity .16s,transform 0s .16s}
+.e-p.on{opacity:1;transform:none;transition:opacity .35s var(--out) .17s,transform 1.3s var(--out) .17s}
+@media (max-width:560px){
+  .f-brief{display:none}
+  .gc.gbig .smp{left:clamp(1.25rem,1.9vw,2rem);right:auto}
+  .f-stack{inset:0 0 1.125rem;width:100%;height:calc(100% - 1.125rem)}
+  #product .gc.gbig .gc-t p{max-width:25em}
+  .gsv.f-land,.gc.gbig .f-land{left:-17%;top:50%;bottom:auto;width:134%;margin-top:-41%;--lk:1.9}
+  .gc.gbig .f-land{margin-top:-31.5%;--lk:1.75}
+}
