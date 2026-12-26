@@ -950,6 +950,7 @@ footer{max-width:90rem}
 .cc .gv img{position:absolute;left:4%;top:6%;width:118%;max-width:none;height:auto}
 /* two interactive cards */
 .jn.gc{min-height:clamp(32rem,44vw,42rem)}
+@media (min-width:981px){.jn .gc-t h3{min-height:2.08em}}
 .jn .gc-t h3{max-width:13em}
 .jn .gv{margin:1.25rem clamp(.625rem,.9vw,.875rem) clamp(.625rem,.9vw,.875rem);border-radius:calc(var(--r) - .625rem)}
 .jn .gv>.pm{position:absolute;inset:0;border-radius:inherit}
