@@ -597,7 +597,8 @@ footer{max-width:90rem}
 .gv .gsv{transition:transform 1.4s var(--out)}
 .gc:hover .gsv{transform:scale(1.035)}
 .gc.w8{grid-column:span 8}.gc.w7{grid-column:span 7}.gc.w5{grid-column:span 5}.gc.w4{grid-column:span 4}.gc.w6{grid-column:span 6}
-.gc.gbig h2,.gc.gbig h3{font-size:clamp(1.8125rem,3.15vw,3.125rem);max-width:11em}
+.gc.gbig h2,.gc.gbig h3{max-width:11em}#product .gc.gbig h3{max-width:9.5em}
+.g-flood.gbig h2,.g-flood.gbig h3{font-size:clamp(1.8125rem,3.15vw,3.125rem)}
 .gc.gbig .gv{position:absolute;inset:0;margin:0}
 .gc.gbig{min-height:clamp(30rem,41vw,40rem)}
 /* the title and the first two cards share one screen, also on a low one */
@@ -819,7 +820,6 @@ footer{max-width:90rem}
 .d-list .ex-l{margin-bottom:.75rem}
 .d-fan.gc:not(.nxt){display:grid;grid-template-columns:4.7fr 7.3fr;align-items:stretch;min-height:clamp(26.25rem,37vw,35rem)}
 .d-fan.gc:not(.nxt) .gc-t{grid-template-columns:1fr;align-content:start;gap:.75rem;padding-bottom:clamp(1.25rem,1.9vw,2rem);grid-template-rows:auto auto 1fr}
-.d-fan .gc-t h3{font-size:clamp(1.8125rem,3.15vw,3.125rem);max-width:9.5em}
 .d-fan .gc-t p{max-width:24em}
 .d-fan .rp-b{align-self:end;gap:.5rem}
 .d-fan .rp-b p{margin-bottom:.25rem;color:var(--ink-2)}
