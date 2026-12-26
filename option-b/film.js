@@ -313,7 +313,7 @@
   function camera(p, vw, vh) {
     let [Z, pitch] = KF.map(f => f(p));
     const Zr = Z, fx = aimX(vw, vh), fy = aimY(p, vw, vh);
-    const sc = clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6);
+    const sc = clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6) - .12 * clamp((vw - 1440) / 400); // on a wide display the copy stands further in: a little more room for it
     let tg = [0, 0];
     const ph = vw / vh < .85 && PF, [z0, zi, z1, z2] = ZR, zb = z2 + sc, up = z => 2 ** (17 - z);
     if (IF && Zr < z1) {

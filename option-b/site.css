@@ -6,7 +6,7 @@ html.menu-open{overflow:hidden}
 .after,.page{overflow-x:clip}
 .page{position:relative;z-index:2;background:var(--paper)}
 h1,h2,h3,p,ul,ol,dl,dd,figure,table{margin:0}
-.wrap{max-width:100rem;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.wrap{max-width:90rem;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .blk{padding-top:clamp(7rem,14.4vw,15.5rem)}
 .h-xl{font-size:clamp(2.625rem,5.7vw,5.75rem);line-height:1;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
 .h-l{font-size:clamp(2.125rem,4vw,4rem);line-height:1.04;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
@@ -122,6 +122,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure,table{margin:0}
 .nat-in>canvas{position:absolute;inset:0;width:100%;height:100%}
 .nat-t{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:var(--nav-h);pointer-events:none}
 .nat-c{pointer-events:auto;max-width:calc((100% - clamp(2rem,8vw,9.375rem))*.4)}
+@media (min-width:1521px){.nat-c{max-width:33rem}}
 .nat-c .lead{margin:1.25rem 0 1.375rem;max-width:23em}
 canvas[data-nation]{display:block;width:100%;height:100%}
 
@@ -250,7 +251,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 
 /* ---------- every page of the example report ---------- */
 .stp-t{margin-top:clamp(1.75rem,3vw,2.875rem)}
-.stp{--sd:max(var(--pad),calc((100vw - 100rem)/2 + var(--pad)));display:flex;gap:clamp(1rem,2vw,2.125rem);list-style:none;margin:0;padding:1.375rem var(--sd) 3.375rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--sd);scrollbar-width:none}
+.stp{--sd:max(var(--pad),calc((100vw - 90rem)/2 + var(--pad)));display:flex;gap:clamp(1rem,2vw,2.125rem);list-style:none;margin:0;padding:1.375rem var(--sd) 3.375rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--sd);scrollbar-width:none}
 .stp::-webkit-scrollbar{display:none}
 .stp li{flex:none;width:clamp(15.5rem,27vw,26.25rem);scroll-snap-align:start}
 .stp img{display:block;width:100%;height:auto;border-radius:.375rem;background:#fff;box-shadow:0 1.625rem 3.125rem -1.875rem rgba(var(--deep),.55),0 .0625rem .4375rem rgba(var(--deep),.12)}
@@ -268,7 +269,7 @@ html[lang=it] .stp.only-en{display:none}
 .row-v.pg-v{padding:clamp(1.75rem,4.4vw,4.5rem) clamp(1.25rem,9vw,9.375rem);border-radius:var(--r);background:var(--pan)}
 .pg-v .ex-l{margin-bottom:1.25rem}
 .pg-v img{display:block;width:100%;height:auto;border-radius:.375rem;box-shadow:0 2.125rem 3.75rem -2.125rem rgba(var(--deep),.55),0 .0625rem .4375rem rgba(var(--deep),.1)}
-.ph-full .ex-h{position:absolute;z-index:4;right:var(--pad);top:calc(var(--nav-h) + 1.375rem)}
+.ph-full .ex-h{position:absolute;z-index:4;right:var(--edge);top:calc(var(--nav-h) + 1.375rem)}
 .brd-o{margin-top:clamp(2.25rem,4.4vw,4.375rem)}
 
 /* ---------- faq ---------- */
@@ -454,14 +455,14 @@ html[lang=it] .stp.only-en{display:none}
 .fadein{opacity:var(--a,0)}
 .dropin{opacity:var(--a,0);transform:translate3d(0,calc((1 - var(--a,0))*-4.375rem),0) rotate(calc((1 - var(--a,0))*-5deg))}
 .blk-s{padding-top:clamp(3rem,5.5vw,5.625rem)}
-footer{max-width:100rem}
-.close{max-width:calc(100rem - 2*var(--pad))}
+footer{max-width:90rem}
+.close{max-width:calc(90rem - 2*var(--pad))}
 
 /* ---------- inner pages, second part ---------- */
 .stg{position:relative;height:clamp(28.75rem,44vw,42.5rem);margin-top:clamp(2.25rem,4.4vw,4.375rem);border-radius:var(--r);background:var(--c,var(--pan));overflow:hidden}
 .stg .nd{font-size:1rem;padding:1.125rem 1.375rem;min-width:13.75rem;max-width:18.125rem}
 .stg .nd b{font-size:1.3125rem}
-.ph-full .lys{left:auto;right:var(--pad);bottom:clamp(2.125rem,5vw,4.75rem);width:16.25rem}
+.ph-full .lys{left:auto;right:var(--edge);bottom:clamp(2.125rem,5vw,4.75rem);width:16.25rem}
 .ph-b.tall{min-height:clamp(27.5rem,44vw,42.5rem)}
 .split>div:has(>.lead){padding-right:clamp(0px,2vw,1.875rem)}
 .pl{list-style:none;padding:0;margin-top:clamp(1.375rem,2.4vw,2.25rem);border-top:.0625rem solid var(--line);max-width:31.25rem}
@@ -599,7 +600,11 @@ footer{max-width:100rem}
 .gc.gbig .gv{position:absolute;inset:0;margin:0}
 .gc.gbig{min-height:clamp(30rem,41vw,40rem)}
 /* the title and the first two cards share one screen, also on a low one */
-@media (min-width:981px) and (max-height:820px),(min-width:1521px) and (min-aspect-ratio:152/82){#product .gcs{margin-top:2.25rem}#product .gc:not(.w12){min-height:clamp(27.5rem,38vw,35rem)}#product .gc.gbig{min-height:clamp(30rem,41vw,35rem)}}
+@media (min-width:981px) and (max-height:820px){#product .gcs{margin-top:2.25rem}#product .gc:not(.w12){min-height:clamp(27.5rem,38vw,35rem)}#product .gc.gbig{min-height:clamp(30rem,41vw,35rem)}}
+/* a tall display: numbers alone on their screen, then the title with four cards; more air between two sections */
+@media (min-width:1521px) and (min-height:1100px){.blk{padding-top:clamp(15.5rem,27vh,22rem)}}
+@media (min-width:981px) and (min-height:901px){#numbers{padding-bottom:calc((100vh - 50rem)/2)}}
+@media (min-width:1521px) and (min-height:1220px){#product .gcs{margin-top:2.25rem}#product .gc:not(.w12){min-height:0;height:clamp(28rem,(100vh - 13.5rem)/2,36.25rem)}#product .w7 .gc-t p{max-width:34em}}
 
 /* the text of a guide */
 .back{display:inline-flex;align-items:center;gap:.5625rem;min-height:2.75rem;margin-bottom:clamp(.875rem,1.6vw,1.625rem);font-size:1rem;font-weight:500;color:var(--ink-2);text-decoration:none}

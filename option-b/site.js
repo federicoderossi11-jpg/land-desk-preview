@@ -279,11 +279,12 @@
       function size() {
         const { w, h, d } = fitCv(cv), ph = w < 981; W = cv.width; H = cv.height;
         const hd = $('.nat-c', sc), hb = (hd.offsetTop + hd.offsetHeight) / U(), foot = 26;
-        B = ph ? [14, hb + 14, w - 14, h - foot] : [w * .4, 70 + h * .035, w * .975, h * .965];
+        const cw0 = Math.min(w, 1440), l0 = (w - cw0) / 2, h0 = Math.min(h, 960), t0 = (h - h0) / 2; // on a wide display the map stays in the column of the page
+        B = ph ? [14, hb + 14, w - 14, h - foot] : [l0 + cw0 * .4, t0 + 70 + h0 * .035, l0 + cw0 * .975, t0 + h0 * .965];
         const cw = EXT[1] - EXT[0], ch = EXT[3] - EXT[2], k = Math.min((B[2] - B[0]) / cw, (B[3] - B[1]) / ch);
         P = { d, k, ox: B[0] + (B[2] - B[0] - cw * k) * (ph ? .5 : .72) - EXT[0] * k, oy: B[1] + (B[3] - B[1] - ch * k) * .5 - EXT[2] * k };
         // where each website starts from: loose rows with a lot of play, and a clear space around the names
-        const S = ph ? [16, hb + 20, w - 16, h - foot + 10] : [w * .47, h * .14, w * .985, h * .95], sw = S[2] - S[0], sh = S[3] - S[1];
+        const S = ph ? [16, hb + 20, w - 16, h - foot + 10] : [l0 + cw0 * .47, t0 + h0 * .14, w > 1520 ? l0 + 1360 : l0 + cw0 * .985, t0 + h0 * .95], sw = S[2] - S[0], sh = S[3] - S[1];
         g.font = `500 ${ph ? 12.5 : 14}px "Space Grotesk",system-ui,sans-serif`;
         const nm = SRC.filter((s, i) => !ph || i % 2 === 0 || i === 1).map(([t, x, y]) => ({ t, x: Math.min(S[0] + x * sw, S[2] - g.measureText(t).width - 14), y: S[1] + y * sh, w: g.measureText(t).width }));
         const clear = (x, y) => nm.every(n => x < n.x - 12 || x > n.x + n.w + 24 || Math.abs(y - n.y) > 16), sp = [];
