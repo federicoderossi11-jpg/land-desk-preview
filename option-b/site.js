@@ -368,8 +368,8 @@
     li.forEach((l, i) => $('button', l).addEventListener('click', () => { stop(); to(i, 1); }));
     set(0); seen($('.gs-v', n), () => RM ? to(N - 1, 1) : run(0), { m: '0px 0px -34% 0px' });
   });
-  // on a card the scene plays when it comes into view and again under the pointer
-  $$('.gc').forEach(n => {
+  // on a card or an open block the scene plays when it comes into view and again under the pointer
+  $$('.gc,.ob').forEach(n => {
     const v = $('.gv', n), N = v && +v.dataset.st; if (!N) return;
     const set = scene(v); let stop = () => {}, busy = false;
     const run = () => { if (RM) { set(N); return; } if (busy) return; busy = true; stop = play(N * 1500, k => set(Math.min(N, 1 + Math.floor(k * N))), () => { busy = false; }); };
