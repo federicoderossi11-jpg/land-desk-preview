@@ -1005,6 +1005,7 @@ footer{max-width:90rem}
 .ol-l li{padding:.3125rem 0;break-inside:avoid}
 .ch.w7 .ol-l{columns:2;column-gap:1.75rem;width:64%;padding-right:0}
 .ch .gv{min-height:9rem;overflow:visible}
+@media (min-width:981px){.ch:has(li:nth-child(5)) .gsv.f-tpos{left:6%;top:60%;width:90%}}
 @media (max-width:980px){
   .hc{display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .hc-t{width:auto;margin-right:var(--hx);padding-bottom:0}
