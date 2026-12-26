@@ -313,7 +313,7 @@
   function camera(p, vw, vh) {
     let [Z, pitch] = KF.map(f => f(p));
     const Zr = Z, fx = aimX(vw, vh), fy = aimY(p, vw, vh);
-    const sc = clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6) - .12 * clamp((vw - 1440) / 400); // on a wide display the copy stands further in: a little more room for it
+    const sc = clamp(0.5 * Math.log2(vw * vh / (1440 * 900)), -1.6, 0.6);
     let tg = [0, 0];
     const ph = vw / vh < .85 && PF, [z0, zi, z1, z2] = ZR, zb = z2 + sc, up = z => 2 ** (17 - z);
     if (IF && Zr < z1) {
@@ -610,7 +610,7 @@
   /* ---------------- render ---------------- */
   let vw = 0, vh = 0, dpr = 1, KU = 1, PORTRAIT = false;
   function resize() {
-    KU = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1; vw = stage.clientWidth / KU; vh = stage.clientHeight / KU; // the film is laid out for a laptop; KU makes it larger on a large display
+    KU = parseFloat(getComputedStyle(stage).fontSize) / 16 || 1; vw = stage.clientWidth / KU; vh = stage.clientHeight / KU; // the film is laid out for a laptop; KU makes it larger on a large display
     PORTRAIT = vw / vh < 0.85; NAVY = vw < 820 ? 82 : 96;
     dpr = Math.min(Math.min(window.devicePixelRatio || 1, vw < 820 ? 1.75 : 2) * KU, Math.max(2, Math.sqrt(9e6 / (vw * vh))));
     for (const c of [cv, fxc]) { c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr); }
@@ -1342,7 +1342,11 @@
     clearTimeout(idleT);
     idleT = setTimeout(() => { const y = scrollY, H = filmH(); if (!gliding && !t0 && y > 1 && y < H - 1) glide(down ? H : 0, 500); }, 140);
   }
-  const navState = () => nav.classList.toggle('solid', film.getBoundingClientRect().top < -56 * KU); // clear over the film, paper as soon as the page moves
+  const RU = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1; // the page's own scale
+  const navState = () => { // clear over the film, paper as soon as the page moves; its edges go from the film's to the page column's with the scroll
+    const top = film.getBoundingClientRect().top, v = clamp(-top / (innerHeight * .8));
+    nav.classList.toggle('solid', top < -56 * RU()); nav.style.setProperty('--k', (1 - v * v * (3 - 2 * v)).toFixed(4));
+  };
   function onScroll() {
     const y = scrollY; if (Math.abs(y - lastY) > .5) down = y > lastY; lastY = y;
     navState();
@@ -1360,7 +1364,7 @@
     const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); goStep(+g.dataset.go); return; }
     const a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
     e.preventDefault();
-    const top = to.getBoundingClientRect().top + scrollY - (to.id === 'after' ? 0 : (to.id === 'demo' ? 90 : 40) * KU);
+    const top = to.getBoundingClientRect().top + scrollY - (to.id === 'after' ? 0 : (to.id === 'demo' ? 90 : 40) * RU());
     glide(clamp(top, filmH(), document.documentElement.scrollHeight - innerHeight), 1000, true);
     to.setAttribute('tabindex', '-1'); to.focus({ preventScroll: true });
   });
